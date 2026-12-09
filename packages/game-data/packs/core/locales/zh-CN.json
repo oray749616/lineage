@@ -1,0 +1,8 @@
+{
+  "entities": {},
+  "skills": {
+    "core:skill:woodcutting": { "name": "伐木", "desc": "采集不同种类的木材。" },
+    "core:skill:smithing": { "name": "锻造", "desc": "熔炼材料并制造装备。" },
+    "core:skill:combat": { "name": "战斗", "desc": "通过击败怪物积累经验。" }
+  }
+}

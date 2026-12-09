@@ -1,0 +1,11 @@
+export { createGameDataRegistry, loadCoreGameData, validateGameDataIntegrity } from './registry';
+export type { GameDataRegistry, RawGameDataPack } from './registry';
+export { EquipmentSlotSchema, NamespacedIdSchema, SkillIdSchema } from '../schemas/common.schema';
+export type { EquipmentSlot, ModifierEntry, ModifierStat, SkillId, UnlockCondition } from '../schemas/common.schema';
+export type { Item } from '../schemas/item.schema';
+export type { GatheringAction, CraftingRecipe, CombatSkill } from '../schemas/skill.schema';
+export type { Monster } from '../schemas/monster.schema';
+export type { Job } from '../schemas/job.schema';
+export type { DropTable } from '../schemas/drop-table.schema';
+export type { Zone } from '../schemas/zone.schema';
+export type { LocalePack } from '../schemas/locale.schema';

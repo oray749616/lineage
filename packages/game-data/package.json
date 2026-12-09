@@ -1,0 +1,9 @@
+{
+  "name": "@lineage/game-data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit" },
+  "dependencies": { "zod": "^3.24.4" }
+}

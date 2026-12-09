@@ -1,0 +1,55 @@
+# Lineage
+
+Lineage 是一款 Web 优先的单机挂机增量 RPG。工作区使用 **Bun** 管理依赖与测试，核心模拟以纯 TypeScript 无头引擎运行在客户端，后续自建 Go 服务仅提供可选云存档。
+
+## 快速开始
+
+环境要求：**Bun**（已验证版本 `1.4.4`）。
+
+```sh
+bun install
+bun run verify
+```
+
+| 命令 | 用途 |
+| --- | --- |
+| `bun run verify` | 依次执行类型检查、ESLint 和全部测试 |
+| `bun run typecheck` | 对各工作区包执行严格 TypeScript 类型检查（源码与测试分离） |
+| `bun run lint` | 执行 ESLint 代码质量与物理包边界检查 |
+| `bun test` | 使用 Bun 原生测试运行器执行全部测试 |
+| `bun test --watch` | 监听模式下运行测试 |
+
+## 目录结构
+
+```text
+lineage/
+├── AGENTS.md                 # 工程边界、AI 协作约定与验收规范
+├── docs/
+│   ├── architecture.md       # 架构设计、技术选型与数据配置规范
+│   └── roadmap.md            # 分阶段开发路线图
+├── package.json              # Bun 工作区配置与根级脚本
+├── bun.lock                  # Bun 依赖锁文件
+├── tsconfig.base.json
+├── eslint.config.mjs
+└── packages/
+    ├── game-data/
+    │   ├── schemas/          # Zod 静态数据 Schema
+    │   ├── packs/core/       # 游戏数据目录
+    │   ├── src/              # 注册表工厂与跨表/文案完整性校验
+    │   └── tests/
+    └── engine/
+        ├── src/
+        │   ├── contracts.ts  # GameCommand / UiSnapshot / InventorySnapshot / GameEvent 契约
+        │   ├── core/         # GameEngine 主循环、确定性 PRNG 与经验等级曲线
+        │   ├── modifiers/    # 脏标记缓存的统一修饰符汇总管线
+        │   ├── persistence/  # 共享状态 Schema、规范化校验和与存档编解码
+        │   ├── systems/      # 背包、采集、制造与战斗子系统
+        │   └── index.ts      # 引擎公开导出入口
+        └── tests/            # 独立测试夹具与回归/24h 离线一致性测试
+```
+
+## 文档导航
+
+- **架构与设计**：[docs/architecture.md](./docs/architecture.md)
+- **开发路线图**：[docs/roadmap.md](./docs/roadmap.md)
+- **协作与工程约定**：[AGENTS.md](./AGENTS.md)
