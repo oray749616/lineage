@@ -126,9 +126,11 @@ describe('deterministic offline catch-up', () => {
       state.combat.playerStatuses = [instance(status.root), instance(status.might, skill.might, 10_000)];
     }, 4321);
     expect(created.dispatch({ type: 'ADD_SUBCLASS', starterJobId: job.alt }).ok).toBe(true);
-    const state = created.exportState(); state.classSlots[1]!.xp = xpForLevel(65);
+    const state = created.exportState(); state.classSlots[1]!.xp = xpForLevel(70);
     const online = GameEngine.fromState(state, m15);
-    expect(online.dispatch({ type: 'CLAIM_CERTIFICATION', subclassSlotIndex: 1, tier: 65, certificationId: cert.first }).ok).toBe(true);
+    for (const tier of [65, 70] as const) {
+      expect(online.dispatch({ type: 'CLAIM_CERTIFICATION', subclassSlotIndex: 1, tier, certificationId: cert.second }).ok).toBe(true);
+    }
     expect(online.dispatch({ type: 'ACCEPT_QUEST', questId: quest.bounty }).ok).toBe(true);
     expect(online.dispatch({ type: 'SET_SKILL_BAR', skillIds: [skill.might, skill.magic, skill.physical_cast] }).ok).toBe(true);
     expect(online.dispatch({ type: 'TOGGLE_SKILL', skillId: skill.strike, enabled: false }).ok).toBe(true);

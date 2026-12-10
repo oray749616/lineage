@@ -228,13 +228,16 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
       if (minQty > maxQty) errors.push(`${table.id}: minQty exceeds maxQty`);
     }
   }
+  const cleanseableGroups = new Set<string>();
   for (const status of registry.statuses.values()) {
     modifiers(status.id, status.modifiers);
+    if (status.category === 'debuff' && status.cleanseable) cleanseableGroups.add(status.stackGroup);
   }
   for (const skill of registry.combatSkills.values()) {
     if (skill.customHandler !== undefined) errors.push(`${skill.id}: unsupported customHandler ${skill.customHandler}`);
     const immediate = skill.kind === 'passive' || skill.kind === 'toggle';
     if (immediate && skill.requiredWeaponTypes !== undefined) errors.push(`${skill.id}: invalid requiredWeaponTypes for ${skill.kind}`);
+    if (immediate && skill.requiresShield) errors.push(`${skill.id}: invalid requiresShield for ${skill.kind}`);
     for (const level of skill.levels) {
       if (immediate) {
         for (const key of ['mpCost', 'hpCost', 'castTimeMs', 'cooldownMs'] as const) {
@@ -253,6 +256,10 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
           if (registry.statuses.get(effect.statusId)?.category === 'toggle') {
             errors.push(`${skill.id}: invalid APPLY_STATUS ${effect.statusId}`);
           }
+        } else if (effect.type === 'CLEANSE') {
+          for (const group of effect.stackGroups ?? []) {
+            if (!cleanseableGroups.has(group)) errors.push(`${skill.id}: CLEANSE stackGroup has no cleanseable debuff ${group}`);
+          }
         }
       }
     }
@@ -265,6 +272,7 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
       const skill = registry.combatSkills.get(skillId);
       if (skill && skill.kind !== 'active' && skill.kind !== 'buff') errors.push(`${monster.id}: monster skill must be active or buff ${skillId}`);
       if (skill?.requiredWeaponTypes) errors.push(`${monster.id}: monster skill cannot require a weapon ${skillId}`);
+      if (skill?.requiresShield) errors.push(`${monster.id}: monster skill cannot require a shield ${skillId}`);
     }
     if (monster.goldRange[0] > monster.goldRange[1]) errors.push(`${monster.id}: inverted goldRange`);
   }

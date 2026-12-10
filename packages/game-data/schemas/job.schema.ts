@@ -44,7 +44,8 @@ export const JobSchema = z.object({
 /** 副职业 65/70/75 级可领取的通用认证被动定义（对主副全职业永久生效）。 */
 export const SubclassCertificationSchema = z.object({
   id: NamespacedIdSchema,
-  requiredSubclassLevel: z.union([z.literal(65), z.literal(70), z.literal(75)]),
+  allowedSubclassLevels: z.array(z.union([z.literal(65), z.literal(70), z.literal(75)])).nonempty()
+    .refine((tiers) => new Set(tiers).size === tiers.length, { message: 'Subclass certification tiers must be unique.' }),
   maxLevel: z.number().int().min(1).max(6),
   modifiersPerLevel: z.array(ModifierEntrySchema).nonempty(),
 }).strict();

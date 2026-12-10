@@ -5,9 +5,9 @@ function ids<const K extends string>(kind: string, names: readonly K[]) {
   return Object.fromEntries(names.map((name) => [name, `m15:${kind}:${name}`])) as Record<K, string>;
 }
 
-export const item = ids('item', ['sword', 'light', 'robe', 'legs', 'chest', 'helm', 'shield', 'ore', 'bar', 'red', 'blue', 'clean', 'tonic', 'soul', 'spirit', 'wrong']);
-export const skill = ids('cskill', ['strike', 'magic', 'might', 'toggle', 'mastery', 'restore', 'cleanse', 'venom', 'enemy', 'fatal', 'pierce', 'physical_cast', 'bonus', 'song', 'dance']);
-export const status = ids('status', ['might', 'focus', 'focus2', 'hot', 'burn', 'sleep', 'stun', 'silence', 'root', 'weak', 'strong', 'permanent']);
+export const item = ids('item', ['sword', 'greatsword', 'bow', 'light', 'robe', 'legs', 'chest', 'helm', 'shield', 'ore', 'bar', 'red', 'blue', 'clean', 'tonic', 'soul', 'spirit', 'wrong']);
+export const skill = ids('cskill', ['strike', 'magic', 'might', 'toggle', 'mastery', 'restore', 'cleanse', 'venom', 'enemy', 'fatal', 'pierce', 'physical_cast', 'bonus', 'song', 'dance', 'shield_strike', 'antidote', 'rally']);
+export const status = ids('status', ['might', 'focus', 'focus2', 'hot', 'burn', 'sleep', 'stun', 'silence', 'root', 'weak', 'strong', 'permanent', 'poison', 'bleed', 'rally', 'vampiric']);
 export const job = ids('job', ['main', 'alt', 'third', 'fourth', 'fifth', 'forbidden', 'promoted']);
 export const race = ids('race', ['main', 'alt']);
 export const cert = ids('cert', ['first', 'second', 'third']);
@@ -36,6 +36,8 @@ const foe = (id: string, skillId: string, maxHp: number, pAtk: number) => ({ id,
 export function m15Pack() {
   const items = [
     { id: item.sword, category: 'weapon', grade: 'NG', weaponType: 'sword', equipSlot: 'weapon', sellPrice: 1 },
+    { id: item.greatsword, category: 'weapon', grade: 'NG', weaponType: 'two_hand_sword', equipSlot: 'weapon', occupiesSlots: ['weapon', 'shield'], sellPrice: 1 },
+    { id: item.bow, category: 'weapon', grade: 'NG', weaponType: 'bow', equipSlot: 'weapon', occupiesSlots: ['weapon', 'shield'], sellPrice: 1 },
     equipment(item.light, 'chest', 'light'), equipment(item.robe, 'chest', 'robe'), equipment(item.legs, 'legs', 'light'),
     { ...equipment(item.chest, 'chest', 'heavy'), armorSetId: setId }, equipment(item.helm, 'helmet', 'heavy'),
     { ...equipment(item.shield, 'shield', 'shield'), modifiers: [flat('pDef', 8)] },
@@ -56,6 +58,9 @@ export function m15Pack() {
     cast(skill.venom, [apply(status.burn, 600, 'enemy')], { castTimeMs: 100, cooldownMs: 1000 }),
     cast(skill.enemy, [damage('physical'), apply(status.burn, 300, 'enemy', 0.5)]),
     cast(skill.fatal, [damage('magic', 100_000)]), cast(skill.pierce, [damage('physical', 20, true)]),
+    { ...cast(skill.shield_strike, [damage('physical', 10)]), requiresShield: true },
+    cast(skill.antidote, [{ type: 'CLEANSE', maxCount: 2, stackGroups: ['poison'] }], { castTimeMs: 100 }),
+    cast(skill.rally, [apply(status.rally, 10_000), { type: 'HEAL_SELF', maxHpPct: 0.25 }], { castTimeMs: 100 }, 'buff'),
   ];
   const statuses = [
     effect(status.might, 'buff', { modifiers: [flat('pAtk', 6)] }),
@@ -69,10 +74,15 @@ export function m15Pack() {
     effect(status.weak, 'buff', { stackGroup: 'overlap', maxStacks: 2, modifiers: [flat('con', 3)] }),
     effect(status.strong, 'buff', { stackGroup: 'overlap', stackOrder: 2, modifiers: [flat('con', 9)] }),
     effect(status.permanent, 'buff', { persistOnDeath: true, modifiers: [flat('maxHp', 10)] }),
+    effect(status.poison, 'debuff', { stackGroup: 'poison' }),
+    effect(status.bleed, 'debuff', { stackGroup: 'bleed' }),
+    effect(status.rally, 'buff', { modifiers: [flat('maxHp', 40), { stat: 'healReceivedPct', op: 'addPct', value: 0.5 }] }),
+    effect(status.vampiric, 'buff', { modifiers: [flat('lifeStealPct', 0.5), { stat: 'healReceivedPct', op: 'addPct', value: 0.5 }] }),
   ];
   const mainSkills = [skill.strike, skill.magic, skill.might, skill.toggle, skill.restore, skill.cleanse, skill.venom, skill.physical_cast, skill.song, skill.dance].map((id) => learn(id));
+  const contractSkills = [skill.shield_strike, skill.antidote, skill.rally].map((id) => learn(id, 1, 1, 0, 0, false));
   const jobs = [
-    starter(job.main, race.main, { learnableSkills: [...mainSkills, learn(skill.mastery, 1, 1, 4, 3, false), learn(skill.mastery, 2, 2, 7, 5, false), learn(skill.toggle, 2, 1, 1, 0, false), learn(skill.bonus, 1, 2)] }),
+    starter(job.main, race.main, { learnableSkills: [...mainSkills, ...contractSkills, learn(skill.mastery, 1, 1, 4, 3, false), learn(skill.mastery, 2, 2, 7, 5, false), learn(skill.toggle, 2, 1, 1, 0, false), learn(skill.bonus, 1, 2)] }),
     starter(job.alt, race.alt, { basePrimaryStats: { ...primary, con: 10, men: 10 }, baseStatGrowthPerLevel: { ...growth, maxHp: 0, maxMp: 0 }, learnableSkills: [learn(skill.strike), learn(skill.toggle)] }),
     starter(job.third, race.alt), starter(job.fourth, race.alt), starter(job.fifth, race.alt), starter(job.forbidden, race.alt, { canBeSubclass: false }),
     { ...starter(job.promoted, race.main), tier: 1, parentJobId: job.main, basePrimaryStats: undefined },
@@ -85,7 +95,11 @@ export function m15Pack() {
     { id: race.alt, starterJobIds: [job.alt, job.third, job.fourth, job.fifth, job.forbidden], racialModifiers: [] },
   ];
   const armorSets = [{ id: setId, grade: 'NG', requiredItemIds: [item.chest, item.helm], optionalShieldId: item.shield, setModifiers: [flat('con', 6)], shieldModifiers: [flat('pDef', 5)] }];
-  const subclassCertifications = [cert.first, cert.second, cert.third].map((id, i) => ({ id, requiredSubclassLevel: 65 + 5 * i, maxLevel: i === 0 ? 1 : 2, modifiersPerLevel: [flat('maxHp', 5 * (i + 1))] }));
+  const subclassCertifications = [
+    { id: cert.first, allowedSubclassLevels: [65], maxLevel: 1, modifiersPerLevel: [flat('maxHp', 5)] },
+    { id: cert.second, allowedSubclassLevels: [65, 70], maxLevel: 2, modifiersPerLevel: [flat('maxHp', 10)] },
+    { id: cert.third, allowedSubclassLevels: [75], maxLevel: 2, modifiersPerLevel: [flat('maxHp', 15)] },
+  ];
   const monsters = [foe(monster.tank, skill.enemy, 10_000, 4), foe(monster.mob, skill.enemy, 20, 3), foe(monster.fatal, skill.fatal, 10_000, 27), foe(monster.pierce, skill.pierce, 10_000, 4)];
   const gatheringActions = [{ id: activity.gather, skillId: 'core:skill:mining', requiredLevel: 1, baseIntervalMs: 400, xpReward: 5, outputItemId: item.ore, outputQty: 2 }];
   const craftingRecipes = [{ id: activity.craft, skillId: 'core:skill:smithing', requiredLevel: 1, baseIntervalMs: 400, xpReward: 5, goldCost: 3,

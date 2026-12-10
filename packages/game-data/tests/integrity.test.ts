@@ -61,6 +61,7 @@ const rawQuest = { id: questId, category: 'class_transfer', objectives: [{ type:
 const setId = 'test:set:test';
 const shopId = 'test:shop:test';
 const certId = 'test:cert:test';
+const rawCert = { id: certId, allowedSubclassLevels: [65, 70], maxLevel: 2, modifiersPerLevel: [modifier] };
 const statusId = 'test:status:burn';
 
 function withEntry<T>(map: ReadonlyMap<string, T>, id: string, value: T): Map<string, T> {
@@ -91,7 +92,7 @@ describe('core pack and integrity validation', () => {
     const set = ArmorSetSchema.parse({ id: setId, grade: 'NG', requiredItemIds: [axe, missing], setModifiers: [modifier] });
     const quest = QuestSchema.parse({ ...rawQuest, objectives: [{ type: 'KILL_MONSTER', monsterId: 'test:monster:missing', qty: 1 }] });
     const shop = ShopSchema.parse({ id: shopId, category: 'general', listings: [{ itemId: missing, buyPrice: 1 }] });
-    const cert = SubclassCertificationSchema.parse({ id: certId, requiredSubclassLevel: 65, maxLevel: 1, modifiersPerLevel: [modifier] });
+    const cert = SubclassCertificationSchema.parse(rawCert);
     const result = validateGameDataIntegrity({ ...registry, armorSets: new Map([[setId, set]]), quests: new Map([[questId, quest]]), shops: new Map([[shopId, shop]]), subclassCertifications: new Map([[certId, cert]]) }, locales);
     expect(result.errors).toEqual(expect.arrayContaining([
       `${setId}: missing requiredItemId ${missing}`, `${questId}: missing objective monsterId test:monster:missing`, `${shopId}: missing listing itemId ${missing}`,
@@ -135,12 +136,12 @@ describe('core pack and integrity validation', () => {
     const { registry, locales } = createSampleFixture();
     const toggle = 'test:cskill:toggle';
     const combatSkills = withEntry(registry.combatSkills, attack, CombatSkillSchema.parse({
-      id: attack, kind: 'active', customHandler: 'test:handler:burn', requiredWeaponTypes: ['sword'], levels: [{
+      id: attack, kind: 'active', customHandler: 'test:handler:burn', requiredWeaponTypes: ['sword'], requiresShield: true, levels: [{
         level: 1, mpCost: 1, hpCost: 1, castTimeMs: 100, effects: [{ ...strike, ignoreShield: true }, { type: 'APPLY_STATUS', target: 'enemy', statusId, chance: 0.5, durationMs: 100 }, { type: 'CLEANSE' }, { type: 'RESTORE_MP', flat: 10 }],
       }],
     }));
-    combatSkills.set(toggle, CombatSkillSchema.parse({ id: toggle, kind: 'toggle', requiredWeaponTypes: ['sword'], levels: [{ level: 1, toggleStatusId: statusId, mpCost: 2, hpCost: 3, castTimeMs: 200, cooldownMs: 300 }] }));
-    combatSkills.set(passive, CombatSkillSchema.parse({ id: passive, kind: 'passive', levels: [{ level: 1, passiveModifiers: [modifier], mpCost: 1 }] }));
+    combatSkills.set(toggle, CombatSkillSchema.parse({ id: toggle, kind: 'toggle', requiresShield: true, requiredWeaponTypes: ['sword'], levels: [{ level: 1, toggleStatusId: statusId, mpCost: 2, hpCost: 3, castTimeMs: 200, cooldownMs: 300 }] }));
+    combatSkills.set(passive, CombatSkillSchema.parse({ id: passive, kind: 'passive', requiresShield: true, levels: [{ level: 1, passiveModifiers: [modifier], mpCost: 1 }] }));
     const items = withEntry(registry.items, axe, { ...registry.items.get(axe)!, modifiers: [{ ...modifier, scope: action, condition: { type: 'SHIELD_EQUIPPED' } }, { stat: 'hpRegen', op: 'flat', value: 1 }] });
     const statuses = new Map([[statusId, StatusEffectSchema.parse({ id: statusId, category: 'debuff', stackGroup: 'burn', stackOrder: 1 })]]);
     const jobs = withEntry(registry.jobs, warrior, { ...registry.jobs.get(warrior)!, learnableSkills: [{ skillId: passive, skillLevel: 1, requiredLevel: 1, spCost: 10, goldCost: 0, autoLearn: false }] });
@@ -149,6 +150,7 @@ describe('core pack and integrity validation', () => {
       `${monster}: monster skill cannot require a weapon ${attack}`, `${toggle}: invalid toggleStatusId ${statusId}`,
       `${toggle}: invalid requiredWeaponTypes for toggle`, `${toggle}: invalid mpCost for toggle`, `${toggle}: invalid hpCost for toggle`,
       `${toggle}: invalid castTimeMs for toggle`, `${toggle}: invalid cooldownMs for toggle`, `${passive}: invalid mpCost for passive`,
+      `${monster}: monster skill cannot require a shield ${attack}`, `${toggle}: invalid requiresShield for toggle`, `${passive}: invalid requiresShield for passive`,
     ]));
   });
 
@@ -187,6 +189,10 @@ describe('core pack and integrity validation', () => {
       [toggleId, StatusEffectSchema.parse({ id: toggleId, category: 'toggle', stackGroup: 'focus', stackOrder: 1, tickIntervalMs: 100, mpDrainPerTick: 1 })],
     ]);
     const combatSkills = new Map(registry.combatSkills);
+    const shieldStrike = 'test:cskill:shield_strike';
+    combatSkills.set(shieldStrike, CombatSkillSchema.parse({
+      id: shieldStrike, kind: 'active', requiresShield: true, levels: [{ level: 1, effects: [strike] }],
+    }));
     for (const kind of ['buff', 'song', 'dance', 'toggle'] as const) {
       const id = `test:cskill:${kind}`;
       const fields = kind === 'toggle' ? { toggleStatusId: toggleId } : {
@@ -200,9 +206,54 @@ describe('core pack and integrity validation', () => {
     const jobs = withEntry(registry.jobs, warrior, { ...registry.jobs.get(warrior)!, learnableSkills: [{ skillId: passive, skillLevel: 1, requiredLevel: 1, spCost: 10, goldCost: 2, autoLearn: false }] });
     const quests = new Map([[questId, QuestSchema.parse(rawQuest)]]);
     const shops = new Map([[shopId, ShopSchema.parse({ id: shopId, category: 'general', listings: [{ itemId: axe, buyPrice: 2 }] })]]);
-    const subclassCertifications = new Map([[certId, SubclassCertificationSchema.parse({ id: certId, requiredSubclassLevel: 65, maxLevel: 1, modifiersPerLevel: [modifier] })]]);
+    const subclassCertifications = new Map([[certId, SubclassCertificationSchema.parse(rawCert)]]);
     const entities = { ...locales.entities, ...Object.fromEntries([shieldId, armorId, setId, statusId, toggleId, questId, shopId, certId, ...combatSkills.keys()].map((id) => [id, text])) };
     expect(validateGameDataIntegrity({ ...registry, items, armorSets, statuses, combatSkills, jobs, quests, shops, subclassCertifications }, { ...locales, entities })).toEqual({ valid: true, errors: [] });
+  });
+
+  it('allows only nonempty sets of unique certification tiers', () => {
+    expect(SubclassCertificationSchema.parse(rawCert).allowedSubclassLevels).toEqual([65, 70]);
+    expect(() => SubclassCertificationSchema.parse({ ...rawCert, allowedSubclassLevels: [65, 65] })).toThrow('tiers must be unique');
+    for (const allowedSubclassLevels of [[], [60]]) {
+      expect(SubclassCertificationSchema.safeParse({ ...rawCert, allowedSubclassLevels }).success).toBe(false);
+    }
+  });
+
+  it('requires targeted cleanse groups to be unique and to contain a cleanseable debuff', () => {
+    const { registry, locales } = createSampleFixture();
+    const statuses = new Map([
+      [statusId, StatusEffectSchema.parse({ id: statusId, category: 'debuff', stackGroup: 'burn', stackOrder: 1 })],
+      ['test:status:might', StatusEffectSchema.parse({ id: 'test:status:might', category: 'buff', stackGroup: 'might', stackOrder: 1 })],
+      ['test:status:hex', StatusEffectSchema.parse({ id: 'test:status:hex', category: 'debuff', stackGroup: 'hex', stackOrder: 1, cleanseable: false })],
+    ]);
+    const localized = { ...locales, entities: { ...locales.entities, ...Object.fromEntries([...statuses.keys()].map((id) => [id, text])) } };
+    const cleanse = (stackGroups: string[]) => ({
+      id: attack, kind: 'active', levels: [{ level: 1, effects: [{ type: 'CLEANSE', stackGroups }] }],
+    });
+    expect(() => CombatSkillSchema.parse(cleanse(['burn', ' burn ']))).toThrow('stack groups must be unique');
+    for (const stackGroups of [[], [' ']]) {
+      expect(CombatSkillSchema.safeParse(cleanse(stackGroups)).success).toBe(false);
+    }
+    const validate = (stackGroups: string[]) => validateGameDataIntegrity({
+      ...registry, statuses, combatSkills: withEntry(registry.combatSkills, attack, CombatSkillSchema.parse(cleanse(stackGroups))),
+    }, localized);
+    expect(validate([' burn '])).toEqual({ valid: true, errors: [] });
+    expect(validate(['burn', 'missing', 'might', 'hex']).errors).toEqual(
+      ['missing', 'might', 'hex'].map((group) => `${attack}: CLEANSE stackGroup has no cleanseable debuff ${group}`),
+    );
+  });
+
+  it('accepts max-HP healing only within (0, 1] and without damage-based healing', () => {
+    const skillWithHeal = (fields: { maxHpPct: number; ratioOfDamage?: number }) => ({
+      id: attack, kind: 'active', levels: [{ level: 1, effects: [{ type: 'HEAL_SELF', ...fields }] }],
+    });
+    const skill = CombatSkillSchema.parse(skillWithHeal({ maxHpPct: 1 }));
+    expect(skill.requiresShield).toBe(false);
+    expect(skill.levels[0].effects).toEqual([{ type: 'HEAL_SELF', maxHpPct: 1 }]);
+    expect(() => CombatSkillSchema.parse(skillWithHeal({ maxHpPct: 0.25, ratioOfDamage: 0.5 }))).toThrow('not both');
+    for (const maxHpPct of [0, -0.25, 1.01, Infinity]) {
+      expect(CombatSkillSchema.safeParse(skillWithHeal({ maxHpPct })).success).toBe(false);
+    }
   });
 
   it('enforces equipment, consumable, starter, skill level and quest schema invariants', () => {

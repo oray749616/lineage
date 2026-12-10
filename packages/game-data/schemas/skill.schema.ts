@@ -36,13 +36,20 @@ export const CombatSkillEffectSchema = z.discriminatedUnion('type', [
     type: z.literal('DEAL_DAMAGE'), damageType: DamageTypeSchema, scalingStat: z.enum(['pAtk', 'mAtk']),
     power: nonnegative.default(0), ratio: positive.default(1), canCrit: z.boolean().default(true), ignoreShield: z.boolean().default(false),
   }).strict(),
-  z.object({ type: z.literal('HEAL_SELF'), ratioOfDamage: nonnegative.optional(), flat: nonnegative.optional(), mAtkRatio: nonnegative.optional() }).strict(),
+  z.object({
+    type: z.literal('HEAL_SELF'), ratioOfDamage: nonnegative.optional(),
+    flat: nonnegative.optional(), mAtkRatio: nonnegative.optional(), maxHpPct: z.number().finite().gt(0).max(1).optional(),
+  }).strict(),
   z.object({ type: z.literal('RESTORE_MP'), flat: positive }).strict(),
   z.object({
     type: z.literal('APPLY_STATUS'), target: z.enum(['self', 'enemy']), statusId: NamespacedIdSchema,
     chance: z.number().min(0).max(1), durationMs: counter.min(100).multipleOf(100),
   }).strict(),
-  z.object({ type: z.literal('CLEANSE'), maxCount: z.number().int().min(1).max(10).default(1) }).strict(),
+  z.object({
+    type: z.literal('CLEANSE'), maxCount: z.number().int().min(1).max(10).default(1),
+    stackGroups: z.array(z.string().trim().min(1)).nonempty()
+      .refine((groups) => new Set(groups).size === groups.length, { message: 'Cleanse stack groups must be unique.' }).optional(),
+  }).strict(),
 ]);
 /** 单个技能等级的配置阶梯（同一 skillId 可按 1..N 连续扩展等级）。 */
 export const CombatSkillLevelSchema = z.object({
@@ -60,12 +67,13 @@ export const CombatSkillLevelSchema = z.object({
  * 战斗技能静态定义：
  * - levels 必须从 1 开始严格连续递增；
  * - passive 仅允许 passiveModifiers，toggle 仅允许 toggleStatusId，其余主动/增益/歌舞类仅允许 effects；
- * - HEAL_SELF 在“伤害吸血（ratioOfDamage）”与“直接治疗（flat / mAtkRatio）”之间二选一。
+ * - HEAL_SELF 在“伤害吸血（ratioOfDamage）”与“直接治疗（flat / mAtkRatio / maxHpPct）”之间二选一。
  */
 export const CombatSkillSchema = z.object({
   id: NamespacedIdSchema,
   kind: z.enum(['passive', 'active', 'buff', 'toggle', 'song', 'dance']),
   requiredWeaponTypes: z.array(WeaponTypeSchema).nonempty().optional(),
+  requiresShield: z.boolean().default(false),
   levels: z.array(CombatSkillLevelSchema).nonempty(),
   customHandler: NamespacedIdSchema.optional(),
 }).strict().superRefine(({ kind, levels }, ctx) => {
@@ -82,7 +90,7 @@ export const CombatSkillSchema = z.object({
     effects?.forEach((effect, effectIndex) => {
       if (effect.type !== 'HEAL_SELF') return;
       const drain = effect.ratioOfDamage !== undefined;
-      const direct = effect.flat !== undefined || effect.mAtkRatio !== undefined;
+      const direct = effect.flat !== undefined || effect.mAtkRatio !== undefined || effect.maxHpPct !== undefined;
       if (drain === direct) ctx.addIssue({ code: 'custom', path: ['levels', index, 'effects', effectIndex], message: 'Specify damage-based or direct healing, not both.' });
     });
   });

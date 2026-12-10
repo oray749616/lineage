@@ -1,7 +1,7 @@
 import { EquipmentSlotSchema, GRADE_MIN_LEVEL, SkillIdSchema, isSlotCompatible } from '@lineage/game-data';
 import type { EquipmentSlot, GameDataRegistry, Item, SkillId, UnlockCondition } from '@lineage/game-data';
 import { MAX_OFFLINE_MS, MAX_SUBCLASS_SLOTS, SUBCLASS_START_LEVEL, SUBCLASS_UNLOCK_LEVEL, TICK_MS } from '../contracts';
-import type { ActiveStatusInstance, ClassSlotState, CommandResult, EmitEvent, EngineState, GameCommand, GameEvent, InventorySnapshot, OfflineSummary, QuestSnapshot, UiSnapshot } from '../contracts';
+import type { ActiveStatusInstance, CertificationTier, ClassSlotState, CommandResult, EmitEvent, EngineState, GameCommand, GameEvent, InventorySnapshot, OfflineSummary, QuestSnapshot, UiSnapshot } from '../contracts';
 import { buildModifierContext, ModifierPipeline } from '../modifiers/pipeline';
 import { parseEngineState } from '../persistence/schema';
 import { addItem, canAddItems, getItemQty, getOwnedItemQty, hasAllInputs, removeItem } from '../systems/bank';
@@ -102,7 +102,8 @@ function checkRestoredReferences(state: EngineState, registry: GameDataRegistry)
       }
     }
     for (const [tier, id] of Object.entries(slot.claimedCertifications)) {
-      requireRef(index > 0 && registry.subclassCertifications.get(id)?.requiredSubclassLevel === Number(tier), 'classSlots.claimedCertifications', id);
+      requireRef(index > 0 && registry.subclassCertifications.get(id)?.allowedSubclassLevels.includes(Number(tier) as CertificationTier) === true,
+        'classSlots.claimedCertifications', id);
     }
   });
   for (const [id, count] of certificationCounts(state)) {
@@ -466,7 +467,7 @@ export class GameEngine {
         const slot = Number.isInteger(subclassSlotIndex) && subclassSlotIndex > 0 ? state.classSlots[subclassSlotIndex] : undefined;
         if (!slot) return fail('INVALID_SUBCLASS_SLOT');
         const cert = this.registry.subclassCertifications.get(certificationId);
-        if (!cert || cert.requiredSubclassLevel !== tier) return fail('INVALID_CERTIFICATION');
+        if (!cert?.allowedSubclassLevels.includes(tier)) return fail('INVALID_CERTIFICATION');
         if (levelForXp(slot.xp) < tier) return fail('LEVEL_REQUIRED');
         if (Object.hasOwn(slot.claimedCertifications, tier)) return fail('CERTIFICATION_ALREADY_CLAIMED');
         if ((certificationCounts(state).get(cert.id) ?? 0) >= cert.maxLevel) return fail('CERTIFICATION_MAX_LEVEL');

@@ -13,7 +13,7 @@ import {
 } from './status';
 
 type CombatStats = DerivedCombatStats & { primaryStats: PrimaryStats };
-type CombatBase = Omit<DerivedCombatStats, 'attackIntervalMs' | 'stunResist' | 'sleepResist' | 'silenceResist' | 'rootResist' | 'dotResist'>;
+type CombatBase = Omit<DerivedCombatStats, 'attackIntervalMs' | 'lifeStealPct' | 'stunResist' | 'sleepResist' | 'silenceResist' | 'rootResist' | 'dotResist'>;
 
 function resolvePrimary(base: PrimaryStats, modifiers?: ModifierPipeline): PrimaryStats {
   if (!modifiers) return base;
@@ -32,6 +32,7 @@ function resolveCombat(base: CombatBase, primaryStats: PrimaryStats, modifiers?:
     hpRegen: val('hpRegen'), mpRegen: val('mpRegen'), pAtk: val('pAtk', 1), mAtk: val('mAtk'), pDef: val('pDef'), mDef: val('mDef'),
     atkSpd, castSpd: val('castSpd', 50), pCritRate: val('pCritRate', 0, 1), mCritRate: val('mCritRate', 0, 1),
     critDamage: val('critDamage', 1), accuracy: val('accuracy'), evasion: val('evasion'), attackIntervalMs: attackInterval(atkSpd),
+    lifeStealPct: modifiers?.computeStat('lifeStealPct', 0, { min: 0, max: 1 }) ?? 0,
     stunResist: resist('stunResist'), sleepResist: resist('sleepResist'), silenceResist: resist('silenceResist'),
     rootResist: resist('rootResist'), dotResist: resist('dotResist'),
   };
@@ -109,6 +110,10 @@ export function tickRegen(state: EngineState, stats: DerivedCombatStats): void {
   }
 }
 
+function healingAmount(raw: number, missingHp: number, modifiers?: ModifierPipeline): number {
+  return Math.min(missingHp, Math.round(modifiers?.computeStat('healReceivedPct', raw, { min: 0 }) ?? raw));
+}
+
 /** 至少有一项效果能够生效才消耗库存；药水冷却按物品 ID 独立记录。 */
 export function useConsumable(
   state: EngineState, item: Item | undefined, stats: DerivedCombatStats, registry: GameDataRegistry, modifiers: ModifierPipeline, emit: EmitEvent,
@@ -117,7 +122,7 @@ export function useConsumable(
   if (item?.category !== 'consumable' || !effect) return 'INVALID_CONSUMABLE';
   const { combat } = state;
   if (combat.playerCooldowns[item.id] || !getItemQty(state, item.id)) return 'CANNOT_USE_CONSUMABLE';
-  const heal = effect.healHp ? Math.min(stats.maxHp - combat.playerHp, Math.round(modifiers.computeStat('healReceivedPct', effect.healHp, { min: 0 }))) : 0;
+  const heal = effect.healHp ? healingAmount(effect.healHp, stats.maxHp - combat.playerHp, modifiers) : 0;
   const restore = Math.min(stats.maxMp - combat.playerMp, effect.restoreMp ?? 0);
   const cleanse = effect.cleanseDebuffs && hasCleanseableDebuff(combat.playerStatuses, registry);
   const status = effect.applyStatusId && canApplyStatus(combat.playerStatuses, effect.applyStatusId, registry) ? effect.applyStatusId : undefined;
@@ -198,7 +203,7 @@ function needsSkill(choice: SkillChoice, hp: number, mp: number, stats: DerivedC
     switch (effect.type) {
       case 'HEAL_SELF': return effect.ratioOfDamage !== undefined || hp < stats.maxHp;
       case 'RESTORE_MP': return mp < stats.maxMp;
-      case 'CLEANSE': return hasCleanseableDebuff(statuses, registry);
+      case 'CLEANSE': return hasCleanseableDebuff(statuses, registry, effect.stackGroups);
       default: return true;
     }
   });
@@ -210,12 +215,14 @@ function selectPlayerSkill(state: EngineState, registry: GameDataRegistry, stats
   const { combat } = state;
   const silenced = isSilenced(combat.playerStatuses, registry);
   const weaponType = registry.items.get(state.equipment.weapon ?? '')?.weaponType;
+  const shieldEquipped = registry.items.get(state.equipment.shield ?? '')?.equipSlot === 'shield';
   const ready = (id: string): SkillChoice | undefined => {
     if (slot.disabledSkills.includes(id) || combat.playerCooldowns[id]) return;
     const skill = registry.combatSkills.get(id);
     const level = skill?.levels[(slot.learnedSkills[id] ?? 0) - 1];
     if (!skill || !level || skill.kind === 'passive' || skill.kind === 'toggle') return;
     if (skill.requiredWeaponTypes && (!weaponType || !skill.requiredWeaponTypes.includes(weaponType))) return;
+    if (skill.requiresShield && !shieldEquipped) return;
     if (effectiveMpCost(level, modifiers) > combat.playerMp || level.hpCost >= combat.playerHp) return;
     const choice = { skill, level };
     if ((!silenced || !isBlockedBySilence(choice)) && needsSkill(choice, combat.playerHp, combat.playerMp, stats, combat.playerStatuses, registry)) return choice;
@@ -357,12 +364,24 @@ function applySkill(
         if (isPlayer) encounter.monsterHp -= lastDamage;
         else combat.playerHp -= lastDamage;
         emit({ ...event, damage: lastDamage, isCrit, isMiss: false, shotUsed: shot?.id ?? null });
+        if (lastDamage > 0 && !skill && physical && attacker.lifeStealPct > 0
+          && (!isPlayer || registry.items.get(state.equipment.weapon ?? '')?.weaponType !== 'bow')) {
+          const drain = lastDamage * attacker.lifeStealPct;
+          const amount = healingAmount(drain, attacker.maxHp - hp, selfMods);
+          if (amount > 0) {
+            if (isPlayer) combat.playerHp += amount;
+            else encounter.monsterHp += amount;
+            emit({ type: 'COMBAT_HEAL', target: side, source: 'lifesteal', amount });
+          }
+        }
         if (breakStatusesOnDamage(enemy, enemySide, registry, emit)) updateStatuses(enemySide);
         break;
       }
       case 'HEAL_SELF': {
-        const base = effect.ratioOfDamage === undefined ? (effect.flat ?? 0) + attacker.mAtk * (effect.mAtkRatio ?? 0) : lastDamage * effect.ratioOfDamage;
-        const amount = Math.min(attacker.maxHp - hp, Math.round(selfMods?.computeStat('healReceivedPct', base, { min: 0 }) ?? base));
+        const base = effect.ratioOfDamage === undefined
+          ? (effect.flat ?? 0) + attacker.mAtk * (effect.mAtkRatio ?? 0) + attacker.maxHp * (effect.maxHpPct ?? 0)
+          : lastDamage * effect.ratioOfDamage;
+        const amount = healingAmount(base, attacker.maxHp - hp, selfMods);
         if (amount <= 0) break;
         if (isPlayer) combat.playerHp += amount;
         else encounter.monsterHp += amount;
@@ -379,7 +398,7 @@ function applySkill(
         break;
       }
       case 'CLEANSE': {
-        if (cleanseDebuffs(self, side, effect.maxCount, registry, emit).modifiersChanged) updateStatuses(side);
+        if (cleanseDebuffs(self, side, effect.maxCount, registry, emit, effect.stackGroups).modifiersChanged) updateStatuses(side);
         break;
       }
       case 'APPLY_STATUS': {
@@ -530,7 +549,7 @@ export function tickCombat(
     const skill = registry.combatSkills.get(skillId)!;
     const level = skill.levels[skillLevel - 1]!;
     const choice = { skill, level };
-    if (encounter.monsterCooldowns[skillId] || skill.requiredWeaponTypes || (silenced && isBlockedBySilence(choice))
+    if (encounter.monsterCooldowns[skillId] || skill.requiredWeaponTypes || skill.requiresShield || (silenced && isBlockedBySilence(choice))
       || effectiveMpCost(level, foe.modifiers) > encounter.monsterMp || level.hpCost >= encounter.monsterHp
       || !needsSkill(choice, encounter.monsterHp, encounter.monsterMp, foe.stats, statuses, registry)) return [];
     return [{ choice, weight }];

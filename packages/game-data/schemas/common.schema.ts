@@ -69,7 +69,7 @@ export const StatusResistStatSchema = z.enum(['con', 'men', 'none']);
 export const ModifierStatSchema = z.enum([
   ...PrimaryStatSchema.options, 'miningIntervalMs', 'herbalismIntervalMs', 'smithingIntervalMs', 'alchemyIntervalMs',
   'doubleDropChance', 'maxHp', 'maxMp', 'hpRegen', 'mpRegen', 'pAtk', 'mAtk', 'pDef', 'mDef', 'atkSpd', 'castSpd',
-  'pCritRate', 'mCritRate', 'critDamage', 'accuracy', 'evasion', 'damageTakenPct', 'healReceivedPct', 'mpCostPct',
+  'pCritRate', 'mCritRate', 'critDamage', 'accuracy', 'evasion', 'damageTakenPct', 'healReceivedPct', 'mpCostPct', 'lifeStealPct',
   'stunResist', 'sleepResist', 'silenceResist', 'rootResist', 'dotResist',
 ]);
 

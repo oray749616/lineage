@@ -1,8 +1,8 @@
 import { expect, it } from 'bun:test';
-import { GameEngine, xpForLevel } from '@lineage/engine';
+import { deserializeSave, GameEngine, serializeSave, xpForLevel } from '@lineage/engine';
 import type { EquipmentSlot } from '@lineage/game-data';
 import { ModifierPipeline } from '../src/modifiers/pipeline';
-import { cert, item, job, m15, race, scenario, skill, status } from './fixtures/m15-pack';
+import { cert, item, job, m15, metadata, race, scenario, skill, status } from './fixtures/m15-pack';
 
 const add = (starterJobId: string) => ({ type: 'ADD_SUBCLASS', starterJobId } as const);
 const switchTo = (slotIndex: number) => ({ type: 'SWITCH_CLASS_SLOT', slotIndex } as const);
@@ -88,6 +88,36 @@ it('claims all certification tiers once, enforcing per-definition level caps glo
   expect(ready.getUiSnapshot().combat.playerMaxHp).toBe(mainMax + 30);
   expect(ready.dispatch(switchTo(1)).ok).toBe(true);
   expect(ready.getUiSnapshot().combat.playerMaxHp).toBe(106);
+});
+
+it('claims the same certification at 65 and 70, preserves both ranks on load and rejects invalid claims', () => {
+  const created = scenario((state) => { state.classSlots[0]!.xp = xpForLevel(75); });
+  expect(created.dispatch(add(job.alt)).ok).toBe(true);
+  expect(created.dispatch(add(job.third)).ok).toBe(true);
+  const state = created.exportState();
+  state.classSlots[1]!.xp = xpForLevel(65);
+  state.classSlots[2]!.xp = xpForLevel(75);
+  const at65 = GameEngine.fromState(state, m15);
+  const baseHp = at65.getUiSnapshot().derivedStats.maxHp;
+  expect(at65.dispatch(claim(1, 65, cert.second)).ok).toBe(true);
+  expect(at65.getUiSnapshot().derivedStats.maxHp).toBe(baseHp + 10);
+  expect(at65.dispatch(claim(1, 70, cert.second))).toMatchObject({ code: 'LEVEL_REQUIRED' });
+  const advanced = at65.exportState();
+  advanced.classSlots[1]!.xp = xpForLevel(70);
+  const at70 = GameEngine.fromState(advanced, m15);
+  expect(at70.dispatch(claim(1, 70, cert.second)).ok).toBe(true);
+  expect(at70.dispatch(claim(1, 70, cert.second))).toMatchObject({ code: 'CERTIFICATION_ALREADY_CLAIMED' });
+  expect(at70.dispatch(claim(2, 65, cert.second))).toMatchObject({ code: 'CERTIFICATION_MAX_LEVEL' });
+  expect(at70.dispatch(claim(2, 75, cert.second))).toMatchObject({ code: 'INVALID_CERTIFICATION' });
+
+  const resumed = deserializeSave(serializeSave(at70, metadata), m15);
+  expect(resumed.exportState()).toEqual(at70.exportState());
+  expect(resumed.getUiSnapshot().derivedStats.maxHp).toBe(baseHp + 20);
+  const invalid = resumed.exportState();
+  invalid.classSlots[2]!.claimedCertifications[75] = cert.second;
+  expect(() => GameEngine.fromState(invalid, m15)).toThrow('Invalid save reference classSlots.claimedCertifications');
+  invalid.classSlots[2]!.claimedCertifications = { 65: cert.second };
+  expect(() => GameEngine.fromState(invalid, m15)).toThrow('Invalid save reference certification maxLevel');
 });
 
 it('learns skills sequentially, charges SP and gold, and upgrades live modifiers', () => {

@@ -96,6 +96,115 @@ it('honors skill bar priority, costs, weapon and control gates, and falls back t
   }
 });
 
+it('casts shield skills only with an equipped shield and falls back after removing or displacing it', () => {
+  const engine = scenario((s) => { s.bank = { [item.shield]: 1, [item.greatsword]: 1 }; });
+  expect(engine.dispatch({ type: 'LEARN_SKILL', skillId: skill.shield_strike }).ok).toBe(true);
+  expect(engine.dispatch(bar(skill.shield_strike, skill.strike)).ok).toBe(true);
+  expect(engine.dispatch({ type: 'EQUIP_ITEM', itemId: item.shield, slot: 'shield' }).ok).toBe(true);
+  expect(engine.dispatch(start()).ok).toBe(true);
+  expect(attacks(engine.step(2400))[0]?.skillId).toBe(skill.shield_strike);
+
+  expect(engine.dispatch({ type: 'UNEQUIP_SLOT', slot: 'shield' }).ok).toBe(true);
+  expect(attacks(engine.step(2400))[0]?.skillId).toBe(skill.strike);
+
+  expect(engine.dispatch({ type: 'EQUIP_ITEM', itemId: item.shield, slot: 'shield' }).ok).toBe(true);
+  expect(engine.dispatch({ type: 'EQUIP_ITEM', itemId: item.greatsword, slot: 'weapon' }).ok).toBe(true);
+  expect(engine.getInventorySnapshot().equipment).toEqual({ weapon: item.greatsword });
+  expect(engine.dispatch(toggle(skill.strike, false)).ok).toBe(true);
+  expect(attacks(engine.step(2400))[0]?.skillId).toBe('');
+});
+
+it('skips shield skills even if a monster definition bypasses pack validation', () => {
+  const monsters = new Map(m15.monsters).set(monster.tank, {
+    ...m15.monsters.get(monster.tank)!, skills: [{ skillId: skill.shield_strike, skillLevel: 1, weight: 1 }],
+  });
+  const engine = new GameEngine({ ...m15, monsters }, { seed: 1 });
+  expect(engine.dispatch(start()).ok).toBe(true);
+  expect(attacks(engine.step(2400), 'monster')).toEqual([]);
+});
+
+it('skips an unnecessary targeted cleanse, removes only poison when present and preserves generic cleanse', () => {
+  const run = (skillId: string, debuffs: string[], elapsedMs: number) => {
+    const engine = scenario((s) => { s.combat.playerStatuses = debuffs.map((id) => instance(id)); });
+    if (skillId === skill.antidote) expect(engine.dispatch({ type: 'LEARN_SKILL', skillId }).ok).toBe(true);
+    only(engine, skillId);
+    expect(engine.dispatch(start()).ok).toBe(true);
+    const events = engine.step(elapsedMs);
+    return {
+      events,
+      cleansed: events.filter((event) => event.type === 'STATUS_CLEANSED'),
+      remaining: engine.getUiSnapshot().combat.playerStatuses.map(({ statusId }) => statusId),
+    };
+  };
+  const onlyBleed = run(skill.antidote, [status.bleed], 2400);
+  expect(attacks(onlyBleed.events)[0]?.skillId).toBe('');
+  expect(onlyBleed.cleansed).toEqual([]);
+  expect(onlyBleed.remaining).toContain(status.bleed);
+  const both = run(skill.antidote, [status.bleed, status.poison], 100);
+  expect(both.cleansed).toEqual([{ type: 'STATUS_CLEANSED', target: 'player', statusId: status.poison }]);
+  expect(both.remaining).toEqual([status.bleed]);
+  const generic = run(skill.cleanse, [status.bleed], 2400);
+  expect(generic.cleansed).toEqual([{ type: 'STATUS_CLEANSED', target: 'player', statusId: status.bleed }]);
+  expect(generic.remaining).not.toContain(status.bleed);
+});
+
+it('heals using the max HP and healing modifier applied earlier by the same skill, capped at missing HP', () => {
+  for (const [hp, amount] of [[40, 55], [106, 40]] as const) {
+    const engine = scenario((s) => { s.combat.playerHp = hp; });
+    expect(engine.dispatch({ type: 'LEARN_SKILL', skillId: skill.rally }).ok).toBe(true);
+    only(engine, skill.rally);
+    expect(engine.dispatch(start()).ok).toBe(true);
+    expect(engine.step(100)).toEqual([
+      { type: 'STATUS_APPLIED', target: 'player', statusId: status.rally, durationMs: 10_000, stacks: 1 },
+      { type: 'COMBAT_HEAL', target: 'player', source: 'skill', skillId: skill.rally, amount },
+    ]);
+    expect(engine.getUiSnapshot().combat).toMatchObject({ playerMaxHp: 146, playerHp: hp + amount });
+  }
+});
+
+it('steals life on landed unarmed and melee basic attacks, applying heal modifiers and the HP cap', () => {
+  for (const [weapon, hp] of [[undefined, 40], [item.sword, 40], [item.greatsword, 105]] as const) {
+    const engine = scenario((s) => {
+      if (weapon) s.equipment.weapon = weapon;
+      s.combat.playerHp = hp;
+      s.combat.playerStatuses = [instance(status.vampiric)];
+    });
+    only(engine, skill.strike);
+    expect(engine.dispatch(toggle(skill.strike, false)).ok).toBe(true);
+    expect(engine.dispatch(start()).ok).toBe(true);
+    expect(engine.getUiSnapshot().derivedStats.lifeStealPct).toBe(0.5);
+    const events = engine.step(2400);
+    const hit = attacks(events)[0]!;
+    expect(hit).toMatchObject({ skillId: '', isMiss: false, damageType: 'physical' });
+    const amount = Math.min(106 - hp, Math.round(hit.damage * 0.5 * 1.5));
+    expect(amount).toBeGreaterThan(0);
+    expect(events[events.indexOf(hit) + 1]).toEqual({ type: 'COMBAT_HEAL', target: 'player', source: 'lifesteal', amount });
+    expect(engine.getUiSnapshot().combat.playerHp).toBe(hp + amount - attacks(events, 'monster')[0]!.damage);
+  }
+});
+
+it('never steals life on a miss, bow basic attack, active physical skill or magic skill', () => {
+  const cases = [
+    { seed: 2, chosen: '', weapon: undefined, damageType: 'physical', isMiss: true },
+    { seed: 1, chosen: '', weapon: item.bow, damageType: 'physical', isMiss: false },
+    { seed: 1, chosen: skill.strike, weapon: item.sword, damageType: 'physical', isMiss: false },
+    { seed: 1, chosen: skill.magic, weapon: item.sword, damageType: 'magic', isMiss: false },
+  ];
+  for (const { seed, chosen, weapon, damageType, isMiss } of cases) {
+    const engine = scenario((s) => {
+      if (weapon) s.equipment.weapon = weapon;
+      s.combat.playerHp = 40;
+      s.combat.playerStatuses = [instance(status.vampiric)];
+    }, seed);
+    only(engine, chosen || skill.strike);
+    if (!chosen) expect(engine.dispatch(toggle(skill.strike, false)).ok).toBe(true);
+    expect(engine.dispatch(start()).ok).toBe(true);
+    const events = engine.step(2400);
+    expect(attacks(events)[0]).toMatchObject({ skillId: chosen, damageType, isMiss });
+    expect(events).not.toContainEqual(expect.objectContaining({ type: 'COMBAT_HEAL', source: 'lifesteal' }));
+  }
+});
+
 it('matches shot grade, uses each kind for its attack, scales cast time, and handles the last charge', () => {
   const engine = scenario((s) => { s.equipment.weapon = item.sword; s.bank = { [item.soul]: 2, [item.spirit]: 2, [item.wrong]: 2 }; });
   only(engine, skill.magic);
@@ -285,9 +394,9 @@ it('does not starve longer monster skills, allows silenced MP physical skills, a
   const slowSkill = 'm15:cskill:slow_hit';
   const mpPhysical = 'm15:cskill:mp_strike';
   const skills = new Map(m15.combatSkills)
-    .set(fastSkill, { id: fastSkill, kind: 'active', levels: [{ level: 1, mpCost: 0, hpCost: 0, castTimeMs: 900, cooldownMs: 0, effects: [{ type: 'DEAL_DAMAGE', damageType: 'physical', scalingStat: 'pAtk', power: 1, ratio: 1, canCrit: false, ignoreShield: false }] }] })
-    .set(slowSkill, { id: slowSkill, kind: 'active', levels: [{ level: 1, mpCost: 0, hpCost: 0, castTimeMs: 2400, cooldownMs: 0, effects: [{ type: 'DEAL_DAMAGE', damageType: 'physical', scalingStat: 'pAtk', power: 1, ratio: 1, canCrit: false, ignoreShield: false }] }] })
-    .set(mpPhysical, { id: mpPhysical, kind: 'active', levels: [{ level: 1, mpCost: 5, hpCost: 0, castTimeMs: 0, cooldownMs: 0, effects: [{ type: 'DEAL_DAMAGE', damageType: 'physical', scalingStat: 'pAtk', power: 2, ratio: 1, canCrit: false, ignoreShield: false }] }] });
+    .set(fastSkill, { id: fastSkill, kind: 'active', requiresShield: false, levels: [{ level: 1, mpCost: 0, hpCost: 0, castTimeMs: 900, cooldownMs: 0, effects: [{ type: 'DEAL_DAMAGE', damageType: 'physical', scalingStat: 'pAtk', power: 1, ratio: 1, canCrit: false, ignoreShield: false }] }] })
+    .set(slowSkill, { id: slowSkill, kind: 'active', requiresShield: false, levels: [{ level: 1, mpCost: 0, hpCost: 0, castTimeMs: 2400, cooldownMs: 0, effects: [{ type: 'DEAL_DAMAGE', damageType: 'physical', scalingStat: 'pAtk', power: 1, ratio: 1, canCrit: false, ignoreShield: false }] }] })
+    .set(mpPhysical, { id: mpPhysical, kind: 'active', requiresShield: false, levels: [{ level: 1, mpCost: 5, hpCost: 0, castTimeMs: 0, cooldownMs: 0, effects: [{ type: 'DEAL_DAMAGE', damageType: 'physical', scalingStat: 'pAtk', power: 2, ratio: 1, canCrit: false, ignoreShield: false }] }] });
   const duoMonster = {
     ...m15.monsters.get(monster.tank)!,
     stats: { ...m15.monsters.get(monster.tank)!.stats, pAtk: 1, evasion: 1000 },

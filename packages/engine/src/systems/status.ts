@@ -74,14 +74,18 @@ export function removeStatusById(list: ActiveStatusInstance[], target: CombatSid
   return true;
 }
 
-function isCleanseable(def: StatusEffect): boolean { return def.category === 'debuff' && def.cleanseable; }
+function isCleanseable(def: StatusEffect, stackGroups?: readonly string[]): boolean {
+  return def.category === 'debuff' && def.cleanseable && (stackGroups === undefined || stackGroups.includes(def.stackGroup));
+}
 
-export function cleanseDebuffs(list: ActiveStatusInstance[], target: CombatSide, maxCount: number, registry: GameDataRegistry, emit: EmitEvent) {
+export function cleanseDebuffs(
+  list: ActiveStatusInstance[], target: CombatSide, maxCount: number, registry: GameDataRegistry, emit: EmitEvent, stackGroups?: readonly string[],
+) {
   let cleansed = 0;
   let modifiersChanged = false;
   for (let i = 0; i < list.length && cleansed < maxCount;) {
     const def = registry.statuses.get(list[i]!.statusId)!;
-    if (!isCleanseable(def)) { i++; continue; }
+    if (!isCleanseable(def, stackGroups)) { i++; continue; }
     removeAt(list, i, target, 'STATUS_CLEANSED', emit);
     cleansed++;
     modifiersChanged ||= def.modifiers.length > 0;
@@ -112,8 +116,8 @@ export function isSilenced(list: readonly ActiveStatusInstance[], registry: Game
   return hasControl(list, 'silence', registry);
 }
 
-export function hasCleanseableDebuff(list: readonly ActiveStatusInstance[], registry: GameDataRegistry): boolean {
-  return list.some(({ statusId }) => isCleanseable(registry.statuses.get(statusId)!));
+export function hasCleanseableDebuff(list: readonly ActiveStatusInstance[], registry: GameDataRegistry, stackGroups?: readonly string[]): boolean {
+  return list.some(({ statusId }) => isCleanseable(registry.statuses.get(statusId)!, stackGroups));
 }
 
 export function collectStatusModifiers(list: readonly ActiveStatusInstance[], registry: GameDataRegistry): ModifierEntry[] {

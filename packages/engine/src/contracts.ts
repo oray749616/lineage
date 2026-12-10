@@ -59,7 +59,11 @@ export type GameCommand =
 export type CommandResult = { ok: true; events: GameEvent[] } | { ok: false; code: string; events: [] };
 export type StopReason = 'PLAYER_REQUEST' | 'OUT_OF_MATERIALS' | 'PLAYER_DEFEATED' | 'CAPACITY_LIMIT';
 export type CombatSide = 'player' | 'monster';
-type RecoverySource = { source: 'consumable'; itemId: string } | { source: 'skill'; skillId: string } | { source: 'status'; statusId: string };
+type RecoverySource =
+  | { source: 'consumable'; itemId: string }
+  | { source: 'skill'; skillId: string }
+  | { source: 'status'; statusId: string }
+  | { source: 'lifesteal' };
 /** 引擎输出的结构化事件（零硬编码文案，供战斗视口动效、日志与离线汇总消费）。 */
 export type GameEvent =
   | { type: 'SKILL_XP_GAINED'; skillId: SkillId; amount: number }
@@ -187,6 +191,7 @@ export interface DerivedCombatStats {
   readonly pCritRate: number;
   readonly mCritRate: number;
   readonly critDamage: number;
+  readonly lifeStealPct: number;
   readonly stunResist: number;
   readonly sleepResist: number;
   readonly silenceResist: number;
