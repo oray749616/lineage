@@ -70,13 +70,15 @@ function withEntry<T>(map: ReadonlyMap<string, T>, id: string, value: T): Map<st
 }
 
 describe('core pack and integrity validation', () => {
-  it('loads the complete Step 3A core pack without later-step entities', () => {
+  it('loads the complete Step 3A and 3B core pack without Step 3C entities', () => {
     const { registry, locales } = loadCoreGameData();
-    const { races, jobs, subclassCertifications, ...laterCollections } = registry;
+    const { races, jobs, subclassCertifications, combatSkills, statuses, ...laterCollections } = registry;
     expect(races.size).toBe(4);
     expect(jobs.size).toBe(76);
     expect(subclassCertifications.size).toBe(10);
-    expect(Object.keys(laterCollections)).toHaveLength(11);
+    expect(combatSkills.size).toBe(91);
+    expect(statuses.size).toBeGreaterThan(0);
+    expect(Object.keys(laterCollections)).toHaveLength(9);
     for (const collection of Object.values(laterCollections)) expect(collection.size).toBe(0);
 
     const distribution = {
@@ -96,7 +98,30 @@ describe('core pack and integrity validation', () => {
     for (const job of jobs.values()) {
       expect(job.id).toMatch(/^core:job:[a-z][a-z_]+$/);
       expect(job.canBeSubclass).toBe(!['core:job:warsmith', 'core:job:maestro'].includes(job.id));
-      expect(job.learnableSkills).toEqual([]);
+      if (job.tier >= 2) {
+        expect(job.learnableSkills).toEqual([]);
+      } else {
+        expect(job.learnableSkills.length).toBeGreaterThan(0);
+        const history = job.parentJobId ? [jobs.get(job.parentJobId!)!, job] : [job];
+        const ranks = new Map<string, number[]>();
+        for (const { learnableSkills } of history) {
+          for (const { skillId, skillLevel } of learnableSkills) {
+            const levels = ranks.get(skillId) ?? [];
+            levels.push(skillLevel);
+            ranks.set(skillId, levels);
+          }
+        }
+        for (const [skillId, levels] of ranks) {
+          expect({ jobId: job.id, skillId, levels: levels.sort((a, b) => a - b) }).toEqual({
+            jobId: job.id, skillId, levels: levels.map((_, index) => index + 1),
+          });
+        }
+        if (job.id !== 'core:job:dwarven_fighter') {
+          const hasDamage = [...ranks].some(([skillId, levels]) => levels.some((level) =>
+            combatSkills.get(skillId)?.levels[level - 1]?.effects?.some((effect) => effect.type === 'DEAL_DAMAGE')));
+          expect({ jobId: job.id, hasDamage }).toEqual({ jobId: job.id, hasDamage: true });
+        }
+      }
       expect(job.passiveModifiers).toEqual([]);
       if (job.tier === 0) {
         expect(job.parentJobId).toBeNull();
@@ -108,6 +133,14 @@ describe('core pack and integrity validation', () => {
           raceId: job.raceId, tier: job.tier - 1, archetype: job.archetype,
         });
         expect(job.unlockConditions).toEqual([{ type: 'CHARACTER_LEVEL', minLevel: [0, 20, 40, 76][job.tier]! }]);
+      }
+    }
+    for (const [skillId, jobSlugs] of [
+      ['core:cskill:knight_heavy_armor_mastery', ['knight', 'elven_knight', 'palus_knight']],
+      ['core:cskill:scout_light_armor_mastery', ['rogue', 'elven_scout', 'assassin']],
+    ] as const) {
+      for (const slug of jobSlugs) {
+        expect(jobs.get(`core:job:${slug}`)!.learnableSkills).toContainEqual(expect.objectContaining({ skillId, skillLevel: 1 }));
       }
     }
 
@@ -130,7 +163,7 @@ describe('core pack and integrity validation', () => {
     expect(noviceStats.sort()).toEqual(['mAtk', 'mDef', 'pAtk', 'pDef']);
     expect(masterStats.sort()).toEqual(['castSpd', 'mAtk', 'mDef', 'pAtk', 'pCritRate', 'pDef']);
 
-    const entityIds = [...races.keys(), ...jobs.keys(), ...subclassCertifications.keys()];
+    const entityIds = [...races.keys(), ...jobs.keys(), ...subclassCertifications.keys(), ...combatSkills.keys(), ...statuses.keys()];
     expect(Object.keys(locales.entities).sort()).toEqual(entityIds.sort());
     expect(Object.keys(locales.skills)).toHaveLength(4);
     for (const { name, desc } of Object.values(locales.entities)) {
@@ -140,6 +173,58 @@ describe('core pack and integrity validation', () => {
       }
     }
     expect(validateGameDataIntegrity(registry, locales)).toEqual({ valid: true, errors: [] });
+  });
+
+  it('preserves representative Step 3B effects and equipment gates', () => {
+    const { registry: { combatSkills, statuses } } = loadCoreGameData();
+    const skill = (slug: string) => combatSkills.get(`core:cskill:${slug}`)!;
+    const shieldStun = skill('shield_stun');
+    expect(shieldStun.requiresShield).toBe(true);
+    for (const { effects } of shieldStun.levels) {
+      const stun = effects?.find((effect) => effect.type === 'APPLY_STATUS');
+      expect(stun?.target).toBe('enemy');
+      expect(statuses.get(stun!.statusId)?.control).toBe('stun');
+    }
+    for (const [slug, group] of [
+      ['antidote', 'poison'], ['cure_poison', 'poison'], ['bandage', 'bleed'], ['cure_bleeding', 'bleed'],
+    ] as const) {
+      for (const { effects } of skill(slug).levels) {
+        expect(effects).toEqual([{ type: 'CLEANSE', maxCount: 1, stackGroups: [group] }]);
+      }
+      const matching = [...statuses.values()].filter((status) => status.stackGroup === group);
+      expect(matching.length).toBeGreaterThan(0);
+      for (const status of matching) {
+        expect(status).toMatchObject({ category: 'debuff', cleanseable: true, dotDamageType: group === 'poison' ? 'magic' : 'physical' });
+        expect(status.tickIntervalMs! % 100).toBe(0);
+      }
+    }
+    const [roarBuff, roarHeal] = skill('battle_roar').levels[0].effects!;
+    expect(roarBuff).toMatchObject({ type: 'APPLY_STATUS', target: 'self' });
+    expect(roarHeal).toEqual({ type: 'HEAL_SELF', maxHpPct: 0.1 });
+    if (roarBuff?.type !== 'APPLY_STATUS') throw new Error('缺少战斗咆哮状态');
+    expect(statuses.get(roarBuff.statusId)?.modifiers).toContainEqual({ stat: 'maxHp', op: 'addPct', value: 0.1 });
+    const rage = skill('vampiric_rage').levels[0].effects![0];
+    expect(rage).toMatchObject({ type: 'APPLY_STATUS', target: 'self' });
+    if (rage?.type !== 'APPLY_STATUS') throw new Error('缺少吸血怒击状态');
+    expect(statuses.get(rage.statusId)?.modifiers).toContainEqual({ stat: 'lifeStealPct', op: 'flat', value: 0.06 });
+    for (const [slug, condition] of [
+      ['bow_mastery', { type: 'WEAPON_TYPE', weaponTypes: ['bow'] }],
+      ['polearm_mastery', { type: 'WEAPON_TYPE', weaponTypes: ['polearm'] }],
+      ['heavy_armor_mastery', { type: 'ARMOR_TYPE', armorType: 'heavy' }],
+      ['knight_heavy_armor_mastery', { type: 'ARMOR_TYPE', armorType: 'heavy' }],
+      ['scout_light_armor_mastery', { type: 'ARMOR_TYPE', armorType: 'light' }],
+      ['shield_mastery', { type: 'SHIELD_EQUIPPED' }],
+    ] as const) {
+      expect(skill(slug).kind).toBe('passive');
+      for (const { passiveModifiers } of skill(slug).levels) {
+        expect(passiveModifiers).toContainEqual(expect.objectContaining({ condition }));
+      }
+    }
+    for (const slug of ['wind_strike', 'ice_bolt', 'blaze', 'aqua_swirl', 'twister', 'flame_strike', 'solar_flare', 'shadow_flare']) {
+      for (const { effects } of skill(slug).levels) {
+        expect(effects).toEqual([expect.objectContaining({ type: 'DEAL_DAMAGE', damageType: 'magic', scalingStat: 'mAtk' })]);
+      }
+    }
   });
 
   it('reports missing recipe ingredients, monster zones and race starters', () => {

@@ -1,1 +1,8892 @@
-[]
+[
+  {
+    "id": "core:cskill:accuracy",
+    "kind": "toggle",
+    "levels": [
+      {
+        "level": 1,
+        "toggleStatusId": "core:status:accuracy_rank_1"
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:acumen",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:acumen_rank_1",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 6,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:acumen_rank_2",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:agility",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:agility_rank_1",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:antidote",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 3,
+        "castTimeMs": 400,
+        "cooldownMs": 5000,
+        "effects": [
+          {
+            "type": "CLEANSE",
+            "maxCount": 1,
+            "stackGroups": [
+              "poison"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:aqua_swirl",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "castTimeMs": 800,
+        "cooldownMs": 3200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 10,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 6,
+        "castTimeMs": 800,
+        "cooldownMs": 3200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 11.35,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 6,
+        "castTimeMs": 800,
+        "cooldownMs": 3200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 12.7,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 6,
+        "castTimeMs": 800,
+        "cooldownMs": 3200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 14.05,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 7,
+        "castTimeMs": 800,
+        "cooldownMs": 3200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 15.4,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 7,
+        "castTimeMs": 800,
+        "cooldownMs": 3200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 16.75,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 7,
+        "castTimeMs": 800,
+        "cooldownMs": 3200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 18.1,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 7,
+        "castTimeMs": 800,
+        "cooldownMs": 3200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 19.45,
+            "ratio": 1.22
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:attack_speed",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "atkSpd",
+            "op": "addPct",
+            "value": 0.05
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:attack_strengthening",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 4,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:might_rank_1",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 5,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:might_rank_2",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:bandage",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 3,
+        "castTimeMs": 500,
+        "cooldownMs": 5000,
+        "effects": [
+          {
+            "type": "CLEANSE",
+            "maxCount": 1,
+            "stackGroups": [
+              "bleed"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:battle_heal",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 10,
+        "castTimeMs": 500,
+        "cooldownMs": 4600,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 22,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 10,
+        "castTimeMs": 500,
+        "cooldownMs": 4600,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 24.65,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 11,
+        "castTimeMs": 500,
+        "cooldownMs": 4600,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 27.3,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 11,
+        "castTimeMs": 500,
+        "cooldownMs": 4600,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 29.95,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 12,
+        "castTimeMs": 500,
+        "cooldownMs": 4600,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 32.6,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 12,
+        "castTimeMs": 500,
+        "cooldownMs": 4600,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 35.25,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 13,
+        "castTimeMs": 500,
+        "cooldownMs": 4600,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 37.9,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 13,
+        "castTimeMs": 500,
+        "cooldownMs": 4600,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 40.55,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mpCost": 14,
+        "castTimeMs": 500,
+        "cooldownMs": 4600,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 43.2,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mpCost": 14,
+        "castTimeMs": 500,
+        "cooldownMs": 4600,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 45.85,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "mpCost": 15,
+        "castTimeMs": 500,
+        "cooldownMs": 4600,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 48.5,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "mpCost": 15,
+        "castTimeMs": 500,
+        "cooldownMs": 4600,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 51.15,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "mpCost": 16,
+        "castTimeMs": 500,
+        "cooldownMs": 4600,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 53.8,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "mpCost": 16,
+        "castTimeMs": 500,
+        "cooldownMs": 4600,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 56.45,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "mpCost": 17,
+        "castTimeMs": 500,
+        "cooldownMs": 4600,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 59.1,
+            "mAtkRatio": 0.9
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:battle_roar",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "castTimeMs": 400,
+        "cooldownMs": 18000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:battle_roar",
+            "chance": 1,
+            "durationMs": 45000
+          },
+          {
+            "type": "HEAL_SELF",
+            "maxHpPct": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:berserker_spirit",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 7,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:berserker_spirit_rank_1",
+            "chance": 1,
+            "durationMs": 45000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:blaze",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 7,
+        "castTimeMs": 850,
+        "cooldownMs": 3400,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 11,
+            "ratio": 1.24
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 7,
+        "castTimeMs": 850,
+        "cooldownMs": 3400,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 12.6,
+            "ratio": 1.24
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 7,
+        "castTimeMs": 850,
+        "cooldownMs": 3400,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 14.2,
+            "ratio": 1.24
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 7,
+        "castTimeMs": 850,
+        "cooldownMs": 3400,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 15.8,
+            "ratio": 1.24
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 8,
+        "castTimeMs": 850,
+        "cooldownMs": 3400,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 17.4,
+            "ratio": 1.24
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 8,
+        "castTimeMs": 850,
+        "cooldownMs": 3400,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 19,
+            "ratio": 1.24
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 8,
+        "castTimeMs": 850,
+        "cooldownMs": 3400,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 20.6,
+            "ratio": 1.24
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 8,
+        "castTimeMs": 850,
+        "cooldownMs": 3400,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 22.2,
+            "ratio": 1.24
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:bleed",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "castTimeMs": 500,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:bleed_rank_1",
+            "chance": 0.79,
+            "durationMs": 10000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 7,
+        "castTimeMs": 500,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:bleed_rank_2",
+            "chance": 0.82,
+            "durationMs": 10000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:body_resilience",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 4,
+        "castTimeMs": 400,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:body_resilience_rank_1",
+            "chance": 1,
+            "durationMs": 30000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:body_to_mind",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "hpCost": 20,
+        "castTimeMs": 1100,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "RESTORE_MP",
+            "flat": 14
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:boost_hp",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "maxHp",
+            "op": "flat",
+            "value": 18
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "maxHp",
+            "op": "flat",
+            "value": 24
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "maxHp",
+            "op": "flat",
+            "value": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:boost_mp",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "maxMp",
+            "op": "flat",
+            "value": 10
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "maxMp",
+            "op": "flat",
+            "value": 14
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:bow_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 3.05,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "bow"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 3.6,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "bow"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 4.15,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "bow"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 4.7,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "bow"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 5.25,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "bow"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 5.8,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "bow"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 6.35,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "bow"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 6.9,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "bow"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 7.45,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "bow"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 8,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "bow"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 8.55,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "bow"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 9.1,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "bow"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 9.65,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "bow"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 10.2,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "bow"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 10.75,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "bow"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:caster_robe_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 1.54,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 2.08,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 2.62,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 3.16,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 3.7,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 4.24,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 4.78,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 5.32,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:critical_chance",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pCritRate",
+            "op": "addPct",
+            "value": 0.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:critical_power",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "critDamage",
+            "op": "flat",
+            "value": 0.12
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "critDamage",
+            "op": "flat",
+            "value": 0.16
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:cure_bleeding",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 3,
+        "castTimeMs": 400,
+        "cooldownMs": 5000,
+        "effects": [
+          {
+            "type": "CLEANSE",
+            "maxCount": 1,
+            "stackGroups": [
+              "bleed"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:cure_poison",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "castTimeMs": 700,
+        "cooldownMs": 5000,
+        "effects": [
+          {
+            "type": "CLEANSE",
+            "maxCount": 1,
+            "stackGroups": [
+              "poison"
+            ]
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 4,
+        "castTimeMs": 700,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "CLEANSE",
+            "maxCount": 1,
+            "stackGroups": [
+              "poison"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:curse_chaos",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 4,
+        "castTimeMs": 700,
+        "cooldownMs": 12000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:lower_accuracy_rank_1",
+            "chance": 0.78,
+            "durationMs": 12000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:dagger_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 2.45,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "dagger"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 3.1,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "dagger"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 3.75,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "dagger"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 4.4,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "dagger"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 5.05,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "dagger"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 5.7,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "dagger"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 6.35,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "dagger"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 7,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "dagger"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:defense_strengthening",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 4,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:physical_guard_rank_1",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 5,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:physical_guard_rank_2",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:drain_health",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 4,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 5,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 4.65,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 5,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 5.3,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 6,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 5.95,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 6,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 6.6,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 6,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 7.25,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 7,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 7.9,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 7,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 8.55,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mpCost": 7,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 9.2,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mpCost": 8,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 9.85,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "mpCost": 8,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 10.5,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "mpCost": 8,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 11.15,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "mpCost": 9,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 11.8,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "mpCost": 9,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 12.45,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "mpCost": 9,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 13.1,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "mpCost": 10,
+        "castTimeMs": 900,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 13.75,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:dryad_root",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "castTimeMs": 900,
+        "cooldownMs": 10000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:root",
+            "chance": 0.74,
+            "durationMs": 6000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 5,
+        "castTimeMs": 900,
+        "cooldownMs": 10000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:root",
+            "chance": 0.755,
+            "durationMs": 6000
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 5,
+        "castTimeMs": 900,
+        "cooldownMs": 10000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:root",
+            "chance": 0.77,
+            "durationMs": 6000
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 6,
+        "castTimeMs": 900,
+        "cooldownMs": 10000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:root",
+            "chance": 0.785,
+            "durationMs": 6000
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 6,
+        "castTimeMs": 900,
+        "cooldownMs": 10000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:root",
+            "chance": 0.8,
+            "durationMs": 6000
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 6,
+        "castTimeMs": 900,
+        "cooldownMs": 10000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:root",
+            "chance": 0.815,
+            "durationMs": 6000
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 7,
+        "castTimeMs": 900,
+        "cooldownMs": 10000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:root",
+            "chance": 0.83,
+            "durationMs": 6000
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 7,
+        "castTimeMs": 900,
+        "cooldownMs": 10000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:root",
+            "chance": 0.845,
+            "durationMs": 6000
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mpCost": 7,
+        "castTimeMs": 900,
+        "cooldownMs": 10000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:root",
+            "chance": 0.86,
+            "durationMs": 6000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:dwarven_sword_blunt_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 2.63,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword"
+              ]
+            }
+          },
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 2.83,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 3.26,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword"
+              ]
+            }
+          },
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 3.51,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 3.89,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword"
+              ]
+            }
+          },
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 4.19,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 4.52,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword"
+              ]
+            }
+          },
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 4.87,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 5.15,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword"
+              ]
+            }
+          },
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 5.55,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 5.78,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword"
+              ]
+            }
+          },
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 6.23,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 6.41,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword"
+              ]
+            }
+          },
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 6.91,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 7.04,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword"
+              ]
+            }
+          },
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 7.59,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:elemental_heal",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 16,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 5,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 18.4,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 6,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 20.8,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 6,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 23.2,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 7,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 25.6,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 7,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 28,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 8,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 30.4,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 8,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 32.8,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mpCost": 9,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 35.2,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mpCost": 9,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 37.6,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "mpCost": 10,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 40,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "mpCost": 10,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 42.4,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "mpCost": 11,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 44.8,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "mpCost": 11,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 47.2,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "mpCost": 12,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 49.6,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "mpCost": 12,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 52,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 17,
+        "mpCost": 13,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 54.4,
+            "mAtkRatio": 0.65
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "mpCost": 13,
+        "castTimeMs": 1300,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 56.8,
+            "mAtkRatio": 0.65
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:empower",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:empower_rank_1",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:energy_bolt",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 4,
+        "castTimeMs": 700,
+        "cooldownMs": 2600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 5,
+            "ratio": 1.06
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 4,
+        "castTimeMs": 700,
+        "cooldownMs": 2600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 6.1,
+            "ratio": 1.06
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 4,
+        "castTimeMs": 700,
+        "cooldownMs": 2600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 7.2,
+            "ratio": 1.06
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 4,
+        "castTimeMs": 700,
+        "cooldownMs": 2600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 8.3,
+            "ratio": 1.06
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:evasion",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:fast_mp_recovery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "mpRegen",
+            "op": "flat",
+            "value": 0.41
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "mpRegen",
+            "op": "flat",
+            "value": 0.56
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:fast_spellcasting",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "castSpd",
+            "op": "addPct",
+            "value": 0.05
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:fighter_armor_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 1.65
+          },
+          {
+            "stat": "mpRegen",
+            "op": "addPct",
+            "value": 0.1
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 2.3
+          },
+          {
+            "stat": "mpRegen",
+            "op": "addPct",
+            "value": 0.1
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 2.95
+          },
+          {
+            "stat": "mpRegen",
+            "op": "addPct",
+            "value": 0.1
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 3.6
+          },
+          {
+            "stat": "mpRegen",
+            "op": "addPct",
+            "value": 0.1
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 3,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 4.25
+          },
+          {
+            "stat": "mpRegen",
+            "op": "addPct",
+            "value": 0.1
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 3,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:fighter_weapon_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 1.6
+          },
+          {
+            "stat": "pAtk",
+            "op": "addPct",
+            "value": 0.085
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 2.2
+          },
+          {
+            "stat": "pAtk",
+            "op": "addPct",
+            "value": 0.085
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 2.8
+          },
+          {
+            "stat": "pAtk",
+            "op": "addPct",
+            "value": 0.085
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:flame_strike",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 10,
+        "castTimeMs": 1200,
+        "cooldownMs": 6800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 18,
+            "ratio": 1.42
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 10,
+        "castTimeMs": 1200,
+        "cooldownMs": 6800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 20.5,
+            "ratio": 1.42
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 10,
+        "castTimeMs": 1200,
+        "cooldownMs": 6800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 23,
+            "ratio": 1.42
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:focus",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:focus_rank_1",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:heal",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 17,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 6,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 19.25,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 7,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 21.5,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 7,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 23.75,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 8,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 26,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 8,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 28.25,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 9,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 30.5,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 9,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 32.75,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mpCost": 10,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 35,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mpCost": 10,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 37.25,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "mpCost": 11,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 39.5,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "mpCost": 11,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 41.75,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "mpCost": 12,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 44,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "mpCost": 12,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 46.25,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "mpCost": 13,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 48.5,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "mpCost": 13,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 50.75,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 17,
+        "mpCost": 14,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 53,
+            "mAtkRatio": 0.9
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "mpCost": 14,
+        "castTimeMs": 1400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 55.25,
+            "mAtkRatio": 0.9
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:healer_light_armor_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 2.24,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "castSpd",
+            "op": "addPct",
+            "value": 0.22,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "atkSpd",
+            "op": "addPct",
+            "value": 0.12,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "mpRegen",
+            "op": "addPct",
+            "value": 0.2,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 2.88,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "castSpd",
+            "op": "addPct",
+            "value": 0.22,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "atkSpd",
+            "op": "addPct",
+            "value": 0.12,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "mpRegen",
+            "op": "addPct",
+            "value": 0.2,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 3.52,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "castSpd",
+            "op": "addPct",
+            "value": 0.22,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "atkSpd",
+            "op": "addPct",
+            "value": 0.12,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "mpRegen",
+            "op": "addPct",
+            "value": 0.2,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 4.16,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "castSpd",
+            "op": "addPct",
+            "value": 0.22,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "atkSpd",
+            "op": "addPct",
+            "value": 0.12,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "mpRegen",
+            "op": "addPct",
+            "value": 0.2,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 4.8,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "castSpd",
+            "op": "addPct",
+            "value": 0.22,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "atkSpd",
+            "op": "addPct",
+            "value": 0.12,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "mpRegen",
+            "op": "addPct",
+            "value": 0.2,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 5.44,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "castSpd",
+            "op": "addPct",
+            "value": 0.22,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "atkSpd",
+            "op": "addPct",
+            "value": 0.12,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "mpRegen",
+            "op": "addPct",
+            "value": 0.2,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 6.08,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "castSpd",
+            "op": "addPct",
+            "value": 0.22,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "atkSpd",
+            "op": "addPct",
+            "value": 0.12,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "mpRegen",
+            "op": "addPct",
+            "value": 0.2,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 6.72,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "castSpd",
+            "op": "addPct",
+            "value": 0.22,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "atkSpd",
+            "op": "addPct",
+            "value": 0.12,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "mpRegen",
+            "op": "addPct",
+            "value": 0.2,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:healer_robe_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 2.32,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 3.04,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 3.76,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 4.48,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 5.2,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 5.92,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 6.64,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 7.36,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:heavy_armor_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 2.75,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 3.5,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 4.25,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 5,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 5.75,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 6.5,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 7.25,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 8,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 8.75,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 9.5,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 10.25,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 11,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 11.75,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:holy_heal",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 7,
+        "castTimeMs": 1100,
+        "cooldownMs": 7500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 24,
+            "mAtkRatio": 0.7
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 7,
+        "castTimeMs": 1100,
+        "cooldownMs": 7500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 27,
+            "mAtkRatio": 0.7
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 8,
+        "castTimeMs": 1100,
+        "cooldownMs": 7500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 30,
+            "mAtkRatio": 0.7
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 8,
+        "castTimeMs": 1100,
+        "cooldownMs": 7500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 33,
+            "mAtkRatio": 0.7
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 9,
+        "castTimeMs": 1100,
+        "cooldownMs": 7500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 36,
+            "mAtkRatio": 0.7
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 9,
+        "castTimeMs": 1100,
+        "cooldownMs": 7500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 39,
+            "mAtkRatio": 0.7
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 10,
+        "castTimeMs": 1100,
+        "cooldownMs": 7500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 42,
+            "mAtkRatio": 0.7
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 10,
+        "castTimeMs": 1100,
+        "cooldownMs": 7500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 45,
+            "mAtkRatio": 0.7
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mpCost": 11,
+        "castTimeMs": 1100,
+        "cooldownMs": 7500,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 48,
+            "mAtkRatio": 0.7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:ice_bolt",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 4,
+        "castTimeMs": 800,
+        "cooldownMs": 2800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 4,
+            "ratio": 1.1
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 4,
+        "castTimeMs": 800,
+        "cooldownMs": 2800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 5.4,
+            "ratio": 1.1
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 4,
+        "castTimeMs": 800,
+        "cooldownMs": 2800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 6.8,
+            "ratio": 1.1
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 4,
+        "castTimeMs": 800,
+        "cooldownMs": 2800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 8.2,
+            "ratio": 1.1
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 5,
+        "castTimeMs": 800,
+        "cooldownMs": 2800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 9.6,
+            "ratio": 1.1
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 5,
+        "castTimeMs": 800,
+        "cooldownMs": 2800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 11,
+            "ratio": 1.1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:knight_heavy_armor_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 4.72,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 5.44,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 6.16,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 6.88,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 7.6,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 8.32,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 9.04,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 9.76,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 10.48,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 11.2,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 11.92,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 12.64,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 13.36,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 14.08,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 14.8,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "heavy"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:knight_magic_resistance",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 2.65
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 3.2
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 3.75
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 4.3
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 4.85
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 5.4
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 5.95
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 6.5
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 7.05
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 7.6
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 8.15
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 8.7
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 9.25
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 9.8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:knight_sword_blunt_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 1.65,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 2.2,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 2.75,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 3.3,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 3.85,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 4.4,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 4.95,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 5.5,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:light_armor_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 1.72,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 2.19,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 2.34,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 2.38,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 2.96,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 2.57,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 3.58,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 2.76,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 4.2,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 2.95,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 4.82,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 3.14,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 5.44,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 3.33,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 6.06,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 3.52,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 6.68,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 3.71,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 7.3,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 3.9,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 7.92,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 4.09,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 8.54,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 4.28,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 9.16,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 4.47,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:magic_resistance",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 1.55
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 2.1
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 2.65
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 3.2
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 3.75
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 4.3
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 4.85
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 5.4
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 5.95
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 6.5
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 7.05
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "passiveModifiers": [
+          {
+            "stat": "mDef",
+            "op": "flat",
+            "value": 7.6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:meditation",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "mpRegen",
+            "op": "flat",
+            "value": 0.65
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:might",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:might_rank_1",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 6,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:might_rank_2",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:mind_burn",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "castTimeMs": 600,
+        "cooldownMs": 3500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 8,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 6,
+        "castTimeMs": 600,
+        "cooldownMs": 3500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 9.25,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 6,
+        "castTimeMs": 600,
+        "cooldownMs": 3500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 10.5,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 6,
+        "castTimeMs": 600,
+        "cooldownMs": 3500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 11.75,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 7,
+        "castTimeMs": 600,
+        "cooldownMs": 3500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 13,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 7,
+        "castTimeMs": 600,
+        "cooldownMs": 3500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 14.25,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 7,
+        "castTimeMs": 600,
+        "cooldownMs": 3500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 15.5,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 7,
+        "castTimeMs": 600,
+        "cooldownMs": 3500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 16.75,
+            "ratio": 1.18
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:mortal_blow",
+    "kind": "active",
+    "requiredWeaponTypes": [
+      "dagger"
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 4,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 6,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 4,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 7.05,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 4,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 8.1,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 4,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 9.15,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 5,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 10.2,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 5,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 11.25,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 5,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 12.3,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 5,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 13.35,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mpCost": 6,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 14.4,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mpCost": 6,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 15.45,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "mpCost": 6,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 16.5,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "mpCost": 6,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 17.55,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "mpCost": 7,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 18.6,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "mpCost": 7,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 19.65,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "mpCost": 7,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 20.7,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "mpCost": 7,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 21.75,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 17,
+        "mpCost": 8,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 22.8,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "mpCost": 8,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 23.85,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "mpCost": 8,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 24.9,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "mpCost": 8,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 25.95,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 21,
+        "mpCost": 9,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 27,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 22,
+        "mpCost": 9,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 28.05,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 23,
+        "mpCost": 9,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 29.1,
+            "ratio": 1.2
+          }
+        ]
+      },
+      {
+        "level": 24,
+        "mpCost": 9,
+        "castTimeMs": 400,
+        "cooldownMs": 4000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 30.15,
+            "ratio": 1.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:mystic_armor_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 1.3
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 1.9
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 2.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:mystic_weapon_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 1.12
+          },
+          {
+            "stat": "mAtk",
+            "op": "flat",
+            "value": 1.55
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 1.64
+          },
+          {
+            "stat": "mAtk",
+            "op": "flat",
+            "value": 2.3
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 2.16
+          },
+          {
+            "stat": "mAtk",
+            "op": "flat",
+            "value": 3.05
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 2.68
+          },
+          {
+            "stat": "mAtk",
+            "op": "flat",
+            "value": 3.8
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 3.2
+          },
+          {
+            "stat": "mAtk",
+            "op": "flat",
+            "value": 4.55
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 3.72
+          },
+          {
+            "stat": "mAtk",
+            "op": "flat",
+            "value": 5.3
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 4.24
+          },
+          {
+            "stat": "mAtk",
+            "op": "flat",
+            "value": 6.05
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 4.76
+          },
+          {
+            "stat": "mAtk",
+            "op": "flat",
+            "value": 6.8
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 5.28
+          },
+          {
+            "stat": "mAtk",
+            "op": "flat",
+            "value": 7.55
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:poison",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "castTimeMs": 800,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:poison_rank_2",
+            "chance": 0.8,
+            "durationMs": 12000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:poison_curse",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "castTimeMs": 900,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:poison_rank_1",
+            "chance": 0.76,
+            "durationMs": 12000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 6,
+        "castTimeMs": 900,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:poison_rank_2",
+            "chance": 0.8,
+            "durationMs": 12000
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 7,
+        "castTimeMs": 900,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:poison_rank_3",
+            "chance": 0.84,
+            "durationMs": 12000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:polearm_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 2.64,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "polearm"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 3.28,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "polearm"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 3.92,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "polearm"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 4.56,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "polearm"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 5.2,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "polearm"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 5.84,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "polearm"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 6.48,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "polearm"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 7.12,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "polearm"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:power_break",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "castTimeMs": 700,
+        "cooldownMs": 14000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:weaken_attack_rank_6",
+            "chance": 0.78,
+            "durationMs": 14000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 5,
+        "castTimeMs": 700,
+        "cooldownMs": 14000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:weaken_attack_rank_7",
+            "chance": 0.795,
+            "durationMs": 14000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:power_shot",
+    "kind": "active",
+    "requiredWeaponTypes": [
+      "bow"
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 4,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 5,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 4,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 5.95,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 4,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 6.9,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 4,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 7.85,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 5,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 8.8,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 5,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 9.75,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 5,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 10.7,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 5,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 11.65,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mpCost": 6,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 12.6,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mpCost": 6,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 13.55,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "mpCost": 6,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 14.5,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "mpCost": 6,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 15.45,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "mpCost": 7,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 16.4,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "mpCost": 7,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 17.35,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "mpCost": 7,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 18.3,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "mpCost": 7,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 19.25,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 17,
+        "mpCost": 8,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 20.2,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "mpCost": 8,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 21.15,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "mpCost": 8,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 22.1,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "mpCost": 8,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 23.05,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 21,
+        "mpCost": 9,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 24,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 22,
+        "mpCost": 9,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 24.95,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 23,
+        "mpCost": 9,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 25.9,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 24,
+        "mpCost": 9,
+        "castTimeMs": 900,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 26.85,
+            "ratio": 1.18
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:power_smash",
+    "kind": "active",
+    "requiredWeaponTypes": [
+      "sword",
+      "two_hand_sword",
+      "blunt",
+      "two_hand_blunt"
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "castTimeMs": 500,
+        "cooldownMs": 4300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 10,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 6,
+        "castTimeMs": 500,
+        "cooldownMs": 4300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 11.18,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 6,
+        "castTimeMs": 500,
+        "cooldownMs": 4300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 12.36,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 6,
+        "castTimeMs": 500,
+        "cooldownMs": 4300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 13.54,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 7,
+        "castTimeMs": 500,
+        "cooldownMs": 4300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 14.72,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 7,
+        "castTimeMs": 500,
+        "cooldownMs": 4300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 15.9,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 7,
+        "castTimeMs": 500,
+        "cooldownMs": 4300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 17.08,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 7,
+        "castTimeMs": 500,
+        "cooldownMs": 4300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 18.26,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mpCost": 8,
+        "castTimeMs": 500,
+        "cooldownMs": 4300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 19.44,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mpCost": 8,
+        "castTimeMs": 500,
+        "cooldownMs": 4300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 20.62,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "mpCost": 8,
+        "castTimeMs": 500,
+        "cooldownMs": 4300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 21.8,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "mpCost": 8,
+        "castTimeMs": 500,
+        "cooldownMs": 4300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 22.98,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "mpCost": 9,
+        "castTimeMs": 500,
+        "cooldownMs": 4300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 24.16,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "mpCost": 9,
+        "castTimeMs": 500,
+        "cooldownMs": 4300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 25.34,
+            "ratio": 1.22
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "mpCost": 9,
+        "castTimeMs": 500,
+        "cooldownMs": 4300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 26.52,
+            "ratio": 1.22
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:power_strike",
+    "kind": "active",
+    "requiredWeaponTypes": [
+      "sword",
+      "two_hand_sword",
+      "blunt",
+      "two_hand_blunt"
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 3,
+        "castTimeMs": 400,
+        "cooldownMs": 2800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 4,
+            "ratio": 1.12
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 3,
+        "castTimeMs": 400,
+        "cooldownMs": 2800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 4.85,
+            "ratio": 1.12
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 3,
+        "castTimeMs": 400,
+        "cooldownMs": 2800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 5.7,
+            "ratio": 1.12
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 3,
+        "castTimeMs": 400,
+        "cooldownMs": 2800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 6.55,
+            "ratio": 1.12
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 4,
+        "castTimeMs": 400,
+        "cooldownMs": 2800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 7.4,
+            "ratio": 1.12
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 4,
+        "castTimeMs": 400,
+        "cooldownMs": 2800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 8.25,
+            "ratio": 1.12
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 4,
+        "castTimeMs": 400,
+        "cooldownMs": 2800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 9.1,
+            "ratio": 1.12
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 4,
+        "castTimeMs": 400,
+        "cooldownMs": 2800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 9.95,
+            "ratio": 1.12
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mpCost": 5,
+        "castTimeMs": 400,
+        "cooldownMs": 2800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 10.8,
+            "ratio": 1.12
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:quick_hp_recovery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "hpRegen",
+            "op": "flat",
+            "value": 0.46
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "hpRegen",
+            "op": "flat",
+            "value": 0.62
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:rapid_shot",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 4,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:rapid_shot_rank_1",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:regeneration",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:regeneration_rank_1",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:robe_agility",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "atkSpd",
+            "op": "addPct",
+            "value": 0.12,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:robe_casting",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "castSpd",
+            "op": "addPct",
+            "value": 0.25,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:robe_mp_recovery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "mpRegen",
+            "op": "addPct",
+            "value": 0.24,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "robe"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:scout_light_armor_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 2.01,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 4.02,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 2.52,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 4.24,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 3.03,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 4.46,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 3.54,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 4.68,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 4.05,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 4.9,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 4.56,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 5.12,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 5.07,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 5.34,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 5.58,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 5.56,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 6.09,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 5.78,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 6.6,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          },
+          {
+            "stat": "evasion",
+            "op": "flat",
+            "value": 6,
+            "condition": {
+              "type": "ARMOR_TYPE",
+              "armorType": "light"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:self_heal",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 4,
+        "castTimeMs": 1100,
+        "cooldownMs": 6000,
+        "effects": [
+          {
+            "type": "HEAL_SELF",
+            "flat": 14,
+            "mAtkRatio": 0.65
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:shadow_flare",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 8,
+        "castTimeMs": 1000,
+        "cooldownMs": 4800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 16,
+            "ratio": 1.3
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 8,
+        "castTimeMs": 1000,
+        "cooldownMs": 4800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 18.3,
+            "ratio": 1.3
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 8,
+        "castTimeMs": 1000,
+        "cooldownMs": 4800,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 20.6,
+            "ratio": 1.3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:shield",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:physical_guard_rank_1",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 6,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:physical_guard_rank_2",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:shield_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 3,
+            "condition": {
+              "type": "SHIELD_EQUIPPED"
+            }
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pDef",
+            "op": "flat",
+            "value": 4,
+            "condition": {
+              "type": "SHIELD_EQUIPPED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:shield_stun",
+    "kind": "active",
+    "requiresShield": true,
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 4,
+        "castTimeMs": 400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.78,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 4,
+        "castTimeMs": 400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.789,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 4,
+        "castTimeMs": 400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.798,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 4,
+        "castTimeMs": 400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.807,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 4,
+        "castTimeMs": 400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.816,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 5,
+        "castTimeMs": 400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.825,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 5,
+        "castTimeMs": 400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.834,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 5,
+        "castTimeMs": 400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.843,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mpCost": 5,
+        "castTimeMs": 400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.852,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mpCost": 5,
+        "castTimeMs": 400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.861,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "mpCost": 6,
+        "castTimeMs": 400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.87,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "mpCost": 6,
+        "castTimeMs": 400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.879,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "mpCost": 6,
+        "castTimeMs": 400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.888,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "mpCost": 6,
+        "castTimeMs": 400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.897,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "mpCost": 6,
+        "castTimeMs": 400,
+        "cooldownMs": 6500,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.906,
+            "durationMs": 2400
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:shillien_blessing",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "castSpd",
+            "op": "flat",
+            "value": 13
+          },
+          {
+            "stat": "mpRegen",
+            "op": "addPct",
+            "value": 0.02
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:sleep",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "castTimeMs": 1500,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:sleep",
+            "chance": 0.69,
+            "durationMs": 4500
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 6,
+        "castTimeMs": 1500,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:sleep",
+            "chance": 0.71,
+            "durationMs": 4500
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 6,
+        "castTimeMs": 1500,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:sleep",
+            "chance": 0.73,
+            "durationMs": 4500
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 7,
+        "castTimeMs": 1500,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:sleep",
+            "chance": 0.75,
+            "durationMs": 4500
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 7,
+        "castTimeMs": 1500,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:sleep",
+            "chance": 0.77,
+            "durationMs": 4500
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 7,
+        "castTimeMs": 1500,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:sleep",
+            "chance": 0.79,
+            "durationMs": 4500
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 8,
+        "castTimeMs": 1500,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:sleep",
+            "chance": 0.81,
+            "durationMs": 4500
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 8,
+        "castTimeMs": 1500,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:sleep",
+            "chance": 0.83,
+            "durationMs": 4500
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mpCost": 8,
+        "castTimeMs": 1500,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:sleep",
+            "chance": 0.85,
+            "durationMs": 4500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:solar_flare",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 8,
+        "castTimeMs": 1000,
+        "cooldownMs": 4500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 15,
+            "ratio": 1.3
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 8,
+        "castTimeMs": 1000,
+        "cooldownMs": 4500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 17.3,
+            "ratio": 1.3
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 8,
+        "castTimeMs": 1000,
+        "cooldownMs": 4500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 19.6,
+            "ratio": 1.3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:sting",
+    "kind": "active",
+    "requiredWeaponTypes": [
+      "sword",
+      "two_hand_sword",
+      "dagger",
+      "dual"
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 7,
+        "castTimeMs": 500,
+        "cooldownMs": 7000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 10.2,
+            "ratio": 1.16
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:bleed_rank_1",
+            "chance": 0.732,
+            "durationMs": 10000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 7,
+        "castTimeMs": 500,
+        "cooldownMs": 7000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 11.4,
+            "ratio": 1.16
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:bleed_rank_1",
+            "chance": 0.744,
+            "durationMs": 10000
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 7,
+        "castTimeMs": 500,
+        "cooldownMs": 7000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 12.6,
+            "ratio": 1.16
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:bleed_rank_1",
+            "chance": 0.756,
+            "durationMs": 10000
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 8,
+        "castTimeMs": 500,
+        "cooldownMs": 7000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 13.8,
+            "ratio": 1.16
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:bleed_rank_1",
+            "chance": 0.768,
+            "durationMs": 10000
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 8,
+        "castTimeMs": 500,
+        "cooldownMs": 7000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 15,
+            "ratio": 1.16
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:bleed_rank_1",
+            "chance": 0.78,
+            "durationMs": 10000
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 8,
+        "castTimeMs": 500,
+        "cooldownMs": 7000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 16.2,
+            "ratio": 1.16
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:bleed_rank_1",
+            "chance": 0.792,
+            "durationMs": 10000
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 9,
+        "castTimeMs": 500,
+        "cooldownMs": 7000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 17.4,
+            "ratio": 1.16
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:bleed_rank_2",
+            "chance": 0.804,
+            "durationMs": 10000
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 9,
+        "castTimeMs": 500,
+        "cooldownMs": 7000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 18.6,
+            "ratio": 1.16
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:bleed_rank_2",
+            "chance": 0.816,
+            "durationMs": 10000
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mpCost": 9,
+        "castTimeMs": 500,
+        "cooldownMs": 7000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 19.8,
+            "ratio": 1.16
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:bleed_rank_2",
+            "chance": 0.828,
+            "durationMs": 10000
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mpCost": 10,
+        "castTimeMs": 500,
+        "cooldownMs": 7000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 21,
+            "ratio": 1.16
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:bleed_rank_2",
+            "chance": 0.84,
+            "durationMs": 10000
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "mpCost": 10,
+        "castTimeMs": 500,
+        "cooldownMs": 7000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 22.2,
+            "ratio": 1.16
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:bleed_rank_2",
+            "chance": 0.852,
+            "durationMs": 10000
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "mpCost": 10,
+        "castTimeMs": 500,
+        "cooldownMs": 7000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 23.4,
+            "ratio": 1.16
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:bleed_rank_2",
+            "chance": 0.864,
+            "durationMs": 10000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:stun_attack",
+    "kind": "active",
+    "requiredWeaponTypes": [
+      "blunt",
+      "two_hand_blunt"
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "castTimeMs": 400,
+        "cooldownMs": 7200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 6,
+            "ratio": 1.05
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.64,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 5,
+        "castTimeMs": 400,
+        "cooldownMs": 7200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 6.85,
+            "ratio": 1.05
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.654,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 5,
+        "castTimeMs": 400,
+        "cooldownMs": 7200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 7.7,
+            "ratio": 1.05
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.668,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 5,
+        "castTimeMs": 400,
+        "cooldownMs": 7200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 8.55,
+            "ratio": 1.05
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.682,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 6,
+        "castTimeMs": 400,
+        "cooldownMs": 7200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 9.4,
+            "ratio": 1.05
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.696,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 6,
+        "castTimeMs": 400,
+        "cooldownMs": 7200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 10.25,
+            "ratio": 1.05
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.71,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 6,
+        "castTimeMs": 400,
+        "cooldownMs": 7200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 11.1,
+            "ratio": 1.05
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.724,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 6,
+        "castTimeMs": 400,
+        "cooldownMs": 7200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 11.95,
+            "ratio": 1.05
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.738,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "mpCost": 7,
+        "castTimeMs": 400,
+        "cooldownMs": 7200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 12.8,
+            "ratio": 1.05
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.752,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "mpCost": 7,
+        "castTimeMs": 400,
+        "cooldownMs": 7200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 13.65,
+            "ratio": 1.05
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.766,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "mpCost": 7,
+        "castTimeMs": 400,
+        "cooldownMs": 7200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 14.5,
+            "ratio": 1.05
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.78,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "mpCost": 7,
+        "castTimeMs": 400,
+        "cooldownMs": 7200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 15.35,
+            "ratio": 1.05
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.794,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "mpCost": 8,
+        "castTimeMs": 400,
+        "cooldownMs": 7200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 16.2,
+            "ratio": 1.05
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.808,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "mpCost": 8,
+        "castTimeMs": 400,
+        "cooldownMs": 7200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 17.05,
+            "ratio": 1.05
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.822,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "mpCost": 8,
+        "castTimeMs": 400,
+        "cooldownMs": 7200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 17.9,
+            "ratio": 1.05
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.836,
+            "durationMs": 2400
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:stunning_shot",
+    "kind": "active",
+    "requiredWeaponTypes": [
+      "bow"
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 10,
+        "castTimeMs": 900,
+        "cooldownMs": 8200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 18,
+            "ratio": 1.22
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.755,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 11,
+        "castTimeMs": 900,
+        "cooldownMs": 8200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 20,
+            "ratio": 1.22
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.78,
+            "durationMs": 2400
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 12,
+        "castTimeMs": 900,
+        "cooldownMs": 8200,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 22,
+            "ratio": 1.22
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:stun",
+            "chance": 0.805,
+            "durationMs": 2400
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:twister",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 7,
+        "castTimeMs": 950,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 12,
+            "ratio": 1.25
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 7,
+        "castTimeMs": 950,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 13.55,
+            "ratio": 1.25
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 7,
+        "castTimeMs": 950,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 15.1,
+            "ratio": 1.25
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 7,
+        "castTimeMs": 950,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 16.65,
+            "ratio": 1.25
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 8,
+        "castTimeMs": 950,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 18.2,
+            "ratio": 1.25
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 8,
+        "castTimeMs": 950,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 19.75,
+            "ratio": 1.25
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "mpCost": 8,
+        "castTimeMs": 950,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 21.3,
+            "ratio": 1.25
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "mpCost": 8,
+        "castTimeMs": 950,
+        "cooldownMs": 3600,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 22.85,
+            "ratio": 1.25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:ultimate_defense",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 8,
+        "castTimeMs": 500,
+        "cooldownMs": 50000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:ultimate_defense",
+            "chance": 1,
+            "durationMs": 8000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:vampiric_rage",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "castTimeMs": 800,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:vampiric_rage_rank_1",
+            "chance": 1,
+            "durationMs": 60000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:vampiric_touch",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 8,
+        "castTimeMs": 1100,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 4,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.4
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 8,
+        "castTimeMs": 1100,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 4.65,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.4
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 8,
+        "castTimeMs": 1100,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 5.3,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.4
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 9,
+        "castTimeMs": 1100,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 5.95,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.4
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 9,
+        "castTimeMs": 1100,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 6.6,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.4
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "mpCost": 9,
+        "castTimeMs": 1100,
+        "cooldownMs": 5500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 7.25,
+            "ratio": 1
+          },
+          {
+            "type": "HEAL_SELF",
+            "ratioOfDamage": 0.4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:vicious_stance",
+    "kind": "toggle",
+    "levels": [
+      {
+        "level": 1,
+        "toggleStatusId": "core:status:vicious_stance_rank_1"
+      },
+      {
+        "level": 2,
+        "toggleStatusId": "core:status:vicious_stance_rank_2"
+      },
+      {
+        "level": 3,
+        "toggleStatusId": "core:status:vicious_stance_rank_3"
+      },
+      {
+        "level": 4,
+        "toggleStatusId": "core:status:vicious_stance_rank_4"
+      },
+      {
+        "level": 5,
+        "toggleStatusId": "core:status:vicious_stance_rank_5"
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:war_cry",
+    "kind": "buff",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "castTimeMs": 400,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "self",
+            "statusId": "core:status:might_rank_3",
+            "chance": 1,
+            "durationMs": 24000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:warrior_sword_blunt_mastery",
+    "kind": "passive",
+    "levels": [
+      {
+        "level": 1,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 2.38,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 3.06,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 3.74,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 4.42,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 5.1,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 5.78,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 6.46,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "passiveModifiers": [
+          {
+            "stat": "pAtk",
+            "op": "flat",
+            "value": 7.14,
+            "condition": {
+              "type": "WEAPON_TYPE",
+              "weaponTypes": [
+                "sword",
+                "two_hand_sword",
+                "blunt",
+                "two_hand_blunt"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:weakness",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 4,
+        "castTimeMs": 700,
+        "cooldownMs": 14000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:weaken_attack_rank_1",
+            "chance": 0.78,
+            "durationMs": 14000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 4,
+        "castTimeMs": 700,
+        "cooldownMs": 14000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:weaken_attack_rank_2",
+            "chance": 0.795,
+            "durationMs": 14000
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 5,
+        "castTimeMs": 700,
+        "cooldownMs": 14000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:weaken_attack_rank_3",
+            "chance": 0.81,
+            "durationMs": 14000
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 5,
+        "castTimeMs": 700,
+        "cooldownMs": 14000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:weaken_attack_rank_4",
+            "chance": 0.825,
+            "durationMs": 14000
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 6,
+        "castTimeMs": 700,
+        "cooldownMs": 14000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:weaken_attack_rank_5",
+            "chance": 0.84,
+            "durationMs": 14000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:wind_shackle",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 4,
+        "castTimeMs": 700,
+        "cooldownMs": 14000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:slow_attack_rank_1",
+            "chance": 0.78,
+            "durationMs": 14000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 4,
+        "castTimeMs": 700,
+        "cooldownMs": 14000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:slow_attack_rank_2",
+            "chance": 0.795,
+            "durationMs": 14000
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 5,
+        "castTimeMs": 700,
+        "cooldownMs": 14000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:slow_attack_rank_3",
+            "chance": 0.81,
+            "durationMs": 14000
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 5,
+        "castTimeMs": 700,
+        "cooldownMs": 14000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:slow_attack_rank_4",
+            "chance": 0.825,
+            "durationMs": 14000
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 6,
+        "castTimeMs": 700,
+        "cooldownMs": 14000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target": "enemy",
+            "statusId": "core:status:slow_attack_rank_5",
+            "chance": 0.84,
+            "durationMs": 14000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:wind_strike",
+    "kind": "active",
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 3,
+        "castTimeMs": 650,
+        "cooldownMs": 2300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 3,
+            "ratio": 1.08
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 3,
+        "castTimeMs": 650,
+        "cooldownMs": 2300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 4.2,
+            "ratio": 1.08
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 3,
+        "castTimeMs": 650,
+        "cooldownMs": 2300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 5.4,
+            "ratio": 1.08
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "mpCost": 3,
+        "castTimeMs": 650,
+        "cooldownMs": 2300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 6.6,
+            "ratio": 1.08
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "mpCost": 4,
+        "castTimeMs": 650,
+        "cooldownMs": 2300,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 7.8,
+            "ratio": 1.08
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -40,6 +40,370 @@
       "name": "副职-魔法防御新手",
       "desc": "提升魔法防御力。"
     },
+    "core:cskill:accuracy": {
+      "name": "精准目标",
+      "desc": "开启时提高命中，持续消耗法力。"
+    },
+    "core:cskill:acumen": {
+      "name": "灵活思绪",
+      "desc": "暂时提高自身的施法速度。"
+    },
+    "core:cskill:agility": {
+      "name": "敏捷术",
+      "desc": "暂时提高自身的闪避。"
+    },
+    "core:cskill:antidote": {
+      "name": "解毒术",
+      "desc": "解除自身的中毒状态。"
+    },
+    "core:cskill:aqua_swirl": {
+      "name": "水漩涡",
+      "desc": "以旋涡冲击单个敌人，造成魔法伤害。"
+    },
+    "core:cskill:attack_speed": {
+      "name": "攻击加速",
+      "desc": "提高攻击速度。"
+    },
+    "core:cskill:attack_strengthening": {
+      "name": "攻击强化",
+      "desc": "暂时提高自身的物理攻击力。"
+    },
+    "core:cskill:bandage": {
+      "name": "包扎术",
+      "desc": "解除自身的流血状态。"
+    },
+    "core:cskill:battle_heal": {
+      "name": "急救术",
+      "desc": "快速恢复自身的生命值，消耗较多法力。"
+    },
+    "core:cskill:battle_roar": {
+      "name": "战斗咆哮",
+      "desc": "暂时提高最大生命值 10%，随后恢复新上限的 10%。"
+    },
+    "core:cskill:berserker_spirit": {
+      "name": "狂战士魂",
+      "desc": "暂时提高物理攻击力、魔法攻击力、攻击速度与施法速度，但降低物理防御力与魔法防御力。"
+    },
+    "core:cskill:blaze": {
+      "name": "赤焰燃烧",
+      "desc": "用迸发的火焰冲击单个敌人，造成魔法伤害。"
+    },
+    "core:cskill:bleed": {
+      "name": "出血术",
+      "desc": "有几率使敌人流血，持续受到物理伤害。"
+    },
+    "core:cskill:body_resilience": {
+      "name": "霸体",
+      "desc": "暂时提高物理防御力，但降低闪避。"
+    },
+    "core:cskill:body_to_mind": {
+      "name": "心灵转换",
+      "desc": "消耗自身生命值，恢复法力。"
+    },
+    "core:cskill:boost_hp": {
+      "name": "生命强化",
+      "desc": "提高最大生命值。"
+    },
+    "core:cskill:boost_mp": {
+      "name": "魔力强化",
+      "desc": "提高最大法力值。"
+    },
+    "core:cskill:bow_mastery": {
+      "name": "弓术精通",
+      "desc": "使用弓时提高物理攻击力。"
+    },
+    "core:cskill:caster_robe_mastery": {
+      "name": "施法者法袍精通",
+      "desc": "穿着法袍时提高物理防御力。"
+    },
+    "core:cskill:critical_chance": {
+      "name": "致命几率",
+      "desc": "提高物理暴击率。"
+    },
+    "core:cskill:critical_power": {
+      "name": "致命威力",
+      "desc": "提高暴击伤害。"
+    },
+    "core:cskill:cure_bleeding": {
+      "name": "止血术",
+      "desc": "解除自身的流血状态。"
+    },
+    "core:cskill:cure_poison": {
+      "name": "疗毒术",
+      "desc": "解除自身的中毒状态。"
+    },
+    "core:cskill:curse_chaos": {
+      "name": "混乱之咒",
+      "desc": "暂时降低敌人的命中。"
+    },
+    "core:cskill:dagger_mastery": {
+      "name": "匕首精通",
+      "desc": "使用匕首时提高物理攻击力。"
+    },
+    "core:cskill:defense_strengthening": {
+      "name": "防御强化",
+      "desc": "暂时提高自身的物理防御力。"
+    },
+    "core:cskill:drain_health": {
+      "name": "能量夺取",
+      "desc": "造成魔法伤害，并将实际伤害的 20% 转化为自身生命值。"
+    },
+    "core:cskill:dryad_root": {
+      "name": "树精之足",
+      "desc": "暂时束缚敌人，使其无法移动。"
+    },
+    "core:cskill:dwarven_sword_blunt_mastery": {
+      "name": "矮人剑钝精通",
+      "desc": "使用剑或钝器时提高物理攻击力，钝器加成略高。"
+    },
+    "core:cskill:elemental_heal": {
+      "name": "元素治愈",
+      "desc": "恢复自身的生命值。"
+    },
+    "core:cskill:empower": {
+      "name": "魔力催化",
+      "desc": "暂时提高自身的魔法攻击力。"
+    },
+    "core:cskill:energy_bolt": {
+      "name": "能量弹",
+      "desc": "释放能量弹，对敌人造成魔法伤害。"
+    },
+    "core:cskill:evasion": {
+      "name": "回避提升",
+      "desc": "提高闪避。"
+    },
+    "core:cskill:fast_mp_recovery": {
+      "name": "快速魔力恢复",
+      "desc": "提高法力恢复速度。"
+    },
+    "core:cskill:fast_spellcasting": {
+      "name": "快速施法",
+      "desc": "提高施法速度。"
+    },
+    "core:cskill:fighter_armor_mastery": {
+      "name": "战士护甲精通",
+      "desc": "提高物理防御与法力恢复速度。学习高阶后，穿着轻甲还会提高闪避。"
+    },
+    "core:cskill:fighter_weapon_mastery": {
+      "name": "战士武器精通",
+      "desc": "提高物理攻击力。"
+    },
+    "core:cskill:flame_strike": {
+      "name": "火焰狂袭",
+      "desc": "以猛烈火焰冲击单个敌人，造成魔法伤害。"
+    },
+    "core:cskill:focus": {
+      "name": "弱点侦测",
+      "desc": "暂时提高自身的物理暴击率。"
+    },
+    "core:cskill:heal": {
+      "name": "治愈术",
+      "desc": "以治疗魔法恢复自身的生命值。"
+    },
+    "core:cskill:healer_light_armor_mastery": {
+      "name": "治疗者轻甲精通",
+      "desc": "穿着轻甲时提高物理防御、施法速度、攻击速度与法力恢复速度。"
+    },
+    "core:cskill:healer_robe_mastery": {
+      "name": "治疗者法袍精通",
+      "desc": "穿着法袍时提高物理防御力。"
+    },
+    "core:cskill:heavy_armor_mastery": {
+      "name": "重甲精通",
+      "desc": "穿着重甲时提高物理防御力。"
+    },
+    "core:cskill:holy_heal": {
+      "name": "圣愈术",
+      "desc": "恢复自身的生命值。"
+    },
+    "core:cskill:ice_bolt": {
+      "name": "冰箭术",
+      "desc": "凝聚冰箭射向单个敌人，造成魔法伤害。"
+    },
+    "core:cskill:knight_heavy_armor_mastery": {
+      "name": "骑士重甲精通",
+      "desc": "穿着重甲时提高物理防御力。"
+    },
+    "core:cskill:knight_magic_resistance": {
+      "name": "骑士抗魔",
+      "desc": "提高魔法防御力。"
+    },
+    "core:cskill:knight_sword_blunt_mastery": {
+      "name": "骑士剑钝精通",
+      "desc": "使用剑或钝器时提高物理攻击力。"
+    },
+    "core:cskill:light_armor_mastery": {
+      "name": "轻甲精通",
+      "desc": "穿着轻甲时提高物理防御与闪避。"
+    },
+    "core:cskill:magic_resistance": {
+      "name": "抗魔术",
+      "desc": "提高魔法防御力。"
+    },
+    "core:cskill:meditation": {
+      "name": "精神凝聚",
+      "desc": "提高法力恢复速度。"
+    },
+    "core:cskill:might": {
+      "name": "力量强化",
+      "desc": "暂时提高自身的物理攻击力。"
+    },
+    "core:cskill:mind_burn": {
+      "name": "精神燃烧",
+      "desc": "对敌人造成魔法伤害。"
+    },
+    "core:cskill:mortal_blow": {
+      "name": "致命爆破",
+      "desc": "用匕首重击敌人的要害。"
+    },
+    "core:cskill:mystic_armor_mastery": {
+      "name": "法师护甲精通",
+      "desc": "提高物理防御力。"
+    },
+    "core:cskill:mystic_weapon_mastery": {
+      "name": "法师武器精通",
+      "desc": "提高物理攻击力与魔法攻击力。"
+    },
+    "core:cskill:poison": {
+      "name": "施毒术",
+      "desc": "使敌人中毒，持续损失生命值。"
+    },
+    "core:cskill:poison_curse": {
+      "name": "毒咒术",
+      "desc": "使敌人中毒，持续损失生命值。"
+    },
+    "core:cskill:polearm_mastery": {
+      "name": "长戟精通",
+      "desc": "使用长柄武器时提高物理攻击力。"
+    },
+    "core:cskill:power_break": {
+      "name": "能量破坏",
+      "desc": "暂时降低敌人的物理攻击力。"
+    },
+    "core:cskill:power_shot": {
+      "name": "能量箭",
+      "desc": "用弓射出强力一箭。"
+    },
+    "core:cskill:power_smash": {
+      "name": "能量破击",
+      "desc": "聚集力量，用剑或钝器猛烈攻击敌人。"
+    },
+    "core:cskill:power_strike": {
+      "name": "强力攻击",
+      "desc": "用剑或钝器发动强力攻击。"
+    },
+    "core:cskill:quick_hp_recovery": {
+      "name": "快速生命恢复",
+      "desc": "提高生命恢复速度。"
+    },
+    "core:cskill:rapid_shot": {
+      "name": "快速箭",
+      "desc": "暂时提高使用弓时的攻击速度。"
+    },
+    "core:cskill:regeneration": {
+      "name": "强愈术",
+      "desc": "暂时提高自身的自然生命恢复速度。"
+    },
+    "core:cskill:robe_agility": {
+      "name": "法师迅捷术",
+      "desc": "穿着法袍时提高攻击速度。"
+    },
+    "core:cskill:robe_casting": {
+      "name": "咒语吟唱",
+      "desc": "穿着法袍时提高施法速度。"
+    },
+    "core:cskill:robe_mp_recovery": {
+      "name": "魔力恢复术",
+      "desc": "穿着法袍时提高法力恢复速度。"
+    },
+    "core:cskill:scout_light_armor_mastery": {
+      "name": "斥候轻甲精通",
+      "desc": "穿着轻甲时提高物理防御与闪避。"
+    },
+    "core:cskill:self_heal": {
+      "name": "自我治愈",
+      "desc": "施法恢复自身的生命值。"
+    },
+    "core:cskill:shadow_flare": {
+      "name": "暗影闪光",
+      "desc": "以暗影冲击单个敌人，造成魔法伤害。"
+    },
+    "core:cskill:shield": {
+      "name": "保护盾",
+      "desc": "暂时提高自身的物理防御力。"
+    },
+    "core:cskill:shield_mastery": {
+      "name": "精通盾技",
+      "desc": "装备盾牌时提高物理防御力。"
+    },
+    "core:cskill:shield_stun": {
+      "name": "冲击盾",
+      "desc": "装备盾牌时可用盾冲击敌人，使其眩晕。"
+    },
+    "core:cskill:shillien_blessing": {
+      "name": "席琳的庇护",
+      "desc": "提高施法速度与法力恢复速度。"
+    },
+    "core:cskill:sleep": {
+      "name": "催眠术",
+      "desc": "使敌人暂时沉睡，受到攻击伤害时会惊醒。"
+    },
+    "core:cskill:solar_flare": {
+      "name": "太阳闪光",
+      "desc": "以耀眼的光芒冲击单个敌人，造成魔法伤害。"
+    },
+    "core:cskill:sting": {
+      "name": "要害刺击",
+      "desc": "用剑、匕首或双剑刺击敌人，并有几率使其流血。"
+    },
+    "core:cskill:stun_attack": {
+      "name": "昏迷之击",
+      "desc": "用钝器猛击敌人，造成伤害并有几率使其眩晕。"
+    },
+    "core:cskill:stunning_shot": {
+      "name": "冲击箭",
+      "desc": "用弓射击目标，造成伤害并有几率使其眩晕。"
+    },
+    "core:cskill:twister": {
+      "name": "风漩术",
+      "desc": "用旋转的风刃切击单个敌人，造成魔法伤害。"
+    },
+    "core:cskill:ultimate_defense": {
+      "name": "极限防御",
+      "desc": "短时间内大幅提高自身的物理防御力与魔法防御力。"
+    },
+    "core:cskill:vampiric_rage": {
+      "name": "吸血怒击",
+      "desc": "近战普通攻击命中时，将实际伤害的 6% 转化为生命值。"
+    },
+    "core:cskill:vampiric_touch": {
+      "name": "吸血鬼之吻",
+      "desc": "造成魔法伤害，并将实际伤害的 40% 转化为自身生命值。"
+    },
+    "core:cskill:vicious_stance": {
+      "name": "痛击之势",
+      "desc": "开启时提高暴击伤害，持续消耗法力。"
+    },
+    "core:cskill:war_cry": {
+      "name": "战之狂嚎",
+      "desc": "暂时提高自身的物理攻击力。"
+    },
+    "core:cskill:warrior_sword_blunt_mastery": {
+      "name": "斗士剑钝精通",
+      "desc": "使用剑或钝器时提高物理攻击力。"
+    },
+    "core:cskill:weakness": {
+      "name": "弱化术",
+      "desc": "暂时降低敌人的物理攻击力。"
+    },
+    "core:cskill:wind_shackle": {
+      "name": "风之枷锁",
+      "desc": "暂时降低敌人的攻击速度。"
+    },
+    "core:cskill:wind_strike": {
+      "name": "狂风之击",
+      "desc": "聚拢气流冲击单个敌人，造成魔法伤害。"
+    },
     "core:job:abyss_walker": {
       "name": "深渊行者",
       "desc": "擅长从背后突袭。使用匕首，并装备轻甲。"
@@ -359,6 +723,182 @@
     "core:race:human": {
       "name": "人类",
       "desc": "适应力强，可从战士或法师起步，选择多种战斗专精。"
+    },
+    "core:status:accuracy_rank_1": {
+      "name": "精准目标",
+      "desc": "开启时提高命中，持续消耗法力。"
+    },
+    "core:status:acumen_rank_1": {
+      "name": "灵活思绪",
+      "desc": "暂时提高自身的施法速度。"
+    },
+    "core:status:acumen_rank_2": {
+      "name": "灵活思绪",
+      "desc": "暂时提高自身的施法速度。"
+    },
+    "core:status:agility_rank_1": {
+      "name": "敏捷术",
+      "desc": "暂时提高自身的闪避。"
+    },
+    "core:status:battle_roar": {
+      "name": "战斗咆哮",
+      "desc": "最大生命值提高 10%。"
+    },
+    "core:status:berserker_spirit_rank_1": {
+      "name": "狂战士魂",
+      "desc": "暂时提高物理攻击力、魔法攻击力、攻击速度与施法速度，但降低物理防御力与魔法防御力。"
+    },
+    "core:status:bleed_rank_1": {
+      "name": "流血",
+      "desc": "每 2 秒因流血损失生命值。"
+    },
+    "core:status:bleed_rank_2": {
+      "name": "流血",
+      "desc": "每 2 秒因流血损失生命值。"
+    },
+    "core:status:body_resilience_rank_1": {
+      "name": "霸体",
+      "desc": "暂时提高物理防御力，但降低闪避。"
+    },
+    "core:status:empower_rank_1": {
+      "name": "魔力催化",
+      "desc": "暂时提高自身的魔法攻击力。"
+    },
+    "core:status:focus_rank_1": {
+      "name": "弱点侦测",
+      "desc": "暂时提高自身的物理暴击率。"
+    },
+    "core:status:lower_accuracy_rank_1": {
+      "name": "混乱之咒",
+      "desc": "暂时降低敌人的命中。"
+    },
+    "core:status:might_rank_1": {
+      "name": "力量提升",
+      "desc": "暂时提高自身的物理攻击力。"
+    },
+    "core:status:might_rank_2": {
+      "name": "力量提升",
+      "desc": "暂时提高自身的物理攻击力。"
+    },
+    "core:status:might_rank_3": {
+      "name": "力量提升",
+      "desc": "暂时提高自身的物理攻击力。"
+    },
+    "core:status:physical_guard_rank_1": {
+      "name": "物理防御提升",
+      "desc": "暂时提高自身的物理防御力。"
+    },
+    "core:status:physical_guard_rank_2": {
+      "name": "物理防御提升",
+      "desc": "暂时提高自身的物理防御力。"
+    },
+    "core:status:poison_rank_1": {
+      "name": "中毒",
+      "desc": "每 2 秒因中毒损失生命值。"
+    },
+    "core:status:poison_rank_2": {
+      "name": "中毒",
+      "desc": "每 2 秒因中毒损失生命值。"
+    },
+    "core:status:poison_rank_3": {
+      "name": "中毒",
+      "desc": "每 2 秒因中毒损失生命值。"
+    },
+    "core:status:rapid_shot_rank_1": {
+      "name": "快速箭",
+      "desc": "暂时提高使用弓时的攻击速度。"
+    },
+    "core:status:regeneration_rank_1": {
+      "name": "强愈术",
+      "desc": "暂时提高自身的自然生命恢复速度。"
+    },
+    "core:status:root": {
+      "name": "束缚",
+      "desc": "暂时无法移动，但仍能攻击和施放技能。"
+    },
+    "core:status:sleep": {
+      "name": "睡眠",
+      "desc": "暂时无法攻击或施放技能，受到攻击伤害时会惊醒。"
+    },
+    "core:status:slow_attack_rank_1": {
+      "name": "风之枷锁",
+      "desc": "暂时降低敌人的攻击速度。"
+    },
+    "core:status:slow_attack_rank_2": {
+      "name": "风之枷锁",
+      "desc": "暂时降低敌人的攻击速度。"
+    },
+    "core:status:slow_attack_rank_3": {
+      "name": "风之枷锁",
+      "desc": "暂时降低敌人的攻击速度。"
+    },
+    "core:status:slow_attack_rank_4": {
+      "name": "风之枷锁",
+      "desc": "暂时降低敌人的攻击速度。"
+    },
+    "core:status:slow_attack_rank_5": {
+      "name": "风之枷锁",
+      "desc": "暂时降低敌人的攻击速度。"
+    },
+    "core:status:stun": {
+      "name": "眩晕",
+      "desc": "暂时无法攻击或施放技能。"
+    },
+    "core:status:ultimate_defense": {
+      "name": "极限防御",
+      "desc": "物理防御力与魔法防御力大幅提高。"
+    },
+    "core:status:vampiric_rage_rank_1": {
+      "name": "吸血怒击",
+      "desc": "近战普通攻击命中时，将实际伤害的 6% 转化为生命值。"
+    },
+    "core:status:vicious_stance_rank_1": {
+      "name": "痛击之势",
+      "desc": "开启时提高暴击伤害，持续消耗法力。"
+    },
+    "core:status:vicious_stance_rank_2": {
+      "name": "痛击之势",
+      "desc": "开启时提高暴击伤害，持续消耗法力。"
+    },
+    "core:status:vicious_stance_rank_3": {
+      "name": "痛击之势",
+      "desc": "开启时提高暴击伤害，持续消耗法力。"
+    },
+    "core:status:vicious_stance_rank_4": {
+      "name": "痛击之势",
+      "desc": "开启时提高暴击伤害，持续消耗法力。"
+    },
+    "core:status:vicious_stance_rank_5": {
+      "name": "痛击之势",
+      "desc": "开启时提高暴击伤害，持续消耗法力。"
+    },
+    "core:status:weaken_attack_rank_1": {
+      "name": "弱化术",
+      "desc": "暂时降低敌人的物理攻击力。"
+    },
+    "core:status:weaken_attack_rank_2": {
+      "name": "弱化术",
+      "desc": "暂时降低敌人的物理攻击力。"
+    },
+    "core:status:weaken_attack_rank_3": {
+      "name": "弱化术",
+      "desc": "暂时降低敌人的物理攻击力。"
+    },
+    "core:status:weaken_attack_rank_4": {
+      "name": "弱化术",
+      "desc": "暂时降低敌人的物理攻击力。"
+    },
+    "core:status:weaken_attack_rank_5": {
+      "name": "弱化术",
+      "desc": "暂时降低敌人的物理攻击力。"
+    },
+    "core:status:weaken_attack_rank_6": {
+      "name": "能量破坏",
+      "desc": "暂时降低敌人的物理攻击力。"
+    },
+    "core:status:weaken_attack_rank_7": {
+      "name": "能量破坏",
+      "desc": "暂时降低敌人的物理攻击力。"
     }
   },
   "skills": {

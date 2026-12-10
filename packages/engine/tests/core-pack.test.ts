@@ -1,8 +1,10 @@
 import { expect, it } from 'bun:test';
 import { deserializeSave, GameEngine, serializeSave, xpForLevel } from '@lineage/engine';
-import { loadCoreGameData } from '@lineage/game-data';
+import type { EngineState, GameEvent } from '@lineage/engine';
+import { DropTableSchema, ItemSchema, loadCoreGameData, MonsterSchema, ZoneSchema } from '@lineage/game-data';
 
 const { registry } = loadCoreGameData();
+const metadata = { revision: 1, updatedAt: 0, characterName: '测试', gameVersion: '0.2.0' };
 const promotionPaths = [
   ['human', 'human_fighter', 'warrior', 'gladiator', 'duelist'],
   ['human', 'human_mystic', 'wizard', 'sorcerer', 'archmage'],
@@ -66,8 +68,295 @@ it('adds a cross-race core subclass at 75 and persists both basic ranks and a ma
   }
   expect(engine.exportState().classSlots[1]!.claimedCertifications).toEqual({ 65: novice, 70: novice, 75: master });
 
-  const save = serializeSave(engine, { revision: 1, updatedAt: 0, characterName: '测试', gameVersion: '0.2.0' });
+  const save = serializeSave(engine, metadata);
   const restored = deserializeSave(JSON.parse(JSON.stringify(save)), registry);
   expect(restored.exportState()).toEqual(engine.exportState());
   expect(restored.getUiSnapshot()).toEqual(engine.getUiSnapshot());
+});
+
+const skill = (slug: string) => `core:cskill:${slug}`;
+const job = (slug: string) => `core:job:${slug}`;
+const learn = (skillId: string) => ({ type: 'LEARN_SKILL', skillId } as const);
+const bar = (...skillIds: string[]) => ({ type: 'SET_SKILL_BAR', skillIds } as const);
+const toggle = (skillId: string, enabled: boolean) => ({ type: 'TOGGLE_SKILL', skillId, enabled } as const);
+const promote = (slug: string) => ({ type: 'PROMOTE_JOB', targetJobId: job(slug) } as const);
+const monsterId = 'core:monster:training_target';
+const shieldId = 'core:item:training_shield';
+const heavyChestId = 'core:item:training_heavy_chest';
+const zoneId = 'core:zone:training_ground';
+const dropId = 'core:drop:training_empty';
+const start = { type: 'START_COMBAT', monsterId } as const;
+
+// 核心包的怪物、区域、掉落与装备仍为空。夹具以慢速目标和无修饰符装备验证正式技能数据。
+const combatRegistry = {
+  ...registry,
+  items: new Map([
+    [shieldId, ItemSchema.parse({ id: shieldId, category: 'armor', equipSlot: 'shield', armorType: 'shield', grade: 'NG', sellPrice: 1 })],
+    [heavyChestId, ItemSchema.parse({ id: heavyChestId, category: 'armor', equipSlot: 'chest', armorType: 'heavy', grade: 'NG', sellPrice: 1 })],
+  ]),
+  zones: new Map([[zoneId, ZoneSchema.parse({ id: zoneId, recommendedLevel: 1 })]]),
+  dropTables: new Map([[dropId, DropTableSchema.parse({ id: dropId, rolls: 1, entries: [{ itemId: null, weight: 1, minQty: 1, maxQty: 1 }] })]]),
+  monsters: new Map([[monsterId, MonsterSchema.parse({
+    id: monsterId, zoneId, dropTableId: dropId, combatLevel: 1,
+    primaryStats: { str: 20, dex: 20, con: 20, int: 20, wit: 20, men: 20 },
+    stats: { maxHp: 2000, maxMp: 100, pAtk: 1, mAtk: 1, pDef: 1, mDef: 1, atkSpd: 50, castSpd: 50 },
+    skills: [{ skillId: skill('energy_bolt'), weight: 1 }],
+    xpReward: 1, spReward: 1, goldRange: [0, 0],
+  })]]),
+};
+
+function combatCharacter(starter: string, first: string, level: number, setup?: (state: EngineState) => void): GameEngine {
+  const state = new GameEngine(combatRegistry, { starterJobId: job(starter), seed: 1 }).exportState();
+  Object.assign(state.classSlots[0]!, { xp: xpForLevel(level), sp: 999 });
+  setup?.(state);
+  const engine = GameEngine.fromState(state, combatRegistry);
+  expect(engine.dispatch(promote(first)).ok).toBe(true);
+  return engine;
+}
+
+function playerHits(events: GameEvent[]) {
+  return events.filter((event): event is Extract<GameEvent, { type: 'COMBAT_ATTACK' }> =>
+    event.type === 'COMBAT_ATTACK' && event.attacker === 'player');
+}
+
+it('auto-learns initial mystic skills and purchases consecutive ranks across promotion', () => {
+  const heal = skill('heal');
+  const selfHeal = skill('self_heal');
+  const starter = new GameEngine(registry, { starterJobId: job('human_mystic') });
+  expect(starter.exportState().classSlots[0]?.learnedSkills[selfHeal]).toBe(1);
+  expect(starter.dispatch(learn(heal))).toMatchObject({ ok: false, code: 'LEVEL_REQUIRED' });
+
+  const state = starter.exportState();
+  state.classSlots[0]!.xp = xpForLevel(19);
+  let engine = GameEngine.fromState(state, registry);
+  expect(engine.dispatch(learn(heal))).toMatchObject({ ok: false, code: 'INSUFFICIENT_SP' });
+  state.classSlots[0]!.sp = 200;
+  engine = GameEngine.fromState(state, registry);
+  for (const level of [1, 2, 3, 4, 5, 6]) {
+    expect(engine.dispatch(learn(heal)).events).toContainEqual({ type: 'SKILL_LEARNED', skillId: heal, level, slotIndex: 0 });
+  }
+  expect(engine.dispatch(learn(heal))).toMatchObject({ ok: false, code: 'SKILL_NOT_LEARNABLE' });
+  engine = atLevel(engine, 0, 20);
+  expect(engine.dispatch(promote('cleric')).ok).toBe(true);
+  expect(engine.dispatch(learn(heal)).events).toContainEqual({ type: 'SKILL_LEARNED', skillId: heal, level: 7, slotIndex: 0 });
+  expect(engine.exportState().classSlots[0]!.sp).toBeLessThan(200);
+});
+
+it('casts a prepared core attack in skill bar order', () => {
+  const engine = combatCharacter('human_mystic', 'wizard', 20);
+  const bolt = skill('energy_bolt');
+  const burn = skill('mind_burn');
+  expect(engine.dispatch(learn(bolt)).ok).toBe(true);
+  expect(engine.dispatch(learn(burn)).ok).toBe(true);
+  expect(engine.dispatch(bar(burn, bolt)).ok).toBe(true);
+  expect(engine.dispatch(start).ok).toBe(true);
+  const hits = playerHits(engine.step(1800));
+  expect(hits.map((hit) => [hit.skillId, hit.damageType])).toEqual([[burn, 'magic'], [bolt, 'magic']]);
+  for (const { damage } of hits) expect(damage).toBeGreaterThan(0);
+});
+
+for (const starterJob of ['human_mystic', 'elven_mystic', 'dark_elf_mystic']) {
+  it(`${starterJob} automatically learns and casts Wind Strike at level 1`, () => {
+    const engine = new GameEngine(combatRegistry, { starterJobId: job(starterJob) });
+    const windStrike = skill('wind_strike');
+    expect(engine.exportState().classSlots[0]?.learnedSkills[windStrike]).toBe(1);
+    expect(engine.exportState().classSlots[0]?.sp).toBe(0);
+    expect(engine.dispatch(start).ok).toBe(true);
+    const hits = playerHits(engine.step(900));
+    expect(hits).toHaveLength(1);
+    expect(hits[0]).toMatchObject({ skillId: windStrike, damageType: 'magic' });
+    expect(hits[0]!.damage).toBeGreaterThan(0);
+  });
+}
+
+for (const [first, spells] of [
+  ['elven_wizard', ['aqua_swirl', 'solar_flare']],
+  ['oracle', ['ice_bolt', 'wind_strike']],
+] as const) {
+  it(`core ${first} casts both new prepared magic attacks`, () => {
+    const engine = combatCharacter('elven_mystic', first, 25);
+    const skillIds = spells.map(skill);
+    for (const skillId of skillIds) {
+      if (!engine.exportState().classSlots[0]?.learnedSkills[skillId]) expect(engine.dispatch(learn(skillId)).ok).toBe(true);
+    }
+    expect(engine.dispatch(bar(...skillIds)).ok).toBe(true);
+    expect(engine.dispatch(start).ok).toBe(true);
+    const hits = playerHits(engine.step(1900));
+    expect(hits.map((hit) => [hit.skillId, hit.damageType])).toEqual(skillIds.map((id) => [id, 'magic']));
+    for (const { damage } of hits) expect(damage).toBeGreaterThan(0);
+  });
+}
+
+it('updates a running core toggle on upgrade and preserves its drain remainder through a save', () => {
+  const engine = combatCharacter('human_fighter', 'warrior', 24, (state) => {
+    state.combat.playerMp = 999; // 读档钳制到当前等级上限，避免自然回蓝干扰耗蓝断言。
+  });
+  const stance = skill('vicious_stance');
+  const baseCrit = engine.getUiSnapshot().derivedStats.critDamage;
+  expect(engine.dispatch(learn(stance)).ok).toBe(true);
+  expect(engine.dispatch(bar(stance))).toMatchObject({ ok: false, code: 'INVALID_SKILL_BAR' });
+  expect(engine.dispatch(toggle(stance, true)).ok).toBe(true);
+  const rank1 = engine.getUiSnapshot().derivedStats.critDamage;
+  expect(rank1).toBeGreaterThan(baseCrit);
+  expect(engine.dispatch(learn(stance)).ok).toBe(true);
+  expect(engine.getUiSnapshot().derivedStats.critDamage).toBeGreaterThan(rank1);
+
+  engine.step(2550);
+  const restored = deserializeSave(JSON.parse(JSON.stringify(serializeSave(engine, metadata))), combatRegistry);
+  expect(restored.exportState()).toEqual(engine.exportState());
+  expect(restored.getUiSnapshot()).toEqual(engine.getUiSnapshot());
+  const mp = restored.getUiSnapshot().combat.playerMp;
+  expect(restored.step(450)).toEqual(engine.step(450));
+  expect(restored.exportState()).toEqual(engine.exportState());
+  expect(restored.getUiSnapshot().combat.playerMp).toBe(mp - 1);
+  expect(restored.dispatch(toggle(stance, false)).ok).toBe(true);
+  expect(restored.getUiSnapshot().derivedStats.critDamage).toBe(baseCrit);
+  expect(restored.exportState().classSlots[0]?.activeToggles).toEqual([]);
+});
+
+it('requires a shield to cast core Shield Stun and activates Shield Mastery only while equipped', () => {
+  const engine = combatCharacter('human_fighter', 'knight', 20, (state) => { state.bank[shieldId] = 1; });
+  const stun = skill('shield_stun');
+  expect(engine.dispatch(learn(stun)).ok).toBe(true);
+  const basePDef = engine.getUiSnapshot().derivedStats.pDef;
+  expect(engine.dispatch(learn(skill('shield_mastery'))).ok).toBe(true);
+  expect(engine.getUiSnapshot().derivedStats.pDef).toBe(basePDef);
+  expect(engine.dispatch(bar(stun)).ok).toBe(true);
+  expect(engine.dispatch(start).ok).toBe(true);
+  const unarmed = engine.step(2400);
+  expect(playerHits(unarmed)[0]?.skillId).toBe('');
+  expect(unarmed).not.toContainEqual(expect.objectContaining({ type: 'STATUS_APPLIED', target: 'monster' }));
+
+  expect(engine.dispatch({ type: 'EQUIP_ITEM', itemId: shieldId, slot: 'shield' }).ok).toBe(true);
+  expect(engine.getUiSnapshot().derivedStats.pDef).toBeGreaterThan(basePDef);
+  expect(engine.step(1100)).toContainEqual(expect.objectContaining({ type: 'STATUS_APPLIED', target: 'monster', statusId: 'core:status:stun' }));
+});
+
+it('a core knight gains heavy armor mastery only with heavy armor and casts short-lived Ultimate Defense', () => {
+  const engine = combatCharacter('elven_fighter', 'elven_knight', 20, (state) => { state.bank[heavyChestId] = 1; });
+  const mastery = skill('knight_heavy_armor_mastery');
+  const defense = skill('ultimate_defense');
+  const base = engine.getUiSnapshot().derivedStats;
+  expect(engine.dispatch(learn(mastery)).ok).toBe(true);
+  expect(engine.getUiSnapshot().derivedStats.pDef).toBe(base.pDef);
+  expect(engine.dispatch({ type: 'EQUIP_ITEM', itemId: heavyChestId, slot: 'chest' }).ok).toBe(true);
+  const equipped = engine.getUiSnapshot().derivedStats;
+  expect(equipped.pDef).toBeGreaterThan(base.pDef);
+
+  expect(engine.dispatch(learn(defense)).ok).toBe(true);
+  expect(engine.dispatch(bar(defense)).ok).toBe(true);
+  expect(engine.dispatch(start).ok).toBe(true);
+  expect(engine.step(1000)).toContainEqual({
+    type: 'STATUS_APPLIED', target: 'player', statusId: 'core:status:ultimate_defense', durationMs: 8000, stacks: 1,
+  });
+  const buffed = engine.getUiSnapshot().derivedStats;
+  expect(buffed.pDef).toBeCloseTo(equipped.pDef * 1.8);
+  expect(buffed.mDef).toBeCloseTo(equipped.mDef * 1.8);
+  expect(engine.step(8000)).toContainEqual({ type: 'STATUS_EXPIRED', target: 'player', statusId: 'core:status:ultimate_defense' });
+  expect(engine.getUiSnapshot().derivedStats).toEqual(equipped);
+  expect(engine.exportState().combat.playerCooldowns[defense]).toBeGreaterThanOrEqual(40000);
+});
+
+it('core Berserker Spirit improves both attacks and speeds in exchange for both defenses', () => {
+  const engine = combatCharacter('human_mystic', 'cleric', 35);
+  const spirit = skill('berserker_spirit');
+  const base = engine.getUiSnapshot().derivedStats;
+  expect(engine.dispatch(learn(spirit)).ok).toBe(true);
+  expect(engine.dispatch(bar(spirit)).ok).toBe(true);
+  expect(engine.dispatch(start).ok).toBe(true);
+  expect(engine.step(1000)).toContainEqual(expect.objectContaining({
+    type: 'STATUS_APPLIED', target: 'player', statusId: 'core:status:berserker_spirit_rank_1',
+  }));
+  const buffed = engine.getUiSnapshot().derivedStats;
+  for (const stat of ['pAtk', 'mAtk', 'atkSpd', 'castSpd'] as const) expect(buffed[stat]).toBeGreaterThan(base[stat]);
+  for (const stat of ['pDef', 'mDef'] as const) expect(buffed[stat]).toBeLessThan(base[stat]);
+});
+
+it('core Bleed ticks after an enemy casts it and Bandage dispels it', () => {
+  const bleed = skill('bleed');
+  const bleedStatus = 'core:status:bleed_rank_1';
+  const monster = combatRegistry.monsters.get(monsterId)!;
+  const monsters = new Map(combatRegistry.monsters).set(monsterId, {
+    ...monster, stats: { ...monster.stats, atkSpd: 900 }, skills: [{ skillId: bleed, skillLevel: 1, weight: 1 }],
+  });
+  const character = combatCharacter('dwarven_fighter', 'scavenger', 24);
+  const engine = GameEngine.fromState(character.exportState(), { ...combatRegistry, monsters });
+  expect(engine.dispatch(start).ok).toBe(true);
+  expect(engine.step(800)).toContainEqual(expect.objectContaining({ type: 'STATUS_APPLIED', target: 'player', statusId: bleedStatus }));
+  expect(engine.exportState().combat.playerStatuses[0]?.sourceSkillId).toBe(bleed);
+  const tick = engine.step(2000).find((event) => event.type === 'STATUS_TICK' && event.statusId === bleedStatus);
+  expect(tick).toMatchObject({ type: 'STATUS_TICK', target: 'player', damage: expect.any(Number) });
+  const bandage = skill('bandage');
+  expect(engine.dispatch(learn(bandage)).ok).toBe(true);
+  expect(engine.dispatch(bar(bandage)).ok).toBe(true);
+  expect(engine.step(1000)).toContainEqual({ type: 'STATUS_CLEANSED', target: 'player', statusId: bleedStatus });
+  expect(engine.exportState().combat.playerStatuses).toEqual([]);
+});
+
+for (const [slug, group, starter, first] of [
+  ['antidote', 'poison', 'elven_fighter', 'elven_knight'],
+  ['cure_poison', 'poison', 'human_mystic', 'cleric'],
+  ['bandage', 'bleed', 'dwarven_fighter', 'scavenger'],
+  ['cure_bleeding', 'bleed', 'elven_fighter', 'elven_knight'],
+] as const) {
+  it(`core ${slug} cleanses only ${group}`, () => {
+    const poison = 'core:status:poison_rank_1';
+    const bleed = 'core:status:bleed_rank_1';
+    const engine = combatCharacter(starter, first, 24, (state) => {
+      state.combat.playerStatuses = ([[poison, skill('poison_curse')], [bleed, skill('sting')]] as const).map(([statusId, sourceSkillId]) => ({
+        statusId, sourceSkillId, remainingMs: 5000, tickAccumulatorMs: 0, stacks: 1,
+      }));
+    });
+    expect(engine.dispatch(learn(skill(slug))).ok).toBe(true);
+    expect(engine.dispatch(bar(skill(slug))).ok).toBe(true);
+    expect(engine.dispatch(start).ok).toBe(true);
+    const cleansed = engine.step(1100).filter((event) => event.type === 'STATUS_CLEANSED');
+    expect(cleansed).toEqual([{ type: 'STATUS_CLEANSED', target: 'player', statusId: group === 'poison' ? poison : bleed }]);
+    expect(engine.getUiSnapshot().combat.playerStatuses.map(({ statusId }) => statusId)).toEqual([group === 'poison' ? bleed : poison]);
+  });
+}
+
+it('core Battle Roar heals from the new max HP after applying its buff', () => {
+  const engine = combatCharacter('human_fighter', 'warrior', 28, (state) => { state.combat.playerHp = 60; });
+  const roar = skill('battle_roar');
+  const maxHp = engine.getUiSnapshot().derivedStats.maxHp;
+  const buffedMaxHp = Math.round(maxHp * 1.1);
+  expect(engine.dispatch(learn(roar)).ok).toBe(true);
+  expect(engine.dispatch(bar(roar)).ok).toBe(true);
+  expect(engine.dispatch(start).ok).toBe(true);
+  const heal = Math.round(buffedMaxHp * 0.1);
+  expect(engine.step(1000)).toEqual([
+    { type: 'STATUS_APPLIED', target: 'player', statusId: 'core:status:battle_roar', durationMs: 45000, stacks: 1 },
+    { type: 'COMBAT_HEAL', target: 'player', source: 'skill', skillId: roar, amount: heal },
+  ]);
+  expect(engine.getUiSnapshot().combat).toMatchObject({ playerMaxHp: buffedMaxHp, playerHp: 60 + heal });
+});
+
+it('core Vampiric Rage buffs actual melee basic attack drain', () => {
+  const engine = combatCharacter('dark_elf_mystic', 'shillien_oracle', 30, (state) => { state.combat.playerHp = 60; });
+  const rage = skill('vampiric_rage');
+  expect(engine.dispatch(learn(rage)).ok).toBe(true);
+  expect(engine.dispatch(bar(rage)).ok).toBe(true);
+  expect(engine.dispatch(start).ok).toBe(true);
+  const events = engine.step(4000);
+  expect(engine.getUiSnapshot().derivedStats.lifeStealPct).toBe(0.06);
+  const hit = playerHits(events)[0]!;
+  expect(hit).toMatchObject({ skillId: '', damageType: 'physical', isMiss: false });
+  const amount = Math.round(hit.damage * 0.06);
+  expect(amount).toBeGreaterThan(0);
+  expect(events[events.indexOf(hit) + 1]).toEqual({ type: 'COMBAT_HEAL', target: 'player', source: 'lifesteal', amount });
+});
+
+it('core Vampiric Touch converts damage actually dealt into healing', () => {
+  const engine = combatCharacter('human_mystic', 'wizard', 20, (state) => { state.combat.playerHp = 60; });
+  const touch = skill('vampiric_touch');
+  expect(engine.dispatch(learn(touch)).ok).toBe(true);
+  expect(engine.dispatch(bar(touch)).ok).toBe(true);
+  expect(engine.dispatch(start).ok).toBe(true);
+  const events = engine.step(1200);
+  const hit = playerHits(events)[0]!;
+  expect(hit).toMatchObject({ skillId: touch, damageType: 'magic' });
+  const amount = Math.round(hit.damage * 0.4);
+  expect(amount).toBeGreaterThan(0);
+  expect(events[events.indexOf(hit) + 1]).toEqual({ type: 'COMBAT_HEAL', target: 'player', source: 'skill', skillId: touch, amount });
 });
