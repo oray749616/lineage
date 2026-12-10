@@ -72,7 +72,7 @@ describe('combat and jobs', () => {
     const result = engine.dispatch(promote);
     expect(result.ok).toBe(true);
     expect(result.events).toContainEqual({ type: 'JOB_PROMOTED', slotIndex: 0, fromJobId: novice, toJobId: warrior });
-    expect(engine.getUiSnapshot()).toMatchObject({ characterLevel: 5, classXp: xpForLevel(5), sp: 9, primaryStats: { str: 41 }, combat: { playerMaxHp: 128 } });
+    expect(engine.getUiSnapshot()).toMatchObject({ characterLevel: 5, classXp: xpForLevel(5), sp: 9, primaryStats: { str: 41 }, combat: { playerMaxHp: 152 } });
     expect(engine.exportState().classSlots[0]).toMatchObject({ jobHistory: [novice, warrior], learnedSkills: { 'test:cskill:basic_attack': 1, 'test:cskill:power_strike': 1, 'test:cskill:endurance': 1 } });
     expect(engine.dispatch({ type: 'START_COMBAT', monsterId: goblin }).ok).toBe(true);
     const events = engine.step(2400);
@@ -143,14 +143,14 @@ describe('combat and jobs', () => {
     state.classSlots[0]!.xp = xpForLevel(2) - 10;
     const engine = GameEngine.fromState(state, registry);
     expect(engine.dispatch({ type: 'EQUIP_ITEM', slot: 'weapon', itemId: sword }).ok).toBe(true);
-    expect(engine.getUiSnapshot().combat.playerMaxHp).toBe(100);
+    expect(engine.getUiSnapshot().combat.playerMaxHp).toBe(120);
     expect(engine.dispatch({ type: 'START_COMBAT', monsterId: goblin }).ok).toBe(true);
     const offline = GameEngine.fromState(engine.exportState(), registry);
     const events = engine.step(20_000);
     offline.fastForward(20_000);
     expect(events).toContainEqual({ type: 'CLASS_LEVEL_UP', slotIndex: 0, jobId: 'test:job:elf_fighter', level: 2 });
     expect(events).toContainEqual({ type: 'SKILL_LEARNED', slotIndex: 0, skillId: 'test:cskill:lv2_vitality', level: 1 });
-    expect(engine.getUiSnapshot().combat.playerMaxHp).toBe(122);
+    expect(engine.getUiSnapshot().combat.playerMaxHp).toBe(142);
     expect(offline.exportState()).toEqual(engine.exportState());
   });
 
@@ -179,16 +179,19 @@ describe('combat and jobs', () => {
     expect(engine.getUiSnapshot().activeJobId).toBe('test:job:elf_knight');
   });
 
-  it('rejects non-empty skill preferences when restoring a Step 1 save', () => {
+  it('restores valid skill preferences and rejects duplicates', () => {
     const state = new GameEngine(registry).exportState();
-    state.classSlots[0]!.disabledSkills = ['test:cskill:basic_attack'];
-    expect(() => GameEngine.fromState(state, registry)).toThrow('Unsupported non-empty skill preferences');
+    const id = 'test:cskill:basic_attack';
+    state.classSlots[0]!.disabledSkills = [id];
+    expect(GameEngine.fromState(state, registry).exportState()).toEqual(state);
+    state.classSlots[0]!.disabledSkills.push(id);
+    expect(() => GameEngine.fromState(state, registry)).toThrow('Duplicate classSlots.disabledSkills');
   });
 
-  it('rejects a reserved Step 2 command without mutating game state', () => {
+  it('rejects learning outside the active job history without mutating game state', () => {
     const engine = new GameEngine(registry);
     const before = engine.exportState();
-    expect(engine.dispatch({ type: 'LEARN_SKILL', skillId: 'test:cskill:power_strike' })).toEqual({ ok: false, code: 'NOT_IMPLEMENTED', events: [] });
+    expect(engine.dispatch({ type: 'LEARN_SKILL', skillId: 'test:cskill:power_strike' })).toEqual({ ok: false, code: 'SKILL_NOT_LEARNABLE', events: [] });
     expect(engine.exportState()).toEqual(before);
   });
 

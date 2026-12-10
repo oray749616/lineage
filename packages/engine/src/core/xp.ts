@@ -31,7 +31,7 @@ export function awardClassXp(slot: ClassSlotState, slotIndex: number, amount: nu
 }
 
 /**
- * 扫描职业晋升链上所有已满足等级条件的 autoLearn 技能并自动习得；
+ * 扫描职业晋升链上所有已满足等级条件的 autoLearn 技能并逐级自动习得（绝不跳过未购买的前置手动等级）；
  * 返回是否新学到被动技能（供调用方标记 ModifierPipeline 脏缓存）。
  */
 export function autoLearnForSlot(
@@ -42,14 +42,21 @@ export function autoLearnForSlot(
 ): boolean {
   const level = levelForXp(slot.xp);
   let learnedPassive = false;
-  for (const jobId of slot.jobHistory) {
-    const job = registry.jobs.get(jobId);
-    if (!job) continue;
-    for (const row of job.learnableSkills) {
-      if (!row.autoLearn || level < row.requiredLevel || (slot.learnedSkills[row.skillId] ?? 0) >= row.skillLevel) continue;
-      slot.learnedSkills[row.skillId] = row.skillLevel;
-      emit?.({ type: 'SKILL_LEARNED', slotIndex, skillId: row.skillId, level: row.skillLevel });
-      if (registry.combatSkills.get(row.skillId)?.kind === 'passive') learnedPassive = true;
+  let progressed = true;
+  // 按前置等级逐级推进，防止配置中自动习得的高级技能跳过需付费学习的低级前置。
+  while (progressed) {
+    progressed = false;
+    for (const jobId of slot.jobHistory) {
+      const job = registry.jobs.get(jobId);
+      if (!job) continue;
+      for (const row of job.learnableSkills) {
+        const current = slot.learnedSkills[row.skillId] ?? 0;
+        if (!row.autoLearn || level < row.requiredLevel || current !== row.skillLevel - 1) continue;
+        slot.learnedSkills[row.skillId] = row.skillLevel;
+        emit?.({ type: 'SKILL_LEARNED', slotIndex, skillId: row.skillId, level: row.skillLevel });
+        if (registry.combatSkills.get(row.skillId)?.kind === 'passive') learnedPassive = true;
+        progressed = true;
+      }
     }
   }
   return learnedPassive;

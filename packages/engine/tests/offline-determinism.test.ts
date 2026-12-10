@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { CURRENT_SCHEMA_VERSION, computeChecksum, deserializeSave, GameEngine, MAX_OFFLINE_MS, serializeSave, TICK_MS } from '@lineage/engine';
+import { CURRENT_SCHEMA_VERSION, computeChecksum, deserializeSave, GameEngine, MAX_OFFLINE_MS, serializeSave, TICK_MS, xpForLevel } from '@lineage/engine';
 import { createTestGameData } from './fixtures/test-pack';
+import { cert, instance, item, job, m15, metadata, monster, quest, scenario, skill, status } from './fixtures/m15-pack';
 
 const { registry } = createTestGameData();
 const log = 'test:item:normal_log';
@@ -113,6 +114,45 @@ describe('deterministic offline catch-up', () => {
     expect(summary.spGained).toBe(result.classSlots[0]!.sp);
     expect(summary.spGained).toBeGreaterThan(0);
     verifyNumbers(result);
+  });
+
+  it('matches 24h with persisted status, skill bar, supplies, certifications and quest progress', () => {
+    const created = scenario((state) => {
+      state.classSlots[0]!.xp = xpForLevel(75);
+      state.equipment.weapon = item.sword;
+      state.bank = { [item.red]: 40, [item.blue]: 120, [item.clean]: 30, [item.soul]: 50, [item.spirit]: 50 };
+      state.combat.playerHp = 50;
+      state.combat.playerMp = 15;
+      state.combat.playerStatuses = [instance(status.root), instance(status.might, skill.might, 10_000)];
+    }, 4321);
+    expect(created.dispatch({ type: 'ADD_SUBCLASS', starterJobId: job.alt }).ok).toBe(true);
+    const state = created.exportState(); state.classSlots[1]!.xp = xpForLevel(65);
+    const online = GameEngine.fromState(state, m15);
+    expect(online.dispatch({ type: 'CLAIM_CERTIFICATION', subclassSlotIndex: 1, tier: 65, certificationId: cert.first }).ok).toBe(true);
+    expect(online.dispatch({ type: 'ACCEPT_QUEST', questId: quest.bounty }).ok).toBe(true);
+    expect(online.dispatch({ type: 'SET_SKILL_BAR', skillIds: [skill.might, skill.magic, skill.physical_cast] }).ok).toBe(true);
+    expect(online.dispatch({ type: 'TOGGLE_SKILL', skillId: skill.strike, enabled: false }).ok).toBe(true);
+    expect(online.dispatch({ type: 'TOGGLE_SKILL', skillId: skill.toggle, enabled: true }).ok).toBe(true);
+    expect(online.dispatch({ type: 'SET_AUTO_HP_POTION', itemId: item.red, thresholdPct: 0.7 }).ok).toBe(true);
+    expect(online.dispatch({ type: 'SET_AUTO_MP_POTION', itemId: item.blue, thresholdPct: 0.65 }).ok).toBe(true);
+    expect(online.dispatch({ type: 'SET_AUTO_CLEANSE_POTION', itemId: item.clean }).ok).toBe(true);
+    expect(online.dispatch({ type: 'SET_AUTO_SHOTS', soulshotItemId: item.soul, spiritshotItemId: item.spirit }).ok).toBe(true);
+    online.dispatch({ type: 'START_COMBAT', monsterId: monster.mob });
+    online.step(137.5);
+    const loaded = deserializeSave(serializeSave(online, metadata), m15);
+    expect(loaded.exportState()).toEqual(online.exportState());
+    simulateOnlineDay(online);
+    const report = loaded.fastForward(MAX_OFFLINE_MS);
+    const after = loaded.exportState();
+    expect(after).toEqual(online.exportState());
+    expect(after.tickAccumulatorMs).toBe(37.5);
+    expect(after.activeActivity).toMatchObject({ kind: 'combat' });
+    expect(after.quests.active[quest.bounty]?.progress).toEqual([1, 1]);
+    expect(after.monstersDefeated[monster.mob]).toBeGreaterThan(1000);
+    expect(report.itemsConsumed[item.spirit]).toBeGreaterThan(0);
+    expect(report.itemsConsumed[item.soul]).toBeGreaterThan(0);
+    expect(report.itemsConsumed[item.blue]).toBeGreaterThan(0);
+    expect(loaded.exportState()).toEqual(deserializeSave(serializeSave(loaded, metadata), m15).exportState());
   });
 
   it('carries a partial tick across calls and save reloads', () => {

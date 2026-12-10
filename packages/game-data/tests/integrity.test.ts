@@ -85,7 +85,7 @@ describe('core pack and integrity validation', () => {
     ]));
   });
 
-  it('checks references in reserved armor sets, quests and shops before rejecting them', () => {
+  it('checks references in armor sets, quests and shops', () => {
     const { registry, locales } = createSampleFixture();
     const missing = 'test:item:missing';
     const set = ArmorSetSchema.parse({ id: setId, grade: 'NG', requiredItemIds: [axe, missing], setModifiers: [modifier] });
@@ -95,7 +95,6 @@ describe('core pack and integrity validation', () => {
     const result = validateGameDataIntegrity({ ...registry, armorSets: new Map([[setId, set]]), quests: new Map([[questId, quest]]), shops: new Map([[shopId, shop]]), subclassCertifications: new Map([[certId, cert]]) }, locales);
     expect(result.errors).toEqual(expect.arrayContaining([
       `${setId}: missing requiredItemId ${missing}`, `${questId}: missing objective monsterId test:monster:missing`, `${shopId}: missing listing itemId ${missing}`,
-      `${setId}: unsupported armorSet`, `${questId}: unsupported quest`, `${shopId}: unsupported shop`, `${certId}: unsupported subclassCertification`,
     ]));
   });
 
@@ -132,7 +131,7 @@ describe('core pack and integrity validation', () => {
     ]));
   });
 
-  it('rejects unsupported skill effects, handlers, costs and modifier conditions', () => {
+  it('rejects handlers, scopes, weapon-bound monsters and incompatible toggle fields', () => {
     const { registry, locales } = createSampleFixture();
     const toggle = 'test:cskill:toggle';
     const combatSkills = withEntry(registry.combatSkills, attack, CombatSkillSchema.parse({
@@ -140,30 +139,70 @@ describe('core pack and integrity validation', () => {
         level: 1, mpCost: 1, hpCost: 1, castTimeMs: 100, effects: [{ ...strike, ignoreShield: true }, { type: 'APPLY_STATUS', target: 'enemy', statusId, chance: 0.5, durationMs: 100 }, { type: 'CLEANSE' }, { type: 'RESTORE_MP', flat: 10 }],
       }],
     }));
-    combatSkills.set(toggle, CombatSkillSchema.parse({ id: toggle, kind: 'toggle', levels: [{ level: 1, toggleStatusId: statusId }] }));
+    combatSkills.set(toggle, CombatSkillSchema.parse({ id: toggle, kind: 'toggle', requiredWeaponTypes: ['sword'], levels: [{ level: 1, toggleStatusId: statusId, mpCost: 2, hpCost: 3, castTimeMs: 200, cooldownMs: 300 }] }));
+    combatSkills.set(passive, CombatSkillSchema.parse({ id: passive, kind: 'passive', levels: [{ level: 1, passiveModifiers: [modifier], mpCost: 1 }] }));
     const items = withEntry(registry.items, axe, { ...registry.items.get(axe)!, modifiers: [{ ...modifier, scope: action, condition: { type: 'SHIELD_EQUIPPED' } }, { stat: 'hpRegen', op: 'flat', value: 1 }] });
     const statuses = new Map([[statusId, StatusEffectSchema.parse({ id: statusId, category: 'debuff', stackGroup: 'burn', stackOrder: 1 })]]);
     const jobs = withEntry(registry.jobs, warrior, { ...registry.jobs.get(warrior)!, learnableSkills: [{ skillId: passive, skillLevel: 1, requiredLevel: 1, spCost: 10, goldCost: 0, autoLearn: false }] });
     expect(validateGameDataIntegrity({ ...registry, combatSkills, items, statuses, jobs }, locales).errors).toEqual(expect.arrayContaining([
-      `${attack}: unsupported ignoreShield`, `${attack}: unsupported APPLY_STATUS ${statusId}`,
-      `${attack}: unsupported customHandler test:handler:burn`, `${attack}: unsupported CLEANSE`, `${attack}: unsupported RESTORE_MP`,
-      `${attack}: unsupported mpCost`, `${attack}: unsupported hpCost`, `${attack}: unsupported castTimeMs`, `${attack}: unsupported requiredWeaponTypes`,
-      `${toggle}: unsupported skill kind toggle`, `${axe}: unsupported modifier.scope ${action}`, `${axe}: unsupported modifier.condition SHIELD_EQUIPPED`,
-      `${axe}: unsupported modifier.stat hpRegen`, `${statusId}: unsupported status`, `${warrior}: unsupported manual learnable skill ${passive}@1`,
+      `${attack}: unsupported customHandler test:handler:burn`, `${axe}: unsupported modifier.scope ${action}`,
+      `${monster}: monster skill cannot require a weapon ${attack}`, `${toggle}: invalid toggleStatusId ${statusId}`,
+      `${toggle}: invalid requiredWeaponTypes for toggle`, `${toggle}: invalid mpCost for toggle`, `${toggle}: invalid hpCost for toggle`,
+      `${toggle}: invalid castTimeMs for toggle`, `${toggle}: invalid cooldownMs for toggle`, `${passive}: invalid mpCost for passive`,
     ]));
   });
 
-  it('rejects unsupported potion effects, shots and crafting charges', () => {
+  it('allows valid potion effects, shots and crafting charges and checks their status references', () => {
     const { registry, locales } = createSampleFixture();
     const shot = 'test:item:shot';
     const items = withEntry(registry.items, potion, ItemSchema.parse({ id: potion, category: 'consumable', sellPrice: 1, consumableEffect: { restoreMp: 1, cleanseDebuffs: 1, applyStatusId: statusId, statusDurationMs: 100, cooldownMs: 100 } }));
     items.set(shot, ItemSchema.parse({ id: shot, category: 'soulshot', sellPrice: 1, grade: 'NG', shotPower: { damageMult: 2 } }));
     const craftingRecipes = withEntry(registry.craftingRecipes, recipe, { ...registry.craftingRecipes.get(recipe)!, goldCost: 1 });
-    expect(validateGameDataIntegrity({ ...registry, items, craftingRecipes }, locales).errors).toEqual(expect.arrayContaining([
-      `${potion}: unsupported consumable restoreMp`, `${potion}: unsupported consumable cleanseDebuffs`, `${potion}: unsupported consumable cooldownMs`,
-      `${potion}: missing applyStatusId ${statusId}`, `${potion}: unsupported consumable applyStatusId ${statusId}`,
-      `${shot}: unsupported shot category soulshot`, `${recipe}: unsupported crafting goldCost`,
-    ]));
+    const extended = { ...registry, items, craftingRecipes };
+    const localized = { ...locales, entities: { ...locales.entities, [shot]: text, [statusId]: text } };
+    expect(validateGameDataIntegrity(extended, localized).errors).toEqual([`${potion}: missing applyStatusId ${statusId}`]);
+    const status = (category: 'buff' | 'toggle') => new Map([[statusId, StatusEffectSchema.parse({ id: statusId, category, stackGroup: 'test', stackOrder: 1 })]]);
+    expect(validateGameDataIntegrity({ ...extended, statuses: status('buff') }, localized).errors).toEqual([]);
+    const combatSkills = withEntry(registry.combatSkills, attack, CombatSkillSchema.parse({ id: attack, kind: 'active', levels: [
+      { level: 1, effects: [{ type: 'APPLY_STATUS', target: 'self', statusId, chance: 1, durationMs: 100 }] },
+    ] }));
+    expect(validateGameDataIntegrity({ ...extended, combatSkills, statuses: status('toggle') }, localized).errors).toEqual([
+      `${potion}: invalid consumable applyStatusId ${statusId}`, `${attack}: invalid APPLY_STATUS ${statusId}`,
+    ]);
+  });
+
+  it('accepts implemented sets, certifications, quests, shops and configuration-only combat effects', () => {
+    const { registry, locales } = createSampleFixture();
+    const shieldId = 'test:item:shield';
+    const armorId = 'test:item:armor';
+    const toggleId = 'test:status:focus';
+    const items = withEntry(registry.items, armorId, ItemSchema.parse({ id: armorId, category: 'armor', equipSlot: 'chest', armorType: 'heavy', grade: 'NG', armorSetId: setId, sellPrice: 1 }));
+    items.set(shieldId, ItemSchema.parse({ id: shieldId, category: 'armor', equipSlot: 'shield', armorType: 'shield', grade: 'NG', sellPrice: 1 }));
+    const armorSets = new Map([[setId, ArmorSetSchema.parse({ id: setId, grade: 'NG', requiredItemIds: [axe, armorId], optionalShieldId: shieldId,
+      setModifiers: [{ stat: 'hpRegen', op: 'flat', value: 1, condition: { type: 'ARMOR_TYPE', armorType: 'heavy' } }],
+      shieldModifiers: [{ stat: 'stunResist', op: 'flat', value: 0.3, condition: { type: 'SHIELD_EQUIPPED' } }],
+    })]]);
+    const statuses = new Map([
+      [statusId, StatusEffectSchema.parse({ id: statusId, category: 'buff', stackGroup: 'burn', stackOrder: 1 })],
+      [toggleId, StatusEffectSchema.parse({ id: toggleId, category: 'toggle', stackGroup: 'focus', stackOrder: 1, tickIntervalMs: 100, mpDrainPerTick: 1 })],
+    ]);
+    const combatSkills = new Map(registry.combatSkills);
+    for (const kind of ['buff', 'song', 'dance', 'toggle'] as const) {
+      const id = `test:cskill:${kind}`;
+      const fields = kind === 'toggle' ? { toggleStatusId: toggleId } : {
+        mpCost: 1, hpCost: 1, castTimeMs: 100, effects: [
+          { ...strike, ignoreShield: true }, { type: 'CLEANSE' }, { type: 'RESTORE_MP', flat: 1 },
+          { type: 'APPLY_STATUS', target: 'self', statusId, chance: 1, durationMs: 100 },
+        ],
+      };
+      combatSkills.set(id, CombatSkillSchema.parse({ id, kind, levels: [{ level: 1, ...fields }] }));
+    }
+    const jobs = withEntry(registry.jobs, warrior, { ...registry.jobs.get(warrior)!, learnableSkills: [{ skillId: passive, skillLevel: 1, requiredLevel: 1, spCost: 10, goldCost: 2, autoLearn: false }] });
+    const quests = new Map([[questId, QuestSchema.parse(rawQuest)]]);
+    const shops = new Map([[shopId, ShopSchema.parse({ id: shopId, category: 'general', listings: [{ itemId: axe, buyPrice: 2 }] })]]);
+    const subclassCertifications = new Map([[certId, SubclassCertificationSchema.parse({ id: certId, requiredSubclassLevel: 65, maxLevel: 1, modifiersPerLevel: [modifier] })]]);
+    const entities = { ...locales.entities, ...Object.fromEntries([shieldId, armorId, setId, statusId, toggleId, questId, shopId, certId, ...combatSkills.keys()].map((id) => [id, text])) };
+    expect(validateGameDataIntegrity({ ...registry, items, armorSets, statuses, combatSkills, jobs, quests, shops, subclassCertifications }, { ...locales, entities })).toEqual({ valid: true, errors: [] });
   });
 
   it('enforces equipment, consumable, starter, skill level and quest schema invariants', () => {

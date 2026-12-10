@@ -15,7 +15,7 @@ import dropTablesJson from '../packs/core/drop-tables/drop_tables.json';
 import jobsJson from '../packs/core/jobs/jobs.json';
 import zhCN from '../packs/core/locales/zh-CN.json';
 import { SkillIdSchema } from '../schemas/common.schema';
-import type { ModifierEntry, ModifierStat, UnlockCondition } from '../schemas/common.schema';
+import type { ModifierEntry, UnlockCondition } from '../schemas/common.schema';
 import { ItemSchema, type Item } from '../schemas/item.schema';
 import { ZoneSchema, type Zone } from '../schemas/zone.schema';
 import { CombatSkillSchema, CraftingRecipeSchema, GatheringActionSchema } from '../schemas/skill.schema';
@@ -148,17 +148,10 @@ function checkCycles<T>(entries: ReadonlyMap<string, T>, dependencies: (entry: T
   for (const id of entries.keys()) visit(id);
 }
 
-/** Step 1 运行时尚未消费的修饰符属性维度，待 Step 2 落地对应数值公式与回归测试后放开。 */
-const UNSUPPORTED_MODIFIER_STATS: ReadonlySet<ModifierStat> = new Set([
-  'hpRegen', 'mpRegen', 'critDamage', 'mpCostPct',
-  'stunResist', 'sleepResist', 'silenceResist', 'rootResist', 'dotResist',
-]);
-
 /**
  * 静态数据包完整性与 fail-closed 校验：
  * - 先检查全部跨表外键、等级边界、职业/任务 DAG 与中文文案完备性；
- * - 对当前引擎尚未实现的特性（Step 1 门禁项及永不开放的 customHandler/modifier.scope）
- *   无条件收集错误，确保非法或未落地配置绝不会静默生效。
+ * - 无条件拒绝 customHandler 和 modifier.scope，确保未实现的配置不会静默生效。
  */
 export function validateGameDataIntegrity(registry: GameDataRegistry, locales: LocalePack): { valid: boolean; errors: string[] } {
   const errors: string[] = [];
@@ -166,10 +159,8 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
     if (!target.has(id)) errors.push(`${owner}: missing ${field} ${id}`);
   };
   const modifiers = (owner: string, entries: readonly ModifierEntry[]) => {
-    for (const { stat, scope, condition } of entries) {
+    for (const { scope } of entries) {
       if (scope !== undefined) errors.push(`${owner}: unsupported modifier.scope ${scope}`);
-      if (condition !== undefined) errors.push(`${owner}: unsupported modifier.condition ${condition.type}`);
-      if (UNSUPPORTED_MODIFIER_STATS.has(stat)) errors.push(`${owner}: unsupported modifier.stat ${stat}`);
     }
   };
   const conditions = (owner: string, entries: readonly UnlockCondition[]) => {
@@ -197,22 +188,17 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
       if (job && (job.raceId !== race.id || job.tier !== 0)) errors.push(`${race.id}: invalid starterJobId ${id}`);
     }
   }
-  // 即使某些系统尚未在 Step 1 运行时落地，仍先校验其跨表外键，再按 fail-closed 规则显式拒绝。
   for (const item of registry.items.values()) {
     modifiers(item.id, item.modifiers ?? []);
     if (item.armorSetId !== undefined) {
       ref(item.id, 'armorSetId', item.armorSetId, registry.armorSets);
-      errors.push(`${item.id}: unsupported armorSetId ${item.armorSetId}`);
     }
     const effect = item.consumableEffect;
     if (effect?.applyStatusId !== undefined) {
       ref(item.id, 'applyStatusId', effect.applyStatusId, registry.statuses);
-      errors.push(`${item.id}: unsupported consumable applyStatusId ${effect.applyStatusId}`);
+      const status = registry.statuses.get(effect.applyStatusId);
+      if (status?.category === 'toggle') errors.push(`${item.id}: invalid consumable applyStatusId ${status.id}`);
     }
-    if (effect?.restoreMp !== undefined) errors.push(`${item.id}: unsupported consumable restoreMp`);
-    if (effect?.cleanseDebuffs !== undefined) errors.push(`${item.id}: unsupported consumable cleanseDebuffs`);
-    if (effect && effect.cooldownMs > 0) errors.push(`${item.id}: unsupported consumable cooldownMs`);
-    if (item.category === 'soulshot' || item.category === 'spiritshot') errors.push(`${item.id}: unsupported shot category ${item.category}`);
   }
   for (const set of registry.armorSets.values()) {
     for (const id of set.requiredItemIds) {
@@ -227,7 +213,6 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
     }
     modifiers(set.id, set.setModifiers);
     modifiers(set.id, set.shieldModifiers ?? []);
-    errors.push(`${set.id}: unsupported armorSet`);
   }
   for (const action of registry.gatheringActions.values()) {
     ref(action.id, 'outputItemId', action.outputItemId, registry.items);
@@ -236,7 +221,6 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
   for (const recipe of registry.craftingRecipes.values()) {
     ref(recipe.id, 'outputItemId', recipe.outputItemId, registry.items);
     for (const input of recipe.inputs) ref(recipe.id, 'input itemId', input.itemId, registry.items);
-    if (recipe.goldCost > 0) errors.push(`${recipe.id}: unsupported crafting goldCost`);
   }
   for (const table of registry.dropTables.values()) {
     for (const { itemId, minQty, maxQty } of table.entries) {
@@ -246,15 +230,16 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
   }
   for (const status of registry.statuses.values()) {
     modifiers(status.id, status.modifiers);
-    errors.push(`${status.id}: unsupported status`);
   }
   for (const skill of registry.combatSkills.values()) {
     if (skill.customHandler !== undefined) errors.push(`${skill.id}: unsupported customHandler ${skill.customHandler}`);
-    if (skill.kind !== 'active' && skill.kind !== 'passive') errors.push(`${skill.id}: unsupported skill kind ${skill.kind}`);
-    if (skill.requiredWeaponTypes !== undefined) errors.push(`${skill.id}: unsupported requiredWeaponTypes`);
+    const immediate = skill.kind === 'passive' || skill.kind === 'toggle';
+    if (immediate && skill.requiredWeaponTypes !== undefined) errors.push(`${skill.id}: invalid requiredWeaponTypes for ${skill.kind}`);
     for (const level of skill.levels) {
-      for (const key of ['mpCost', 'hpCost', 'castTimeMs'] as const) {
-        if (level[key] > 0) errors.push(`${skill.id}: unsupported ${key}`);
+      if (immediate) {
+        for (const key of ['mpCost', 'hpCost', 'castTimeMs', 'cooldownMs'] as const) {
+          if (level[key] > 0) errors.push(`${skill.id}: invalid ${key} for ${skill.kind}`);
+        }
       }
       modifiers(skill.id, level.passiveModifiers ?? []);
       if (level.toggleStatusId) {
@@ -263,13 +248,11 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
         if (status && status.category !== 'toggle') errors.push(`${skill.id}: invalid toggleStatusId ${status.id}`);
       }
       for (const effect of level.effects ?? []) {
-        if (effect.type === 'DEAL_DAMAGE' && effect.ignoreShield) {
-          errors.push(`${skill.id}: unsupported ignoreShield`);
-        } else if (effect.type === 'APPLY_STATUS') {
+        if (effect.type === 'APPLY_STATUS') {
           ref(skill.id, 'statusId', effect.statusId, registry.statuses);
-          errors.push(`${skill.id}: unsupported APPLY_STATUS ${effect.statusId}`);
-        } else if (effect.type === 'CLEANSE' || effect.type === 'RESTORE_MP') {
-          errors.push(`${skill.id}: unsupported ${effect.type}`);
+          if (registry.statuses.get(effect.statusId)?.category === 'toggle') {
+            errors.push(`${skill.id}: invalid APPLY_STATUS ${effect.statusId}`);
+          }
         }
       }
     }
@@ -280,7 +263,8 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
     for (const { skillId, skillLevel } of monster.skills) {
       checkSkill(monster.id, 'skillId', skillId, skillLevel);
       const skill = registry.combatSkills.get(skillId);
-      if (skill && skill.kind !== 'active') errors.push(`${monster.id}: monster skill must be active ${skillId}`);
+      if (skill && skill.kind !== 'active' && skill.kind !== 'buff') errors.push(`${monster.id}: monster skill must be active or buff ${skillId}`);
+      if (skill?.requiredWeaponTypes) errors.push(`${monster.id}: monster skill cannot require a weapon ${skillId}`);
     }
     if (monster.goldRange[0] > monster.goldRange[1]) errors.push(`${monster.id}: inverted goldRange`);
   }
@@ -294,12 +278,11 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
     }
     modifiers(job.id, job.passiveModifiers);
     const seen = new Set<string>();
-    for (const { skillId, skillLevel, autoLearn } of job.learnableSkills) {
+    for (const { skillId, skillLevel } of job.learnableSkills) {
       checkSkill(job.id, 'learnable skillId', skillId, skillLevel);
       const key = `${skillId}@${skillLevel}`;
       if (seen.has(key)) errors.push(`${job.id}: duplicate learnable skill ${key}`);
       seen.add(key);
-      if (!autoLearn) errors.push(`${job.id}: unsupported manual learnable skill ${key}`);
     }
     conditions(job.id, job.unlockConditions);
   }
@@ -309,7 +292,6 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
   ], (id) => errors.push(`Job unlock cycle includes ${id}`));
   for (const cert of registry.subclassCertifications.values()) {
     modifiers(cert.id, cert.modifiersPerLevel);
-    errors.push(`${cert.id}: unsupported subclassCertification`);
   }
   for (const quest of registry.quests.values()) {
     for (const id of quest.allowedRaceIds ?? []) ref(quest.id, 'allowedRaceId', id, registry.races);
@@ -324,7 +306,6 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
       }
     }
     for (const { itemId } of quest.rewards.items) ref(quest.id, 'reward itemId', itemId, registry.items);
-    errors.push(`${quest.id}: unsupported quest`);
   }
   checkCycles(registry.quests, (quest) => quest.prerequisiteQuestIds, (id) => errors.push(`Quest prerequisite cycle includes ${id}`));
   for (const shop of registry.shops.values()) {
@@ -333,7 +314,6 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
       ref(shop.id, 'listing itemId', listing.itemId, registry.items);
       conditions(shop.id, listing.unlockConditions);
     }
-    errors.push(`${shop.id}: unsupported shop`);
   }
   // 文案完备性检查：除内部掉落表外，所有可见实体及 4 个生活技能均须具备非空名称与描述。
   const hasText = (entry?: { name: string; desc: string }) => Boolean(entry?.name.trim() && entry.desc.trim());

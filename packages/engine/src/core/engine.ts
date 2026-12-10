@@ -1,15 +1,17 @@
 import { EquipmentSlotSchema, GRADE_MIN_LEVEL, SkillIdSchema, isSlotCompatible } from '@lineage/game-data';
 import type { EquipmentSlot, GameDataRegistry, Item, SkillId, UnlockCondition } from '@lineage/game-data';
-import { MAX_OFFLINE_MS, TICK_MS } from '../contracts';
-import type { ActiveStatusInstance, ClassSlotState, CommandResult, EmitEvent, EngineState, GameCommand, GameEvent, InventorySnapshot, OfflineSummary, UiSnapshot } from '../contracts';
-import { ModifierPipeline } from '../modifiers/pipeline';
+import { MAX_OFFLINE_MS, MAX_SUBCLASS_SLOTS, SUBCLASS_START_LEVEL, SUBCLASS_UNLOCK_LEVEL, TICK_MS } from '../contracts';
+import type { ActiveStatusInstance, ClassSlotState, CommandResult, EmitEvent, EngineState, GameCommand, GameEvent, InventorySnapshot, OfflineSummary, QuestSnapshot, UiSnapshot } from '../contracts';
+import { buildModifierContext, ModifierPipeline } from '../modifiers/pipeline';
 import { parseEngineState } from '../persistence/schema';
 import { addItem, canAddItems, getItemQty, getOwnedItemQty, hasAllInputs, removeItem } from '../systems/bank';
-import { combatStats, newEncounter, tickCombat, tickCooldowns, useConsumable } from '../systems/combat';
+import { combatStats, effectiveMonsterStats, getPlayerActionIntervalMs, handlePlayerDefeated, newEncounter, tickCombat, tickCooldowns, tickRegen, useConsumable } from '../systems/combat';
 import { craftingInterval, tickCrafting } from '../systems/crafting';
 import { gatheringInterval, tickGathering } from '../systems/gathering';
+import { abandonQuest, acceptQuest, syncCollectQuests, turnInQuest } from '../systems/quests';
+import { applyStatus, canApplyStatus, collectStatusModifiers, hasControl, reconcileActiveToggles, removeStatusById, tickTargetStatuses } from '../systems/status';
 import { DeterministicRng } from './prng';
-import { autoLearnForSlot, levelForXp } from './xp';
+import { autoLearnForSlot, levelForXp, xpForLevel } from './xp';
 
 /** 创建新角色引擎实例时的初始化参数（默认选注册表中第一个种族及其首个 0 转职业）。 */
 export interface GameEngineOptions {
@@ -35,6 +37,10 @@ function cloneState(state: EngineState): EngineState {
   return JSON.parse(JSON.stringify(state)) as EngineState;
 }
 
+function newClassSlot(jobId: string, xp: number): ClassSlotState {
+  return { jobId, jobHistory: [jobId], xp, sp: 0, learnedSkills: {}, skillBar: [], disabledSkills: [], activeToggles: [], claimedCertifications: {} };
+}
+
 function activeClass(state: EngineState): ClassSlotState {
   return state.classSlots[state.activeClassSlotIndex]!;
 }
@@ -44,8 +50,23 @@ function occupiedSlots(item: Item, anchor: EquipmentSlot): readonly EquipmentSlo
   return item.occupiesSlots ?? [anchor];
 }
 
-function isHpPotion(item: Item | undefined): item is Item {
-  return item?.category === 'consumable' && Boolean(item.consumableEffect?.healHp);
+function hasConsumableEffect(item: Item | undefined, effect: 'healHp' | 'restoreMp' | 'cleanseDebuffs'): boolean {
+  return item?.category === 'consumable' && Boolean(item.consumableEffect?.[effect]);
+}
+
+function isCastable(registry: GameDataRegistry, id: string): boolean {
+  const kind = registry.combatSkills.get(id)?.kind;
+  return kind === 'active' || kind === 'buff' || kind === 'song' || kind === 'dance';
+}
+
+function certificationCounts(state: EngineState): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (let i = 1; i < state.classSlots.length; i++) {
+    for (const id of Object.values(state.classSlots[i]!.claimedCertifications)) {
+      counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+  }
+  return counts;
 }
 
 /**
@@ -72,17 +93,21 @@ function checkRestoredReferences(state: EngineState, registry: GameDataRegistry)
       const available = slot.jobHistory.some((jobId) => registry.jobs.get(jobId)?.learnableSkills.some((entry) => entry.skillId === id && entry.skillLevel === level));
       requireRef(Boolean(skill && level <= skill.levels.length && available), 'classSlots.learnedSkills', id);
     }
-    for (const id of slot.skillBar) requireRef(Object.hasOwn(slot.learnedSkills, id) && registry.combatSkills.get(id)?.kind !== 'passive', 'classSlots.skillBar', id);
-    for (const id of slot.disabledSkills) requireRef(Object.hasOwn(slot.learnedSkills, id), 'classSlots.disabledSkills', id);
-    for (const id of slot.activeToggles) requireRef(Object.hasOwn(slot.learnedSkills, id) && registry.combatSkills.get(id)?.kind === 'toggle', 'classSlots.activeToggles', id);
-    // Step 1 尚未实现技能栏优先级/禁用/开关运行逻辑，拒绝静默忽略已保存的偏好配置。
-    if (slot.skillBar.length > 0 || slot.disabledSkills.length > 0 || slot.activeToggles.length > 0) {
-      throw new Error('Unsupported non-empty skill preferences in save');
+    for (const field of ['skillBar', 'disabledSkills', 'activeToggles'] as const) {
+      const preferences = slot[field];
+      if (new Set(preferences).size !== preferences.length) throw new Error(`Duplicate classSlots.${field} in save`);
+      for (const id of preferences) {
+        const allowed = field === 'activeToggles' ? registry.combatSkills.get(id)?.kind === 'toggle' : isCastable(registry, id);
+        requireRef(Object.hasOwn(slot.learnedSkills, id) && allowed, `classSlots.${field}`, id);
+      }
     }
     for (const [tier, id] of Object.entries(slot.claimedCertifications)) {
       requireRef(index > 0 && registry.subclassCertifications.get(id)?.requiredSubclassLevel === Number(tier), 'classSlots.claimedCertifications', id);
     }
   });
+  for (const [id, count] of certificationCounts(state)) {
+    requireRef(count <= registry.subclassCertifications.get(id)!.maxLevel, 'certification maxLevel', id);
+  }
   for (const id of Object.keys(state.bank)) requireRef(registry.items.has(id), 'bank', id);
   const occupied = new Set<EquipmentSlot>();
   for (const slot of EquipmentSlotSchema.options) {
@@ -98,27 +123,31 @@ function checkRestoredReferences(state: EngineState, registry: GameDataRegistry)
     }
   }
   const { autoHpPotionId, autoMpPotionId, autoCleansePotionId, autoSoulshotId, autoSpiritshotId } = state.combat;
-  if (autoHpPotionId) requireRef(isHpPotion(registry.items.get(autoHpPotionId)), 'autoHpPotionId', autoHpPotionId);
-  if (autoMpPotionId) requireRef(Boolean(registry.items.get(autoMpPotionId)?.consumableEffect?.restoreMp), 'autoMpPotionId', autoMpPotionId);
-  if (autoCleansePotionId) requireRef(Boolean(registry.items.get(autoCleansePotionId)?.consumableEffect?.cleanseDebuffs), 'autoCleansePotionId', autoCleansePotionId);
+  if (autoHpPotionId) requireRef(hasConsumableEffect(registry.items.get(autoHpPotionId), 'healHp'), 'autoHpPotionId', autoHpPotionId);
+  if (autoMpPotionId) requireRef(hasConsumableEffect(registry.items.get(autoMpPotionId), 'restoreMp'), 'autoMpPotionId', autoMpPotionId);
+  if (autoCleansePotionId) requireRef(hasConsumableEffect(registry.items.get(autoCleansePotionId), 'cleanseDebuffs'), 'autoCleansePotionId', autoCleansePotionId);
   if (autoSoulshotId) requireRef(registry.items.get(autoSoulshotId)?.category === 'soulshot', 'autoSoulshotId', autoSoulshotId);
   if (autoSpiritshotId) requireRef(registry.items.get(autoSpiritshotId)?.category === 'spiritshot', 'autoSpiritshotId', autoSpiritshotId);
-  const statuses = (instances: readonly ActiveStatusInstance[]) => {
+  const playerSource = (id: string) => registry.combatSkills.has(id) || registry.items.get(id)?.category === 'consumable';
+  const statuses = (instances: readonly ActiveStatusInstance[], player: boolean) => {
+    const groups = new Set<string>();
     for (const status of instances) {
       const definition = registry.statuses.get(status.statusId);
       requireRef(Boolean(definition && status.stacks <= definition.maxStacks), 'statusId', status.statusId);
-      requireRef(registry.combatSkills.has(status.sourceSkillId), 'sourceSkillId', status.sourceSkillId);
+      requireRef(!groups.has(definition!.stackGroup), 'duplicate status group', status.statusId);
+      groups.add(definition!.stackGroup);
+      requireRef(player ? playerSource(status.sourceSkillId) : registry.combatSkills.has(status.sourceSkillId), 'sourceSkillId', status.sourceSkillId);
     }
   };
-  statuses(state.combat.playerStatuses);
-  statuses(state.combat.encounter?.monsterStatuses ?? []);
+  statuses(state.combat.playerStatuses, true);
+  statuses(state.combat.encounter?.monsterStatuses ?? [], false);
   for (const [id, quest] of Object.entries(state.quests.active)) {
     const def = registry.quests.get(id);
     requireRef(Boolean(def && id === quest.questId && quest.progress.length === def.objectives.length
       && quest.progress.every((count, i) => count <= def.objectives[i]!.qty)), 'quests.active', id);
   }
   for (const id of Object.keys(state.quests.completed)) requireRef(registry.quests.has(id), 'quests.completed', id);
-  for (const id of Object.keys(state.combat.playerCooldowns)) requireRef(registry.combatSkills.has(id), 'playerCooldowns', id);
+  for (const id of Object.keys(state.combat.playerCooldowns)) requireRef(playerSource(id), 'playerCooldowns', id);
   for (const id of Object.keys(state.combat.respawnCooldowns)) requireRef(registry.monsters.has(id), 'respawnCooldowns', id);
   for (const id of Object.keys(state.monstersDefeated)) requireRef(registry.monsters.has(id), 'monstersDefeated', id);
   const action = state.activeActivity;
@@ -137,6 +166,9 @@ export class GameEngine {
   private state: EngineState;
   private rng: DeterministicRng;
   private readonly modifiers = new ModifierPipeline();
+  private cachedStats?: ReturnType<typeof combatStats>;
+  private readonly combatPlayerStats = () => this.clampPlayerResources();
+  private readonly combatPDefWithoutShield = () => this.computePDefWithoutShield();
 
   constructor(private readonly registry: GameDataRegistry, options: GameEngineOptions = {}) {
     const explicitJob = options.starterJobId === undefined ? undefined : registry.jobs.get(options.starterJobId);
@@ -148,15 +180,12 @@ export class GameEngine {
     if (!starter || starter.tier !== 0 || starter.raceId !== race.id || !race.starterJobIds.includes(starter.id)) {
       throw new Error(`Invalid starter job for race ${race.id}`);
     }
-    const slot: ClassSlotState = {
-      jobId: starter.id, jobHistory: [starter.id], xp: 0, sp: 0,
-      learnedSkills: {}, skillBar: [], disabledSkills: [], activeToggles: [], claimedCertifications: {},
-    };
+    const slot = newClassSlot(starter.id, 0);
     autoLearnForSlot(slot, 0, registry);
     this.rng = new DeterministicRng(options.seed ?? 0);
     this.state = {
       rngState: this.rng.getState(), tick: 0, elapsedMs: 0, tickAccumulatorMs: 0, raceId: race.id, gold: 0,
-      skills: { 'core:skill:mining': 0, 'core:skill:smithing': 0, 'core:skill:herbalism': 0, 'core:skill:alchemy': 0 },
+      skills: Object.fromEntries(SkillIdSchema.options.map((id) => [id, 0])) as EngineState['skills'],
       classSlots: [slot], activeClassSlotIndex: 0, bank: {}, bankVersion: 0, equipment: {}, activeActivity: null,
       combat: {
         playerHp: 100, playerMp: 0, hpRegenAccumulatorMs: 0, mpRegenAccumulatorMs: 0,
@@ -178,13 +207,22 @@ export class GameEngine {
     const engine = new GameEngine(registry, { raceId: validated.raceId, starterJobId: validated.classSlots[0]!.jobHistory[0]! });
     engine.state = cloneState(validated);
     engine.rng = DeterministicRng.fromState(validated.rngState);
+    // 静态平衡调整缩短状态周期时，将旧档累加余数按新周期取模归位，避免读档失败。
+    const normalizeStatuses = (instances: ActiveStatusInstance[]) => {
+      for (const status of instances) {
+        const interval = registry.statuses.get(status.statusId)?.tickIntervalMs;
+        status.tickAccumulatorMs = interval ? status.tickAccumulatorMs % interval : 0;
+      }
+    };
+    normalizeStatuses(engine.state.combat.playerStatuses);
+    if (engine.state.combat.encounter) normalizeStatuses(engine.state.combat.encounter.monsterStatuses);
     engine.modifiers.markDirty();
     // 静态平衡性数值调整可能改变衍生血蓝上限，读档时钳制避免越界。
     engine.clampPlayerResources();
     const encounter = engine.state.combat.encounter;
     const activity = engine.state.activeActivity;
     if (encounter && activity?.kind === 'combat') {
-      const { maxHp, maxMp } = registry.monsters.get(activity.monsterId)!.stats;
+      const { stats: { maxHp, maxMp } } = effectiveMonsterStats(registry.monsters.get(activity.monsterId)!, encounter, registry);
       encounter.monsterHp = Math.min(encounter.monsterHp, maxHp);
       encounter.monsterMp = Math.min(encounter.monsterMp, maxMp);
     }
@@ -212,7 +250,9 @@ export class GameEngine {
         if (!recipe) return fail('UNKNOWN_RECIPE');
         if (levelForXp(state.skills[recipe.skillId]) < recipe.requiredLevel) return fail('LEVEL_REQUIRED');
         if (!hasAllInputs(state, recipe.inputs)) return fail('OUT_OF_MATERIALS');
-        if (!canAddItems(state, [{ itemId: recipe.outputItemId, qty: recipe.outputQty }], recipe.inputs.length, recipe.inputs)) {
+        if (state.gold < recipe.goldCost) return fail('INSUFFICIENT_GOLD');
+        if (!Number.isFinite(state.skills[recipe.skillId] + recipe.xpReward)
+          || !canAddItems(state, [{ itemId: recipe.outputItemId, qty: recipe.outputQty }], recipe.inputs.length, recipe.inputs)) {
           return fail('CAPACITY_LIMIT');
         }
         this.stashPendingRespawn();
@@ -223,8 +263,10 @@ export class GameEngine {
       case 'START_COMBAT': {
         const monster = this.registry.monsters.get(command.monsterId);
         if (!monster) return fail('UNKNOWN_MONSTER');
-        if (state.activeActivity?.kind === 'combat' && state.activeActivity.monsterId === monster.id && state.combat.encounter !== null) {
-          break;
+        if (state.activeActivity?.kind === 'combat') {
+          if (state.activeActivity.monsterId === monster.id) break;
+          // 束缚不阻止原地攻击，只阻止在当前遭遇中切换目标。
+          if (hasControl(state.combat.playerStatuses, 'root', this.registry)) return fail('ROOTED');
         }
         this.stashPendingRespawn();
         const pendingRespawn = state.combat.respawnCooldowns[monster.id] ?? 0;
@@ -263,6 +305,7 @@ export class GameEngine {
           delete state.equipment[slot];
         }
         state.equipment[command.slot] = item.id;
+        syncCollectQuests(state, this.registry, emit);
         this.modifiers.markDirty();
         this.clampPlayerResources();
         break;
@@ -273,22 +316,42 @@ export class GameEngine {
         if (!canAddItems(state, [{ itemId: item, qty: 1 }])) return fail('CAPACITY_LIMIT');
         addItem(state, item, 1, emit);
         delete state.equipment[command.slot];
+        syncCollectQuests(state, this.registry, emit, item);
         this.modifiers.markDirty();
         this.clampPlayerResources();
         break;
       }
-      case 'SET_AUTO_HP_POTION': {
+      case 'SET_AUTO_HP_POTION':
+      case 'SET_AUTO_MP_POTION': {
+        const hp = command.type === 'SET_AUTO_HP_POTION';
         if (!Number.isFinite(command.thresholdPct) || command.thresholdPct < 0 || command.thresholdPct > 1) return fail('INVALID_THRESHOLD');
-        if (command.itemId !== null && !isHpPotion(this.registry.items.get(command.itemId))) return fail('INVALID_CONSUMABLE');
-        state.combat.autoHpPotionId = command.itemId;
-        state.combat.autoHpThresholdPct = command.thresholdPct;
+        if (command.itemId !== null && !hasConsumableEffect(this.registry.items.get(command.itemId), hp ? 'healHp' : 'restoreMp')) return fail('INVALID_CONSUMABLE');
+        if (hp) {
+          state.combat.autoHpPotionId = command.itemId;
+          state.combat.autoHpThresholdPct = command.thresholdPct;
+        } else {
+          state.combat.autoMpPotionId = command.itemId;
+          state.combat.autoMpThresholdPct = command.thresholdPct;
+        }
+        break;
+      }
+      case 'SET_AUTO_CLEANSE_POTION': {
+        if (command.itemId !== null && !hasConsumableEffect(this.registry.items.get(command.itemId), 'cleanseDebuffs')) return fail('INVALID_CONSUMABLE');
+        state.combat.autoCleansePotionId = command.itemId;
+        break;
+      }
+      case 'SET_AUTO_SHOTS': {
+        if ((command.soulshotItemId !== null && this.registry.items.get(command.soulshotItemId)?.category !== 'soulshot')
+          || (command.spiritshotItemId !== null && this.registry.items.get(command.spiritshotItemId)?.category !== 'spiritshot')) return fail('INVALID_SHOT');
+        state.combat.autoSoulshotId = command.soulshotItemId;
+        state.combat.autoSpiritshotId = command.spiritshotItemId;
         break;
       }
       case 'USE_CONSUMABLE': {
         const item = this.registry.items.get(command.itemId);
-        if (!isHpPotion(item)) return fail('INVALID_CONSUMABLE');
-        const { maxHp } = this.playerStats();
-        if (!useConsumable(state, item, maxHp, this.modifiers, emit)) return fail('CANNOT_USE_CONSUMABLE');
+        const error = useConsumable(state, item, this.playerStats(), this.registry, this.modifiers, emit);
+        if (error) return fail(error);
+        this.clampPlayerResources();
         break;
       }
       case 'SELL_ITEM': {
@@ -300,6 +363,7 @@ export class GameEngine {
         if (getItemQty(state, item.id) < command.quantity) return fail('ITEM_NOT_OWNED');
         if (!Number.isSafeInteger(state.bankVersion + 1)) return fail('CAPACITY_LIMIT');
         removeItem(state, item.id, command.quantity, emit);
+        syncCollectQuests(state, this.registry, emit, item.id);
         if (proceeds > 0) {
           state.gold += proceeds;
           emit({ type: 'GOLD_CHANGED', amount: proceeds });
@@ -320,24 +384,148 @@ export class GameEngine {
         slot.jobHistory.push(job.id);
         emit({ type: 'JOB_PROMOTED', slotIndex: state.activeClassSlotIndex, fromJobId, toJobId: job.id });
         autoLearnForSlot(slot, state.activeClassSlotIndex, this.registry, emit);
+        reconcileActiveToggles(state, this.registry, this.modifiers, emit);
         this.modifiers.markDirty();
         this.clampPlayerResources();
         break;
       }
-      // Step 2 预留命令：契约已定稿，未落地运行时前统一返回 NOT_IMPLEMENTED 且不修改状态。
-      case 'SET_AUTO_MP_POTION':
-      case 'SET_AUTO_CLEANSE_POTION':
-      case 'SET_AUTO_SHOTS':
-      case 'ADD_SUBCLASS':
-      case 'SWITCH_CLASS_SLOT':
-      case 'LEARN_SKILL':
-      case 'CLAIM_CERTIFICATION':
-      case 'SET_SKILL_BAR':
-      case 'TOGGLE_SKILL':
-      case 'BUY_ITEM':
+      case 'ADD_SUBCLASS': {
+        const job = this.registry.jobs.get(command.starterJobId);
+        if (!job) return fail('UNKNOWN_JOB');
+        if (levelForXp(state.classSlots[0]!.xp) < SUBCLASS_UNLOCK_LEVEL) return fail('LEVEL_REQUIRED');
+        if (state.classSlots.length >= 1 + MAX_SUBCLASS_SLOTS) return fail('SUBCLASS_SLOT_LIMIT');
+        if (job.tier !== 0 || !job.canBeSubclass || !this.registry.races.get(job.raceId)?.starterJobIds.includes(job.id)
+          || !job.unlockConditions.every((condition) => this.meets(condition))) return fail('SUBCLASS_LOCKED');
+        if (state.classSlots.some((slot) => slot.jobHistory[0] === job.id)) return fail('DUPLICATE_CLASS_LINE');
+        const slot = newClassSlot(job.id, xpForLevel(SUBCLASS_START_LEVEL));
+        const slotIndex = state.classSlots.push(slot) - 1;
+        emit({ type: 'SUBCLASS_ADDED', slotIndex, jobId: job.id });
+        autoLearnForSlot(slot, slotIndex, this.registry, emit);
+        break;
+      }
+      case 'SWITCH_CLASS_SLOT': {
+        const { slotIndex } = command;
+        const slot = Number.isInteger(slotIndex) ? state.classSlots[slotIndex] : undefined;
+        if (!slot) return fail('INVALID_CLASS_SLOT');
+        if (slotIndex === state.activeClassSlotIndex) break;
+        // 切换至更低等级职业槽时，原子卸下超出目标槽位品级门槛的装备，防止跨槽借用高阶装备。
+        const targetLevel = levelForXp(slot.xp);
+        const overGrade = EquipmentSlotSchema.options.flatMap((eqSlot) => {
+          const itemId = state.equipment[eqSlot];
+          const equipped = itemId === undefined ? undefined : this.registry.items.get(itemId);
+          return equipped?.grade && targetLevel < GRADE_MIN_LEVEL[equipped.grade]
+            ? [{ eqSlot, itemId: equipped.id, qty: 1 }] : [];
+        });
+        if (overGrade.length > 0 && !canAddItems(state, overGrade)) return fail('CAPACITY_LIMIT');
+        for (const { eqSlot, itemId } of overGrade) {
+          addItem(state, itemId, 1, emit);
+          delete state.equipment[eqSlot];
+        }
+        if (overGrade.length > 0) syncCollectQuests(state, this.registry, emit);
+        for (const { statusId } of [...state.combat.playerStatuses]) {
+          if (this.registry.statuses.get(statusId)?.category === 'toggle') removeStatusById(state.combat.playerStatuses, 'player', statusId, emit);
+        }
+        state.activeClassSlotIndex = slotIndex;
+        // 旧槽位保留开关偏好，新槽位在同组与持续耗蓝规则下重新激活。
+        const remembered = slot.activeToggles;
+        slot.activeToggles = [];
+        for (const id of remembered) this.setToggle(id, true, emit);
+        if (state.combat.encounter) state.combat.encounter.playerActionMs = 0;
+        emit({ type: 'CLASS_SLOT_SWITCHED', slotIndex, jobId: slot.jobId });
+        this.modifiers.markDirty();
+        this.clampPlayerResources();
+        break;
+      }
+      case 'LEARN_SKILL': {
+        const skill = this.registry.combatSkills.get(command.skillId);
+        if (!skill) return fail('UNKNOWN_SKILL');
+        const slotIndex = state.activeClassSlotIndex;
+        const slot = activeClass(state);
+        const previous = slot.learnedSkills[skill.id] ?? 0;
+        if (previous >= skill.levels.length) return fail('SKILL_MAX_LEVEL');
+        const next = previous + 1;
+        const rows = slot.jobHistory.flatMap((id) => this.registry.jobs.get(id)!.learnableSkills.filter(
+          ({ skillId, skillLevel }) => skillId === skill.id && skillLevel === next));
+        if (!rows.length) return fail('SKILL_NOT_LEARNABLE');
+        const currentLevel = levelForXp(slot.xp);
+        const row = rows.find((entry) => entry.requiredLevel <= currentLevel);
+        if (!row) return fail('LEVEL_REQUIRED');
+        if (slot.sp < row.spCost) return fail('INSUFFICIENT_SP');
+        if (state.gold < row.goldCost) return fail('INSUFFICIENT_GOLD');
+        if (row.spCost) { slot.sp -= row.spCost; emit({ type: 'SP_CHANGED', slotIndex, amount: -row.spCost }); }
+        if (row.goldCost) { state.gold -= row.goldCost; emit({ type: 'GOLD_CHANGED', amount: -row.goldCost }); }
+        slot.learnedSkills[skill.id] = next;
+        emit({ type: 'SKILL_LEARNED', slotIndex, skillId: skill.id, level: next });
+        if (skill.kind === 'passive') this.modifiers.markDirty();
+        if (skill.kind === 'toggle') reconcileActiveToggles(state, this.registry, this.modifiers, emit);
+        this.clampPlayerResources();
+        break;
+      }
+      case 'CLAIM_CERTIFICATION': {
+        const { subclassSlotIndex, certificationId, tier } = command;
+        const slot = Number.isInteger(subclassSlotIndex) && subclassSlotIndex > 0 ? state.classSlots[subclassSlotIndex] : undefined;
+        if (!slot) return fail('INVALID_SUBCLASS_SLOT');
+        const cert = this.registry.subclassCertifications.get(certificationId);
+        if (!cert || cert.requiredSubclassLevel !== tier) return fail('INVALID_CERTIFICATION');
+        if (levelForXp(slot.xp) < tier) return fail('LEVEL_REQUIRED');
+        if (Object.hasOwn(slot.claimedCertifications, tier)) return fail('CERTIFICATION_ALREADY_CLAIMED');
+        if ((certificationCounts(state).get(cert.id) ?? 0) >= cert.maxLevel) return fail('CERTIFICATION_MAX_LEVEL');
+        slot.claimedCertifications[tier] = cert.id;
+        emit({ type: 'CERTIFICATION_CLAIMED', subclassSlotIndex, tier, certificationId });
+        this.modifiers.markDirty();
+        this.clampPlayerResources();
+        break;
+      }
+      case 'SET_SKILL_BAR': {
+        const slot = activeClass(state);
+        const { skillIds } = command;
+        if (new Set(skillIds).size !== skillIds.length || skillIds.some((id) => !Object.hasOwn(slot.learnedSkills, id) || !isCastable(this.registry, id))) {
+          return fail('INVALID_SKILL_BAR');
+        }
+        slot.skillBar = [...skillIds];
+        break;
+      }
+      case 'TOGGLE_SKILL': {
+        const slot = activeClass(state);
+        const skill = this.registry.combatSkills.get(command.skillId);
+        if (!skill || !Object.hasOwn(slot.learnedSkills, skill.id) || skill.kind === 'passive') return fail('INVALID_SKILL');
+        if (skill.kind === 'toggle') {
+          const error = this.setToggle(skill.id, command.enabled, emit);
+          if (error) return fail(error);
+          this.clampPlayerResources();
+        } else if (command.enabled) slot.disabledSkills = slot.disabledSkills.filter((id) => id !== skill.id);
+        else if (!slot.disabledSkills.includes(skill.id)) slot.disabledSkills.push(skill.id);
+        break;
+      }
+      case 'BUY_ITEM': {
+        const shop = this.registry.shops.get(command.shopId);
+        if (!shop) return fail('UNKNOWN_SHOP');
+        const listing = shop.listings.find(({ itemId }) => itemId === command.itemId);
+        if (!listing) return fail('ITEM_NOT_FOR_SALE');
+        if (!Number.isSafeInteger(command.quantity) || command.quantity < 1) return fail('INVALID_QUANTITY');
+        if (!listing.unlockConditions.every((condition) => this.meets(condition))) return fail('ITEM_LOCKED');
+        const cost = command.quantity * listing.buyPrice;
+        const qty = command.quantity * listing.bundleQty;
+        if (!Number.isSafeInteger(cost) || !Number.isSafeInteger(qty)) return fail('CAPACITY_LIMIT');
+        if (state.gold < cost) return fail('INSUFFICIENT_GOLD');
+        if (!canAddItems(state, [{ itemId: listing.itemId, qty }])) return fail('CAPACITY_LIMIT');
+        state.gold -= cost;
+        emit({ type: 'GOLD_CHANGED', amount: -cost });
+        addItem(state, listing.itemId, qty, emit);
+        syncCollectQuests(state, this.registry, emit, listing.itemId);
+        break;
+      }
       case 'ACCEPT_QUEST':
       case 'ABANDON_QUEST':
-      case 'TURN_IN_QUEST': return fail('NOT_IMPLEMENTED');
+      case 'TURN_IN_QUEST': {
+        const { questId } = command;
+        const error = command.type === 'ACCEPT_QUEST' ? acceptQuest(state, questId, this.registry, emit)
+          : command.type === 'ABANDON_QUEST' ? abandonQuest(state, questId, emit)
+            : turnInQuest(state, questId, this.registry, this.modifiers, emit);
+        if (error) return fail(error);
+        if (this.modifiers.needsRebuild) this.clampPlayerResources();
+        break;
+      }
       default: return fail('UNKNOWN_COMMAND');
     }
     return { ok: true, events };
@@ -388,7 +576,8 @@ export class GameEngine {
     const activity = state.activeActivity;
     const encounter = state.combat.encounter;
     const monsterId = activity?.kind === 'combat' ? activity.monsterId : null;
-    const monsterStats = monsterId === null ? undefined : this.registry.monsters.get(monsterId)?.stats;
+    const monsterStats = monsterId !== null && encounter
+      ? effectiveMonsterStats(this.registry.monsters.get(monsterId)!, encounter, this.registry).stats : undefined;
     const skills = Object.fromEntries(SkillIdSchema.options.map((id: SkillId) => [id, { level: levelForXp(state.skills[id]), xp: state.skills[id] }])) as UiSnapshot['skills'];
     let actionProgress: UiSnapshot['actionProgress'] = null;
     if (activity?.kind === 'gathering') {
@@ -399,7 +588,7 @@ export class GameEngine {
     return {
       tick: state.tick, raceId: state.raceId, gold: state.gold, bankVersion: state.bankVersion,
       activeClassSlotIndex: state.activeClassSlotIndex, activeJobId: slot.jobId,
-      characterLevel: levelForXp(slot.xp), classXp: slot.xp, sp: slot.sp, primaryStats, derivedStats,
+      characterLevel: levelForXp(slot.xp), classXp: slot.xp, sp: slot.sp, primaryStats: { ...primaryStats }, derivedStats,
       skills, actionProgress, activeActivity: activity ? { ...activity } : null,
       activeQuestCount: Object.keys(state.quests.active).length,
       combat: {
@@ -410,7 +599,8 @@ export class GameEngine {
         monsterMp: encounter?.monsterMp ?? 0, monsterMaxMp: monsterStats?.maxMp ?? 0,
         monsterStatuses: encounter?.monsterStatuses.map((status) => ({ ...status })) ?? [],
         respawnRemainingMs: encounter?.respawnRemainingMs ?? 0,
-        playerActionMs: encounter?.playerActionMs ?? 0, playerActionIntervalMs: derivedStats.attackIntervalMs,
+        playerActionMs: encounter?.playerActionMs ?? 0,
+        playerActionIntervalMs: encounter ? getPlayerActionIntervalMs(state, this.registry, derivedStats, this.modifiers) : derivedStats.attackIntervalMs,
       },
     };
   }
@@ -424,18 +614,68 @@ export class GameEngine {
     });
   }
 
+  /** 生成深度冻结的任务进度只读快照，供 UI 在读档或离线快进后渲染任务板。 */
+  getQuestSnapshot(): QuestSnapshot {
+    const active = Object.fromEntries(
+      Object.entries(this.state.quests.active).map(([id, entry]) => [
+        id,
+        Object.freeze({ questId: entry.questId, progress: Object.freeze([...entry.progress]) }),
+      ]),
+    );
+    return Object.freeze({
+      active: Object.freeze(active),
+      completed: Object.freeze({ ...this.state.quests.completed }),
+    });
+  }
+
   /** 导出完整动态状态深拷贝（仅供序列化存档与测试断言使用，禁止 UI 直接读取）。 */
   exportState(): EngineState { return cloneState({ ...this.state, rngState: this.rng.getState() }); }
 
-  private playerStats() {
-    this.refreshModifiers();
-    return combatStats(this.state, this.registry, this.modifiers);
+  /** 开关状态与当前槽位同步；同组覆盖时由属性刷新清掉失效的开关。 */
+  private setToggle(skillId: string, enabled: boolean, emit: EmitEvent): string | null {
+    const slot = activeClass(this.state);
+    const { playerStatuses, playerMp } = this.state.combat;
+    const skill = this.registry.combatSkills.get(skillId)!;
+    const statusId = skill.levels[slot.learnedSkills[skillId]! - 1]!.toggleStatusId!;
+    const existing = playerStatuses.find((instance) => instance.sourceSkillId === skillId && instance.statusId === statusId);
+    if (!enabled) {
+      slot.activeToggles = slot.activeToggles.filter((id) => id !== skillId);
+      // 兼容任何因等级切换残留的旧开关状态：按 sourceSkillId 彻底清除。
+      for (const instance of [...playerStatuses]) {
+        if (instance.sourceSkillId === skillId && this.registry.statuses.get(instance.statusId)?.category === 'toggle') {
+          if (removeStatusById(playerStatuses, 'player', instance.statusId, emit)) this.modifiers.markDirty();
+        }
+      }
+      return null;
+    }
+    if (existing) return null;
+    if (playerMp === 0 && this.registry.statuses.get(statusId)!.mpDrainPerTick !== undefined) return 'INSUFFICIENT_MP';
+    if (!canApplyStatus(playerStatuses, statusId, this.registry)) return 'STATUS_BLOCKED';
+    applyStatus(playerStatuses, 'player', statusId, TICK_MS, skillId, this.registry, emit);
+    if (!slot.activeToggles.includes(skillId)) slot.activeToggles.push(skillId);
+    this.modifiers.markDirty();
+    return null;
   }
 
-  private clampPlayerResources(): void {
-    const { maxHp, maxMp } = this.playerStats();
-    this.state.combat.playerHp = Math.min(this.state.combat.playerHp, maxHp);
-    this.state.combat.playerMp = Math.min(this.state.combat.playerMp, maxMp);
+  private playerStats(): ReturnType<typeof combatStats> {
+    if (!this.cachedStats || this.modifiers.needsRebuild) {
+      this.refreshModifiers();
+      this.cachedStats = combatStats(this.state, this.registry, this.modifiers);
+    }
+    return this.cachedStats;
+  }
+
+  private clampPlayerResources(): ReturnType<typeof combatStats> {
+    const { combat } = this.state;
+    const slot = activeClass(this.state);
+    if (this.modifiers.needsRebuild && slot.activeToggles.length) {
+      slot.activeToggles = slot.activeToggles.filter((id) => combat.playerStatuses.some((instance) =>
+        instance.sourceSkillId === id && this.registry.statuses.get(instance.statusId)?.category === 'toggle'));
+    }
+    const stats = this.playerStats();
+    combat.playerHp = Math.max(1, Math.min(combat.playerHp, stats.maxHp));
+    combat.playerMp = Math.max(0, Math.min(combat.playerMp, stats.maxMp));
+    return stats;
   }
 
   /** 切换活动或停止战斗时暂存尚未走完的怪物刷新倒计时，防止反复开关战斗跳过刷新等待。 */
@@ -457,12 +697,8 @@ export class GameEngine {
     }
   }
 
-  /**
-   * 当修饰符缓存为脏时按固定确定性顺序重建属性管线：
-   * 种族被动 → 当前职业被动 → 按 skillId 排序的已学被动技能 → 按 EquipmentSlotSchema.options 固定顺序遍历的装备修饰符。
-   */
-  private refreshModifiers(): void {
-    if (!this.modifiers.needsRebuild) return;
+  /** 固定来源顺序汇总修饰符，不能依赖存档或配置对象的键序；ignoreShield 复用同一管线并排除盾牌贡献。 */
+  private collectModifierEntries(excludeShield = false) {
     const slot = activeClass(this.state);
     const raceMods = this.registry.races.get(this.state.raceId)!.racialModifiers;
     const jobMods = this.registry.jobs.get(slot.jobId)!.passiveModifiers;
@@ -470,11 +706,39 @@ export class GameEngine {
       const skill = this.registry.combatSkills.get(id);
       return skill?.kind === 'passive' ? (skill.levels[slot.learnedSkills[id]! - 1]?.passiveModifiers ?? []) : [];
     });
-    const equipmentMods = EquipmentSlotSchema.options.flatMap((slot) => {
-      const id = this.state.equipment[slot];
+    const equipmentMods = EquipmentSlotSchema.options.flatMap((eqSlot) => {
+      if (excludeShield && eqSlot === 'shield') return [];
+      const id = this.state.equipment[eqSlot];
       return id ? (this.registry.items.get(id)?.modifiers ?? []) : [];
     });
-    this.modifiers.rebuild([...raceMods, ...jobMods, ...skillMods, ...equipmentMods]);
+    const equipped = new Set(
+      EquipmentSlotSchema.options.flatMap((eqSlot) => (excludeShield && eqSlot === 'shield') || !this.state.equipment[eqSlot]
+        ? [] : [this.state.equipment[eqSlot]!]),
+    );
+    const setMods = [...this.registry.armorSets.keys()].sort().flatMap((id) => {
+      const set = this.registry.armorSets.get(id)!;
+      if (!set.requiredItemIds.every((itemId) => equipped.has(itemId))) return [];
+      return !excludeShield && set.optionalShieldId && this.state.equipment.shield === set.optionalShieldId
+        ? [...set.setModifiers, ...(set.shieldModifiers ?? [])] : set.setModifiers;
+    });
+    const counts = certificationCounts(this.state);
+    const certMods = [...counts.keys()].sort().flatMap((id) => Array.from({ length: counts.get(id)! },
+      () => this.registry.subclassCertifications.get(id)!.modifiersPerLevel).flat());
+    const statusMods = collectStatusModifiers(this.state.combat.playerStatuses, this.registry);
+    return [...raceMods, ...jobMods, ...skillMods, ...equipmentMods, ...setMods, ...certMods, ...statusMods];
+  }
+
+  private refreshModifiers(): void {
+    if (!this.modifiers.needsRebuild) return;
+    this.modifiers.rebuild(this.collectModifierEntries(false), buildModifierContext(this.state, this.registry));
+  }
+
+  /** 通过同一 ModifierPipeline 精确评估无盾时的物理防御（用于 ignoreShield 攻击）。 */
+  private computePDefWithoutShield(): number {
+    const pipeline = new ModifierPipeline();
+    const baseContext = buildModifierContext(this.state, this.registry);
+    pipeline.rebuild(this.collectModifierEntries(true), { ...baseContext, shieldEquipped: false });
+    return combatStats(this.state, this.registry, pipeline).pDef;
   }
 
   private increment<Key extends string>(target: Partial<Record<Key, number>>, key: Key, amount: number): void {
@@ -510,12 +774,19 @@ export class GameEngine {
     tickCooldowns(state.combat.playerCooldowns);
     tickCooldowns(state.combat.respawnCooldowns);
     const activity = state.activeActivity;
-    if (!activity) return;
-    this.refreshModifiers();
-    switch (activity.kind) {
-      case 'gathering': tickGathering(state, activity, this.registry.gatheringActions.get(activity.actionId)!, this.modifiers, this.rng, emit); break;
-      case 'crafting': tickCrafting(state, activity, this.registry.craftingRecipes.get(activity.recipeId)!, this.modifiers, emit); break;
-      case 'combat': tickCombat(state, this.registry.monsters.get(activity.monsterId)!, this.registry, this.modifiers, this.rng, emit); break;
+    if (state.combat.playerStatuses.length) {
+      const result = tickTargetStatuses(state, 'player', this.playerStats(), this.registry, this.modifiers, emit);
+      if (result.died && activity?.kind === 'combat') {
+        handlePlayerDefeated(state, activity.monsterId, this.registry, this.modifiers, this.combatPlayerStats, emit);
+        return;
+      }
+      if (result.modifiersChanged) { this.modifiers.markDirty(); this.clampPlayerResources(); }
+    }
+    tickRegen(state, this.playerStats());
+    switch (activity?.kind) {
+      case 'gathering': tickGathering(state, activity, this.registry.gatheringActions.get(activity.actionId)!, this.registry, this.modifiers, this.rng, emit); break;
+      case 'crafting': tickCrafting(state, activity, this.registry.craftingRecipes.get(activity.recipeId)!, this.registry, this.modifiers, emit); break;
+      case 'combat': tickCombat(state, this.registry.monsters.get(activity.monsterId)!, this.registry, this.modifiers, this.combatPlayerStats, this.combatPDefWithoutShield, this.rng, emit); break;
     }
   }
 }

@@ -1,4 +1,4 @@
-项目协作与工程约定
+## 项目协作与工程约定
 
 工作区使用 **Bun** 作为包管理与测试运行时。游戏模拟在客户端无头运行（接入前端后迁入 Web Worker），Go 服务只提供可选云存档，不参与战斗或收益结算。完整架构与分阶段路线见 [docs/architecture.md](./docs/architecture.md) 与 [docs/roadmap.md](./docs/roadmap.md)。
 
@@ -39,3 +39,4 @@
 - **重点审阅锚点**：[packages/engine/src/contracts.ts](./packages/engine/src/contracts.ts)、[packages/game-data/schemas/](./packages/game-data/schemas)、核心规则及对应回归测试；接入后端后增加 `backend/api/openapi.yaml` 与 `backend/internal/db/queries/*.sql`。修改契约时在交付说明中列清影响、兼容性与验证结果。
 - **规则与内容测试**：修改游戏规则时补充可复查的输入、预期输出和边界用例（如耗尽材料、容量上限、复活冷却、读档一致）；新增数据内容后必须通过引用与文案校验。
 - **强制验收命令**：交付前在仓库根目录运行 `bun run verify`（`typecheck` + `eslint --max-warnings 0` + `bun test`）全部通过。禁止通过放宽规则、缩小检查范围或跳过失败用例让检查变绿；未跑通时如实报告原因。
+- **提交规范（Commit Message）**：采用 Conventional Commits 标题，且**必须包含 Body**，简明列出核心改动模块、契约/兼容性影响与验证命令结果，禁止仅写单行标题提交。

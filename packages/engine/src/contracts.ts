@@ -25,6 +25,9 @@ export const DEATH_XP_PENALTY_PCT = 0.04;
 /** 标准攻速（BASE_ATK_SPD）对应的基础攻击间隔（ms）。 */
 export const BASE_ATTACK_INTERVAL_MS = 2400;
 export const BASE_ATK_SPD = 300;
+/** 标准施法速度与自然恢复结算间隔。 */
+export const BASE_CAST_SPD = 333;
+export const REGEN_INTERVAL_MS = 3000;
 
 /** 副职业认证被动解锁等级阶梯。 */
 export type CertificationTier = 65 | 70 | 75;
@@ -173,6 +176,8 @@ export interface EngineState {
 export interface DerivedCombatStats {
   readonly maxHp: number;
   readonly maxMp: number;
+  readonly hpRegen: number;
+  readonly mpRegen: number;
   readonly pAtk: number;
   readonly mAtk: number;
   readonly pDef: number;
@@ -181,6 +186,12 @@ export interface DerivedCombatStats {
   readonly castSpd: number;
   readonly pCritRate: number;
   readonly mCritRate: number;
+  readonly critDamage: number;
+  readonly stunResist: number;
+  readonly sleepResist: number;
+  readonly silenceResist: number;
+  readonly rootResist: number;
+  readonly dotResist: number;
   readonly accuracy: number;
   readonly evasion: number;
   readonly attackIntervalMs: number;
@@ -217,6 +228,12 @@ export interface InventorySnapshot {
   readonly bankVersion: number;
   readonly bank: Readonly<Record<string, number>>;
   readonly equipment: Readonly<Partial<Record<EquipmentSlot, string>>>;
+}
+
+/** 深度冻结的任务面板只读快照（用于读档或离线快进后初始化 UI，不暴露内部可变状态）。 */
+export interface QuestSnapshot {
+  readonly active: Readonly<Record<string, Readonly<{ questId: string; progress: readonly number[] }>>>;
+  readonly completed: Readonly<Record<string, number>>;
 }
 
 /** fastForward 离线快进期间在线聚合出的结构化收益报告（避免缓存数十万条原始事件）。 */

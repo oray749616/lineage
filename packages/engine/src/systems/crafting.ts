@@ -1,19 +1,21 @@
-import { CRAFTING_INTERVAL_STAT, type CraftingRecipe } from '@lineage/game-data';
+import { CRAFTING_INTERVAL_STAT, type CraftingRecipe, type GameDataRegistry } from '@lineage/game-data';
 import { TICK_MS, type ActiveActivity, type EmitEvent, type EngineState } from '../contracts';
 import { awardSkillXp } from '../core/xp';
 import type { ModifierPipeline } from '../modifiers/pipeline';
 import { addItem, canAddItems, hasAllInputs, removeItem } from './bank';
+import { recordQuestCraft, syncCollectQuests } from './quests';
 
 /** 按锻造/炼金类型读取对应间隔修饰符，计算当前单次制造耗时（下限 400ms）。 */
 export function craftingInterval(recipe: CraftingRecipe, modifiers: ModifierPipeline): number {
   return Math.round(modifiers.computeStat(CRAFTING_INTERVAL_STAT[recipe.skillId], recipe.baseIntervalMs, { min: 400, max: Number.MAX_SAFE_INTEGER }));
 }
 
-/** 推进单 Tick 制造进度：每轮扣除原料前先校验材料与产出容量，不足或溢出时干净停止。 */
+/** 每轮先联合校验原料、金币、产出容量，再提交本次制造与任务进度。 */
 export function tickCrafting(
   state: EngineState,
   activity: Extract<ActiveActivity, { kind: 'crafting' }>,
   recipe: CraftingRecipe,
+  registry: GameDataRegistry,
   modifiers: ModifierPipeline,
   emit: EmitEvent,
 ): void {
@@ -21,13 +23,14 @@ export function tickCrafting(
     state.activeActivity = null;
     emit({ type: 'ACTION_STOPPED', reason });
   };
-  const hasCapacity = () => canAddItems(
+  const canPay = () => state.gold >= recipe.goldCost && hasAllInputs(state, recipe.inputs);
+  const hasCapacity = () => Number.isFinite(state.skills[recipe.skillId] + recipe.xpReward) && canAddItems(
     state,
     [{ itemId: recipe.outputItemId, qty: recipe.outputQty }],
     recipe.inputs.length,
     recipe.inputs,
   );
-  if (!hasAllInputs(state, recipe.inputs)) { stop('OUT_OF_MATERIALS'); return; }
+  if (!canPay()) { stop('OUT_OF_MATERIALS'); return; }
   if (!hasCapacity()) { stop('CAPACITY_LIMIT'); return; }
   const interval = craftingInterval(recipe, modifiers);
   activity.progressMs += TICK_MS;
@@ -35,9 +38,15 @@ export function tickCrafting(
     if (!hasCapacity()) { stop('CAPACITY_LIMIT'); return; }
     activity.progressMs -= interval;
     for (const { itemId, qty } of recipe.inputs) removeItem(state, itemId, qty, emit);
+    if (recipe.goldCost) {
+      state.gold -= recipe.goldCost;
+      emit({ type: 'GOLD_CHANGED', amount: -recipe.goldCost });
+    }
     addItem(state, recipe.outputItemId, recipe.outputQty, emit);
     awardSkillXp(state, recipe.skillId, recipe.xpReward, emit);
-    if (!hasAllInputs(state, recipe.inputs)) { stop('OUT_OF_MATERIALS'); return; }
+    recordQuestCraft(state, recipe.outputItemId, recipe.outputQty, registry, emit);
+    syncCollectQuests(state, registry, emit);
+    if (!canPay()) { stop('OUT_OF_MATERIALS'); return; }
     if (!hasCapacity()) { stop('CAPACITY_LIMIT'); return; }
   }
 }

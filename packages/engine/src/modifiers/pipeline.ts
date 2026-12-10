@@ -1,4 +1,33 @@
-import type { ModifierEntry, ModifierStat } from '@lineage/game-data';
+import type { GameDataRegistry, ModifierCondition, ModifierEntry, ModifierStat, WeaponType } from '@lineage/game-data';
+import type { EngineState } from '../contracts';
+
+export interface ModifierContext {
+  readonly weaponType: WeaponType | null;
+  readonly armorType: 'heavy' | 'light' | 'robe' | null;
+  readonly shieldEquipped: boolean;
+}
+
+const EMPTY_CONTEXT: ModifierContext = { weaponType: null, armorType: null, shieldEquipped: false };
+
+/** 护甲精通以胸甲为准；有独立腿甲时，其材质必须与胸甲一致。 */
+export function buildModifierContext(state: EngineState, registry: GameDataRegistry): ModifierContext {
+  const item = (slot: keyof EngineState['equipment']) => registry.items.get(state.equipment[slot] ?? '');
+  const chest = item('chest')?.armorType;
+  const legs = item('legs');
+  return {
+    weaponType: item('weapon')?.weaponType ?? null,
+    armorType: (chest === 'heavy' || chest === 'light' || chest === 'robe') && (!legs || legs.armorType === chest) ? chest : null,
+    shieldEquipped: item('shield')?.equipSlot === 'shield',
+  };
+}
+
+function matchesCondition(condition: ModifierCondition, context: ModifierContext): boolean {
+  switch (condition.type) {
+    case 'WEAPON_TYPE': return context.weaponType !== null && condition.weaponTypes.includes(context.weaponType);
+    case 'ARMOR_TYPE': return context.armorType === condition.armorType;
+    case 'SHIELD_EQUIPPED': return context.shieldEquipped;
+  }
+}
 
 type Bucket = { flat: number; addPct: number; mult: number };
 
@@ -14,13 +43,13 @@ export class ModifierPipeline {
   get needsRebuild(): boolean { return this.dirty; }
   markDirty(): void { this.dirty = true; }
 
-  /** 按调用方提供的确定性顺序重建属性桶；未实现的 scope/condition 走 fail-closed 直接抛错。 */
-  rebuild(entries: readonly ModifierEntry[]): void {
+  /** 按给定顺序汇总条件已满足的条目；scope 仍无条件拒绝。 */
+  rebuild(entries: readonly ModifierEntry[], context: ModifierContext = EMPTY_CONTEXT): void {
     if (!this.dirty) return;
     this.buckets.clear();
     for (const { stat, op, value, scope, condition } of entries) {
       if (scope !== undefined) throw new Error(`Unsupported modifier scope: ${scope}`);
-      if (condition !== undefined) throw new Error(`Unsupported modifier condition: ${condition.type}`);
+      if (condition && !matchesCondition(condition, context)) continue;
       const bucket = this.buckets.get(stat) ?? { flat: 0, addPct: 0, mult: 1 };
       if (op === 'mult') bucket.mult *= value;
       else bucket[op] += value;

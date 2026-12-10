@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { CURRENT_SCHEMA_VERSION } from '../contracts';
 import type { EngineState, SaveEnvelope, SaveMetadata } from '../contracts';
 import { GameEngine } from '../core/engine';
-import { levelForXp } from '../core/xp';
+import { autoLearnForSlot } from '../core/xp';
 import { CounterSchema, V1EngineStateSchema, parseEngineState } from './schema';
 
 const MetadataSchema = z.object({
@@ -47,13 +47,12 @@ function migrateV1ToV2(payload: unknown, registry: GameDataRegistry): EngineStat
     current = parent;
   }
   const xp = Math.max(jobs[activeJobId]!, skills['core:skill:combat']);
-  const learnedSkills: Record<string, number> = {};
-  const level = levelForXp(xp);
-  for (const job of history) {
-    for (const row of job.learnableSkills) {
-      if (row.autoLearn && row.requiredLevel <= level) learnedSkills[row.skillId] = Math.max(learnedSkills[row.skillId] ?? 0, row.skillLevel);
-    }
-  }
+  const mainSlot = {
+    jobId: activeJobId, jobHistory: history.map((job) => job.id), xp, sp: 0,
+    learnedSkills: {} as Record<string, number>, skillBar: [] as string[], disabledSkills: [] as string[],
+    activeToggles: [] as string[], claimedCertifications: {},
+  };
+  autoLearnForSlot(mainSlot, 0, registry);
   const potion = combat.autoEatFoodId === null ? undefined : registry.items.get(combat.autoEatFoodId);
   const activity = v1.activeActivity;
   const monster = activity?.kind === 'combat' ? registry.monsters.get(activity.monsterId) : undefined;
@@ -83,7 +82,7 @@ function migrateV1ToV2(payload: unknown, registry: GameDataRegistry): EngineStat
   return {
     ...shared, raceId: activeJob.raceId, bank: migratedBank, bankVersion: migratedBankVersion, equipment: migratedEquipment,
     skills: { 'core:skill:mining': skills['core:skill:woodcutting'], 'core:skill:smithing': skills['core:skill:smithing'], 'core:skill:herbalism': 0, 'core:skill:alchemy': 0 },
-    classSlots: [{ jobId: activeJobId, jobHistory: history.map((job) => job.id), xp, sp: 0, learnedSkills, skillBar: [], disabledSkills: [], activeToggles: [], claimedCertifications: {} }],
+    classSlots: [mainSlot],
     activeClassSlotIndex: 0,
     combat: {
       playerHp: combat.playerHp, playerMp: 0, hpRegenAccumulatorMs: 0, mpRegenAccumulatorMs: 0,
