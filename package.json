@@ -11,7 +11,8 @@
     "lint": "eslint . --max-warnings 0",
     "test": "bun test",
     "test:watch": "bun test --watch",
-    "verify": "bun run typecheck && bun run lint && bun test"
+    "verify": "bun run typecheck && bun run lint && bun test",
+    "viewer": "bun run --cwd tools/data-viewer dev"
   },
   "devDependencies": {
     "@eslint/js": "^9.20.0",
