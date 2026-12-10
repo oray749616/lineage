@@ -297,6 +297,53 @@
     "dotDamageType": "magic"
   },
   {
+    "id": "core:status:potion_acumen",
+    "category": "buff",
+    "stackGroup": "potion_acumen",
+    "stackOrder": 1,
+    "cleanseable": false,
+    "modifiers": [
+      {
+        "stat": "castSpd",
+        "op": "addPct",
+        "value": 0.15
+      }
+    ]
+  },
+  {
+    "id": "core:status:potion_haste",
+    "category": "buff",
+    "stackGroup": "potion_haste",
+    "stackOrder": 1,
+    "cleanseable": false,
+    "modifiers": [
+      {
+        "stat": "atkSpd",
+        "op": "addPct",
+        "value": 0.12
+      }
+    ]
+  },
+  {
+    "id": "core:status:potion_valor",
+    "category": "buff",
+    "stackGroup": "potion_valor",
+    "stackOrder": 1,
+    "cleanseable": false,
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "addPct",
+        "value": 0.1
+      },
+      {
+        "stat": "mAtk",
+        "op": "addPct",
+        "value": 0.1
+      }
+    ]
+  },
+  {
     "id": "core:status:rapid_shot_rank_1",
     "category": "buff",
     "stackGroup": "rapid_shot",

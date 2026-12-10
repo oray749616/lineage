@@ -1,1 +1,1068 @@
-[]
+[
+  {
+    "id": "core:shop:talking_island_general",
+    "zoneId": "core:zone:talking_island",
+    "category": "general",
+    "listings": [
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "bundleQty": 1,
+        "buyPrice": 9,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:minor_mp_potion",
+        "bundleQty": 1,
+        "buyPrice": 12,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:antidote_potion",
+        "bundleQty": 1,
+        "buyPrice": 18,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:haste_potion",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:acumen_potion",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:medium_hp_potion",
+        "bundleQty": 1,
+        "buyPrice": 30,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:medium_mp_potion",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:soulshot_ng",
+        "bundleQty": 25,
+        "buyPrice": 75,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:spiritshot_ng",
+        "bundleQty": 25,
+        "buyPrice": 75,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:soulshot_d",
+        "bundleQty": 25,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:spiritshot_d",
+        "bundleQty": 25,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:shop:cruma_supply_general",
+    "zoneId": "core:zone:cruma_marshlands",
+    "category": "general",
+    "listings": [
+      {
+        "itemId": "core:item:medium_hp_potion",
+        "bundleQty": 1,
+        "buyPrice": 30,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:medium_mp_potion",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:greater_hp_potion",
+        "bundleQty": 1,
+        "buyPrice": 72,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:greater_mp_potion",
+        "bundleQty": 1,
+        "buyPrice": 84,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:purifying_elixir",
+        "bundleQty": 1,
+        "buyPrice": 54,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:valor_elixir",
+        "bundleQty": 1,
+        "buyPrice": 90,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:soulshot_d",
+        "bundleQty": 50,
+        "buyPrice": 300,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:spiritshot_d",
+        "bundleQty": 50,
+        "buyPrice": 300,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:soulshot_c",
+        "bundleQty": 50,
+        "buyPrice": 450,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:spiritshot_c",
+        "bundleQty": 50,
+        "buyPrice": 450,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:shop:gludio_equipment",
+    "zoneId": "core:zone:gludio_territory",
+    "category": "equipment",
+    "listings": [
+      {
+        "itemId": "core:item:short_sword",
+        "bundleQty": 1,
+        "buyPrice": 54,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:broadsword_2h",
+        "bundleQty": 1,
+        "buyPrice": 54,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:wooden_club",
+        "bundleQty": 1,
+        "buyPrice": 54,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:heavy_mallet",
+        "bundleQty": 1,
+        "buyPrice": 54,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:iron_dagger",
+        "bundleQty": 1,
+        "buyPrice": 54,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:hunting_bow",
+        "bundleQty": 1,
+        "buyPrice": 54,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:short_spear",
+        "bundleQty": 1,
+        "buyPrice": 54,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:leather_cestus",
+        "bundleQty": 1,
+        "buyPrice": 54,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:squire_dual_swords",
+        "bundleQty": 1,
+        "buyPrice": 54,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:apprentice_staff",
+        "bundleQty": 1,
+        "buyPrice": 54,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:bronze_helmet",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:bronze_breastplate",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:bronze_gaiters",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:bronze_boots",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:bronze_kite_shield",
+        "bundleQty": 1,
+        "buyPrice": 42,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:leather_tunic",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:leather_leggings",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:leather_gloves",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:leather_boots",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:devotion_circlet",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:devotion_tunic",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:devotion_hose",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:devotion_gloves",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:bone_necklace",
+        "bundleQty": 1,
+        "buyPrice": 30,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:coral_earring",
+        "bundleQty": 1,
+        "buyPrice": 30,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:bronze_ring",
+        "bundleQty": 1,
+        "buyPrice": 30,
+        "unlockConditions": []
+      }
+    ]
+  },
+  {
+    "id": "core:shop:dion_equipment",
+    "zoneId": "core:zone:dion_hills",
+    "category": "equipment",
+    "listings": [
+      {
+        "itemId": "core:item:elven_long_sword",
+        "bundleQty": 1,
+        "buyPrice": 300,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:stormbringer",
+        "bundleQty": 1,
+        "buyPrice": 660,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:claymore",
+        "bundleQty": 1,
+        "buyPrice": 300,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:berserker_blade",
+        "bundleQty": 1,
+        "buyPrice": 660,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:morning_star",
+        "bundleQty": 1,
+        "buyPrice": 300,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:war_axe",
+        "bundleQty": 1,
+        "buyPrice": 660,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:titan_hammer",
+        "bundleQty": 1,
+        "buyPrice": 300,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:dwarven_war_hammer",
+        "bundleQty": 1,
+        "buyPrice": 660,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:mithril_dagger",
+        "bundleQty": 1,
+        "buyPrice": 300,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:crystal_dagger",
+        "bundleQty": 1,
+        "buyPrice": 660,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:elven_bow",
+        "bundleQty": 1,
+        "buyPrice": 300,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:eminence_bow",
+        "bundleQty": 1,
+        "buyPrice": 660,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:glaive",
+        "bundleQty": 1,
+        "buyPrice": 300,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:orcish_poleaxe",
+        "bundleQty": 1,
+        "buyPrice": 660,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:spiked_knuckles",
+        "bundleQty": 1,
+        "buyPrice": 300,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:chakram",
+        "bundleQty": 1,
+        "buyPrice": 660,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:bastard_dual_swords",
+        "bundleQty": 1,
+        "buyPrice": 300,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:katana_dual_swords",
+        "bundleQty": 1,
+        "buyPrice": 660,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:staff_of_life",
+        "bundleQty": 1,
+        "buyPrice": 300,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:homunkulus_staff",
+        "bundleQty": 1,
+        "buyPrice": 660,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:mithril_helmet",
+        "bundleQty": 1,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:mithril_breastplate",
+        "bundleQty": 1,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:mithril_gaiters",
+        "bundleQty": 1,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:mithril_gauntlets",
+        "bundleQty": 1,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:mithril_boots",
+        "bundleQty": 1,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:mithril_kite_shield",
+        "bundleQty": 1,
+        "buyPrice": 165,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:manticore_helm",
+        "bundleQty": 1,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:manticore_shirt",
+        "bundleQty": 1,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:manticore_gaiters",
+        "bundleQty": 1,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:manticore_gloves",
+        "bundleQty": 1,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:manticore_boots",
+        "bundleQty": 1,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:knowledge_circlet",
+        "bundleQty": 1,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:knowledge_tunic",
+        "bundleQty": 1,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:knowledge_hose",
+        "bundleQty": 1,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:knowledge_gloves",
+        "bundleQty": 1,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:knowledge_boots",
+        "bundleQty": 1,
+        "buyPrice": 150,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:composite_helmet",
+        "bundleQty": 1,
+        "buyPrice": 330,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:composite_armor",
+        "bundleQty": 1,
+        "buyPrice": 330,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:composite_gloves",
+        "bundleQty": 1,
+        "buyPrice": 330,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:composite_boots",
+        "bundleQty": 1,
+        "buyPrice": 330,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:composite_shield",
+        "bundleQty": 1,
+        "buyPrice": 360,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:plated_leather_helm",
+        "bundleQty": 1,
+        "buyPrice": 330,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:plated_leather_armor",
+        "bundleQty": 1,
+        "buyPrice": 330,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:plated_leather_gaiters",
+        "bundleQty": 1,
+        "buyPrice": 330,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:plated_leather_gloves",
+        "bundleQty": 1,
+        "buyPrice": 330,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:plated_leather_boots",
+        "bundleQty": 1,
+        "buyPrice": 330,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:karmian_circlet",
+        "bundleQty": 1,
+        "buyPrice": 330,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:karmian_tunic",
+        "bundleQty": 1,
+        "buyPrice": 330,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:karmian_hose",
+        "bundleQty": 1,
+        "buyPrice": 330,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:karmian_gloves",
+        "bundleQty": 1,
+        "buyPrice": 330,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:karmian_boots",
+        "bundleQty": 1,
+        "buyPrice": 330,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:elven_necklace",
+        "bundleQty": 1,
+        "buyPrice": 120,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:sealed_necklace",
+        "bundleQty": 1,
+        "buyPrice": 270,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:elven_earring",
+        "bundleQty": 1,
+        "buyPrice": 120,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:nassen_earring",
+        "bundleQty": 1,
+        "buyPrice": 270,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:elven_ring",
+        "bundleQty": 1,
+        "buyPrice": 120,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:aquastone_ring",
+        "bundleQty": 1,
+        "buyPrice": 270,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 40
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:shop:dwarven_crafting",
+    "zoneId": "core:zone:dwarven_mines",
+    "category": "crafting",
+    "listings": [
+      {
+        "itemId": "core:item:copper_ore",
+        "bundleQty": 1,
+        "buyPrice": 9,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:iron_ore",
+        "bundleQty": 1,
+        "buyPrice": 21,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 10
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:animal_pelt",
+        "bundleQty": 1,
+        "buyPrice": 12,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:beast_bone",
+        "bundleQty": 1,
+        "buyPrice": 18,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:bronze_ingot",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:soul_crystal_shard",
+        "bundleQty": 1,
+        "buyPrice": 36,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 15
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:shop:elven_herbal_crafting",
+    "zoneId": "core:zone:elven_forest",
+    "category": "crafting",
+    "listings": [
+      {
+        "itemId": "core:item:healing_herb",
+        "bundleQty": 1,
+        "buyPrice": 9,
+        "unlockConditions": []
+      },
+      {
+        "itemId": "core:item:mana_leaf",
+        "bundleQty": 1,
+        "buyPrice": 21,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 5
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:silver_sage",
+        "bundleQty": 1,
+        "buyPrice": 48,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      },
+      {
+        "itemId": "core:item:spirit_crystal",
+        "bundleQty": 1,
+        "buyPrice": 108,
+        "unlockConditions": [
+          {
+            "type": "CHARACTER_LEVEL",
+            "minLevel": 20
+          }
+        ]
+      }
+    ]
+  }
+]

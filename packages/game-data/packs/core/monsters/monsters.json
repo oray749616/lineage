@@ -1,1 +1,1587 @@
-[]
+[
+  {
+    "id": "core:monster:keltir",
+    "zoneId": "core:zone:talking_island",
+    "combatLevel": 1,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 14,
+      "dex": 14,
+      "con": 14,
+      "int": 10,
+      "wit": 10,
+      "men": 10
+    },
+    "stats": {
+      "maxHp": 38,
+      "maxMp": 0,
+      "pAtk": 2,
+      "mAtk": 4,
+      "pDef": 4,
+      "mDef": 5,
+      "atkSpd": 240,
+      "castSpd": 301
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      }
+    ],
+    "dropTableId": "core:drop:keltir",
+    "xpReward": 0.25,
+    "spReward": 1,
+    "goldRange": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "core:monster:gremlin",
+    "zoneId": "core:zone:talking_island",
+    "combatLevel": 2,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 14,
+      "dex": 14,
+      "con": 14,
+      "int": 10,
+      "wit": 10,
+      "men": 10
+    },
+    "stats": {
+      "maxHp": 45,
+      "maxMp": 0,
+      "pAtk": 6,
+      "mAtk": 6,
+      "pDef": 5,
+      "mDef": 7,
+      "atkSpd": 261,
+      "castSpd": 302
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      }
+    ],
+    "dropTableId": "core:drop:gremlin",
+    "xpReward": 0.25,
+    "spReward": 1,
+    "goldRange": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "core:monster:gray_wolf",
+    "zoneId": "core:zone:talking_island",
+    "combatLevel": 3,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 15,
+      "dex": 15,
+      "con": 15,
+      "int": 11,
+      "wit": 11,
+      "men": 11
+    },
+    "stats": {
+      "maxHp": 53,
+      "maxMp": 0,
+      "pAtk": 8,
+      "mAtk": 7,
+      "pDef": 7,
+      "mDef": 9,
+      "atkSpd": 263,
+      "castSpd": 303
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      }
+    ],
+    "dropTableId": "core:drop:gray_wolf",
+    "xpReward": 0.25,
+    "spReward": 1,
+    "goldRange": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "core:monster:young_brown_keltir",
+    "zoneId": "core:zone:elven_forest",
+    "combatLevel": 1,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 14,
+      "dex": 14,
+      "con": 14,
+      "int": 10,
+      "wit": 10,
+      "men": 10
+    },
+    "stats": {
+      "maxHp": 38,
+      "maxMp": 0,
+      "pAtk": 2,
+      "mAtk": 4,
+      "pDef": 4,
+      "mDef": 5,
+      "atkSpd": 240,
+      "castSpd": 301
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      }
+    ],
+    "dropTableId": "core:drop:young_brown_keltir",
+    "xpReward": 0.25,
+    "spReward": 1,
+    "goldRange": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "core:monster:kaboo_orc",
+    "zoneId": "core:zone:elven_forest",
+    "combatLevel": 6,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 16,
+      "dex": 16,
+      "con": 16,
+      "int": 12,
+      "wit": 12,
+      "men": 12
+    },
+    "stats": {
+      "maxHp": 78,
+      "maxMp": 49,
+      "pAtk": 12,
+      "mAtk": 12,
+      "pDef": 10,
+      "mDef": 16,
+      "atkSpd": 267,
+      "castSpd": 306
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_battle_howl",
+        "skillLevel": 1,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:kaboo_orc",
+    "xpReward": 0.25,
+    "spReward": 1,
+    "goldRange": [
+      4,
+      6
+    ]
+  },
+  {
+    "id": "core:monster:green_dryad",
+    "zoneId": "core:zone:elven_forest",
+    "combatLevel": 8,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 17,
+      "dex": 17,
+      "con": 17,
+      "int": 17,
+      "wit": 13,
+      "men": 13
+    },
+    "stats": {
+      "maxHp": 98,
+      "maxMp": 57,
+      "pAtk": 15,
+      "mAtk": 16,
+      "pDef": 13,
+      "mDef": 21,
+      "atkSpd": 270,
+      "castSpd": 308
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_magic_bolt",
+        "skillLevel": 1,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:green_dryad",
+    "xpReward": 0.25,
+    "spReward": 1,
+    "goldRange": [
+      5,
+      8
+    ]
+  },
+  {
+    "id": "core:monster:young_red_keltir",
+    "zoneId": "core:zone:dark_forest",
+    "combatLevel": 1,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 14,
+      "dex": 14,
+      "con": 14,
+      "int": 10,
+      "wit": 10,
+      "men": 10
+    },
+    "stats": {
+      "maxHp": 38,
+      "maxMp": 0,
+      "pAtk": 2,
+      "mAtk": 4,
+      "pDef": 4,
+      "mDef": 5,
+      "atkSpd": 240,
+      "castSpd": 301
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      }
+    ],
+    "dropTableId": "core:drop:young_red_keltir",
+    "xpReward": 0.25,
+    "spReward": 1,
+    "goldRange": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "core:monster:black_wolf",
+    "zoneId": "core:zone:dark_forest",
+    "combatLevel": 5,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 16,
+      "dex": 16,
+      "con": 16,
+      "int": 12,
+      "wit": 12,
+      "men": 12
+    },
+    "stats": {
+      "maxHp": 69,
+      "maxMp": 45,
+      "pAtk": 11,
+      "mAtk": 10,
+      "pDef": 9,
+      "mDef": 13,
+      "atkSpd": 266,
+      "castSpd": 305
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_rending_claw",
+        "skillLevel": 1,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:black_wolf",
+    "xpReward": 0.25,
+    "spReward": 1,
+    "goldRange": [
+      3,
+      5
+    ]
+  },
+  {
+    "id": "core:monster:balor_orc_fighter",
+    "zoneId": "core:zone:dark_forest",
+    "combatLevel": 9,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 18,
+      "dex": 18,
+      "con": 18,
+      "int": 14,
+      "wit": 14,
+      "men": 14
+    },
+    "stats": {
+      "maxHp": 109,
+      "maxMp": 61,
+      "pAtk": 17,
+      "mAtk": 16,
+      "pDef": 14,
+      "mDef": 23,
+      "atkSpd": 271,
+      "castSpd": 309
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_heavy_smash",
+        "skillLevel": 1,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:balor_orc_fighter",
+    "xpReward": 0.5,
+    "spReward": 1,
+    "goldRange": [
+      6,
+      9
+    ]
+  },
+  {
+    "id": "core:monster:scavenger_gremlin",
+    "zoneId": "core:zone:dwarven_mines",
+    "combatLevel": 1,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 14,
+      "dex": 14,
+      "con": 14,
+      "int": 10,
+      "wit": 10,
+      "men": 10
+    },
+    "stats": {
+      "maxHp": 38,
+      "maxMp": 0,
+      "pAtk": 2,
+      "mAtk": 4,
+      "pDef": 4,
+      "mDef": 5,
+      "atkSpd": 240,
+      "castSpd": 301
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      }
+    ],
+    "dropTableId": "core:drop:scavenger_gremlin",
+    "xpReward": 0.25,
+    "spReward": 1,
+    "goldRange": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "core:monster:goblin_tomb_raider",
+    "zoneId": "core:zone:dwarven_mines",
+    "combatLevel": 5,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 16,
+      "dex": 16,
+      "con": 16,
+      "int": 12,
+      "wit": 12,
+      "men": 12
+    },
+    "stats": {
+      "maxHp": 69,
+      "maxMp": 45,
+      "pAtk": 11,
+      "mAtk": 10,
+      "pDef": 9,
+      "mDef": 13,
+      "atkSpd": 266,
+      "castSpd": 305
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_heavy_smash",
+        "skillLevel": 1,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:goblin_tomb_raider",
+    "xpReward": 0.25,
+    "spReward": 1,
+    "goldRange": [
+      3,
+      5
+    ]
+  },
+  {
+    "id": "core:monster:kasha_gray_wolf",
+    "zoneId": "core:zone:dwarven_mines",
+    "combatLevel": 7,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 17,
+      "dex": 17,
+      "con": 17,
+      "int": 13,
+      "wit": 13,
+      "men": 13
+    },
+    "stats": {
+      "maxHp": 88,
+      "maxMp": 53,
+      "pAtk": 14,
+      "mAtk": 13,
+      "pDef": 12,
+      "mDef": 18,
+      "atkSpd": 268,
+      "castSpd": 307
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_rending_claw",
+        "skillLevel": 1,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:kasha_gray_wolf",
+    "xpReward": 0.25,
+    "spReward": 1,
+    "goldRange": [
+      5,
+      8
+    ]
+  },
+  {
+    "id": "core:monster:werewolf",
+    "zoneId": "core:zone:gludio_territory",
+    "combatLevel": 10,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 18,
+      "dex": 18,
+      "con": 18,
+      "int": 14,
+      "wit": 14,
+      "men": 14
+    },
+    "stats": {
+      "maxHp": 120,
+      "maxMp": 65,
+      "pAtk": 19,
+      "mAtk": 18,
+      "pDef": 16,
+      "mDef": 26,
+      "atkSpd": 273,
+      "castSpd": 310
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_rending_claw",
+        "skillLevel": 1,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:werewolf",
+    "xpReward": 0.5,
+    "spReward": 1,
+    "goldRange": [
+      7,
+      11
+    ]
+  },
+  {
+    "id": "core:monster:orc_fighter",
+    "zoneId": "core:zone:gludio_territory",
+    "combatLevel": 11,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 19,
+      "dex": 19,
+      "con": 19,
+      "int": 15,
+      "wit": 15,
+      "men": 15
+    },
+    "stats": {
+      "maxHp": 132,
+      "maxMp": 69,
+      "pAtk": 20,
+      "mAtk": 19,
+      "pDef": 17,
+      "mDef": 28,
+      "atkSpd": 274,
+      "castSpd": 311
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_heavy_smash",
+        "skillLevel": 1,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_battle_howl",
+        "skillLevel": 1,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:orc_fighter",
+    "xpReward": 0.5,
+    "spReward": 1,
+    "goldRange": [
+      8,
+      12
+    ]
+  },
+  {
+    "id": "core:monster:dark_stone_golem",
+    "zoneId": "core:zone:gludio_territory",
+    "combatLevel": 13,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 20,
+      "dex": 20,
+      "con": 24,
+      "int": 16,
+      "wit": 16,
+      "men": 16
+    },
+    "stats": {
+      "maxHp": 157,
+      "maxMp": 77,
+      "pAtk": 24,
+      "mAtk": 23,
+      "pDef": 22,
+      "mDef": 34,
+      "atkSpd": 277,
+      "castSpd": 313
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_stone_shell",
+        "skillLevel": 1,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_stun_slam",
+        "skillLevel": 1,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:dark_stone_golem",
+    "xpReward": 0.5,
+    "spReward": 1,
+    "goldRange": [
+      9,
+      14
+    ]
+  },
+  {
+    "id": "core:monster:langk_lizardman_warrior",
+    "zoneId": "core:zone:gludio_territory",
+    "combatLevel": 16,
+    "isBoss": true,
+    "primaryStats": {
+      "str": 21,
+      "dex": 21,
+      "con": 21,
+      "int": 17,
+      "wit": 17,
+      "men": 17
+    },
+    "stats": {
+      "maxHp": 349,
+      "maxMp": 89,
+      "pAtk": 35,
+      "mAtk": 34,
+      "pDef": 28,
+      "mDef": 50,
+      "atkSpd": 281,
+      "castSpd": 316
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_heavy_smash",
+        "skillLevel": 1,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_battle_howl",
+        "skillLevel": 1,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:langk_lizardman_warrior",
+    "xpReward": 1.25,
+    "spReward": 2,
+    "goldRange": [
+      27,
+      42
+    ]
+  },
+  {
+    "id": "core:monster:skeleton_bowman",
+    "zoneId": "core:zone:ruins_of_agony",
+    "combatLevel": 14,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 20,
+      "dex": 20,
+      "con": 20,
+      "int": 16,
+      "wit": 16,
+      "men": 16
+    },
+    "stats": {
+      "maxHp": 171,
+      "maxMp": 81,
+      "pAtk": 25,
+      "mAtk": 24,
+      "pDef": 21,
+      "mDef": 37,
+      "atkSpd": 278,
+      "castSpd": 314
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_heavy_smash",
+        "skillLevel": 1,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:skeleton_bowman",
+    "xpReward": 0.5,
+    "spReward": 1,
+    "goldRange": [
+      10,
+      16
+    ]
+  },
+  {
+    "id": "core:monster:marsh_zombie",
+    "zoneId": "core:zone:ruins_of_agony",
+    "combatLevel": 15,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 21,
+      "dex": 21,
+      "con": 21,
+      "int": 17,
+      "wit": 17,
+      "men": 17
+    },
+    "stats": {
+      "maxHp": 185,
+      "maxMp": 85,
+      "pAtk": 27,
+      "mAtk": 26,
+      "pDef": 23,
+      "mDef": 40,
+      "atkSpd": 280,
+      "castSpd": 315
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_venom_bite",
+        "skillLevel": 1,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:marsh_zombie",
+    "xpReward": 0.5,
+    "spReward": 1,
+    "goldRange": [
+      11,
+      17
+    ]
+  },
+  {
+    "id": "core:monster:giant_poison_spider",
+    "zoneId": "core:zone:ruins_of_agony",
+    "combatLevel": 18,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 22,
+      "dex": 22,
+      "con": 22,
+      "int": 18,
+      "wit": 18,
+      "men": 18
+    },
+    "stats": {
+      "maxHp": 231,
+      "maxMp": 97,
+      "pAtk": 33,
+      "mAtk": 31,
+      "pDef": 27,
+      "mDef": 49,
+      "atkSpd": 284,
+      "castSpd": 318
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_venom_bite",
+        "skillLevel": 1,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_curse_weaken",
+        "skillLevel": 1,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:giant_poison_spider",
+    "xpReward": 0.75,
+    "spReward": 1,
+    "goldRange": [
+      14,
+      22
+    ]
+  },
+  {
+    "id": "core:monster:skeleton_tracker_leader",
+    "zoneId": "core:zone:ruins_of_agony",
+    "combatLevel": 19,
+    "isBoss": true,
+    "primaryStats": {
+      "str": 23,
+      "dex": 23,
+      "con": 23,
+      "int": 19,
+      "wit": 19,
+      "men": 19
+    },
+    "stats": {
+      "maxHp": 432,
+      "maxMp": 101,
+      "pAtk": 42,
+      "mAtk": 40,
+      "pDef": 34,
+      "mDef": 61,
+      "atkSpd": 285,
+      "castSpd": 319
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_heavy_smash",
+        "skillLevel": 1,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_rending_claw",
+        "skillLevel": 1,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:skeleton_tracker_leader",
+    "xpReward": 1.5,
+    "spReward": 3,
+    "goldRange": [
+      34,
+      53
+    ]
+  },
+  {
+    "id": "core:monster:dion_grizzly",
+    "zoneId": "core:zone:dion_hills",
+    "combatLevel": 20,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 23,
+      "dex": 23,
+      "con": 23,
+      "int": 19,
+      "wit": 19,
+      "men": 19
+    },
+    "stats": {
+      "maxHp": 264,
+      "maxMp": 105,
+      "pAtk": 36,
+      "mAtk": 35,
+      "pDef": 30,
+      "mDef": 55,
+      "atkSpd": 287,
+      "castSpd": 320
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_heavy_smash",
+        "skillLevel": 2,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:dion_grizzly",
+    "xpReward": 0.75,
+    "spReward": 1,
+    "goldRange": [
+      17,
+      26
+    ]
+  },
+  {
+    "id": "core:monster:mandragora_sprout",
+    "zoneId": "core:zone:dion_hills",
+    "combatLevel": 22,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 24,
+      "dex": 24,
+      "con": 24,
+      "int": 24,
+      "wit": 20,
+      "men": 20
+    },
+    "stats": {
+      "maxHp": 300,
+      "maxMp": 113,
+      "pAtk": 40,
+      "mAtk": 43,
+      "pDef": 33,
+      "mDef": 62,
+      "atkSpd": 289,
+      "castSpd": 322
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_magic_bolt",
+        "skillLevel": 2,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_venom_bite",
+        "skillLevel": 2,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:mandragora_sprout",
+    "xpReward": 0.75,
+    "spReward": 1,
+    "goldRange": [
+      19,
+      29
+    ]
+  },
+  {
+    "id": "core:monster:ol_mahum_patrol",
+    "zoneId": "core:zone:dion_hills",
+    "combatLevel": 24,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 25,
+      "dex": 25,
+      "con": 25,
+      "int": 21,
+      "wit": 21,
+      "men": 21
+    },
+    "stats": {
+      "maxHp": 337,
+      "maxMp": 121,
+      "pAtk": 44,
+      "mAtk": 42,
+      "pDef": 36,
+      "mDef": 69,
+      "atkSpd": 292,
+      "castSpd": 324
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_heavy_smash",
+        "skillLevel": 2,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_battle_howl",
+        "skillLevel": 1,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:ol_mahum_patrol",
+    "xpReward": 1,
+    "spReward": 2,
+    "goldRange": [
+      22,
+      34
+    ]
+  },
+  {
+    "id": "core:monster:ol_mahum_officer",
+    "zoneId": "core:zone:dion_hills",
+    "combatLevel": 26,
+    "isBoss": true,
+    "primaryStats": {
+      "str": 26,
+      "dex": 26,
+      "con": 26,
+      "int": 22,
+      "wit": 22,
+      "men": 22
+    },
+    "stats": {
+      "maxHp": 660,
+      "maxMp": 129,
+      "pAtk": 59,
+      "mAtk": 56,
+      "pDef": 47,
+      "mDef": 91,
+      "atkSpd": 295,
+      "castSpd": 326
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_heavy_smash",
+        "skillLevel": 2,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_stun_slam",
+        "skillLevel": 1,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_battle_howl",
+        "skillLevel": 2,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:ol_mahum_officer",
+    "xpReward": 2,
+    "spReward": 3,
+    "goldRange": [
+      54,
+      84
+    ]
+  },
+  {
+    "id": "core:monster:specter",
+    "zoneId": "core:zone:execution_grounds",
+    "combatLevel": 27,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 26,
+      "dex": 26,
+      "con": 26,
+      "int": 26,
+      "wit": 22,
+      "men": 22
+    },
+    "stats": {
+      "maxHp": 398,
+      "maxMp": 133,
+      "pAtk": 50,
+      "mAtk": 54,
+      "pDef": 41,
+      "mDef": 81,
+      "atkSpd": 296,
+      "castSpd": 327
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_magic_bolt",
+        "skillLevel": 2,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_curse_weaken",
+        "skillLevel": 2,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:specter",
+    "xpReward": 1,
+    "spReward": 2,
+    "goldRange": [
+      26,
+      40
+    ]
+  },
+  {
+    "id": "core:monster:strain",
+    "zoneId": "core:zone:execution_grounds",
+    "combatLevel": 29,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 27,
+      "dex": 27,
+      "con": 27,
+      "int": 23,
+      "wit": 23,
+      "men": 23
+    },
+    "stats": {
+      "maxHp": 441,
+      "maxMp": 141,
+      "pAtk": 54,
+      "mAtk": 52,
+      "pDef": 45,
+      "mDef": 88,
+      "atkSpd": 299,
+      "castSpd": 329
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_rending_claw",
+        "skillLevel": 2,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_curse_weaken",
+        "skillLevel": 2,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:strain",
+    "xpReward": 1.25,
+    "spReward": 2,
+    "goldRange": [
+      29,
+      45
+    ]
+  },
+  {
+    "id": "core:monster:ghoul",
+    "zoneId": "core:zone:execution_grounds",
+    "combatLevel": 31,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 28,
+      "dex": 28,
+      "con": 28,
+      "int": 24,
+      "wit": 24,
+      "men": 24
+    },
+    "stats": {
+      "maxHp": 487,
+      "maxMp": 149,
+      "pAtk": 58,
+      "mAtk": 56,
+      "pDef": 48,
+      "mDef": 96,
+      "atkSpd": 302,
+      "castSpd": 331
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_venom_bite",
+        "skillLevel": 2,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_heavy_smash",
+        "skillLevel": 2,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:ghoul",
+    "xpReward": 1.25,
+    "spReward": 2,
+    "goldRange": [
+      32,
+      50
+    ]
+  },
+  {
+    "id": "core:monster:dead_seeker",
+    "zoneId": "core:zone:execution_grounds",
+    "combatLevel": 33,
+    "isBoss": true,
+    "primaryStats": {
+      "str": 29,
+      "dex": 29,
+      "con": 29,
+      "int": 29,
+      "wit": 25,
+      "men": 25
+    },
+    "stats": {
+      "maxHp": 936,
+      "maxMp": 157,
+      "pAtk": 77,
+      "mAtk": 83,
+      "pDef": 61,
+      "mDef": 124,
+      "atkSpd": 305,
+      "castSpd": 333
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_magic_bolt",
+        "skillLevel": 3,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_rending_claw",
+        "skillLevel": 2,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_stun_slam",
+        "skillLevel": 2,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:dead_seeker",
+    "xpReward": 2.75,
+    "spReward": 4,
+    "goldRange": [
+      79,
+      122
+    ]
+  },
+  {
+    "id": "core:monster:marsh_stakato_worker",
+    "zoneId": "core:zone:cruma_marshlands",
+    "combatLevel": 32,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 29,
+      "dex": 29,
+      "con": 29,
+      "int": 25,
+      "wit": 25,
+      "men": 25
+    },
+    "stats": {
+      "maxHp": 511,
+      "maxMp": 153,
+      "pAtk": 61,
+      "mAtk": 58,
+      "pDef": 50,
+      "mDef": 101,
+      "atkSpd": 303,
+      "castSpd": 332
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_venom_bite",
+        "skillLevel": 3,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:marsh_stakato_worker",
+    "xpReward": 1.25,
+    "spReward": 2,
+    "goldRange": [
+      34,
+      53
+    ]
+  },
+  {
+    "id": "core:monster:marsh_stakato_soldier",
+    "zoneId": "core:zone:cruma_marshlands",
+    "combatLevel": 34,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 30,
+      "dex": 30,
+      "con": 30,
+      "int": 26,
+      "wit": 26,
+      "men": 26
+    },
+    "stats": {
+      "maxHp": 560,
+      "maxMp": 161,
+      "pAtk": 65,
+      "mAtk": 63,
+      "pDef": 54,
+      "mDef": 109,
+      "atkSpd": 306,
+      "castSpd": 334
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_heavy_smash",
+        "skillLevel": 3,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_rending_claw",
+        "skillLevel": 2,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:marsh_stakato_soldier",
+    "xpReward": 1.5,
+    "spReward": 2,
+    "goldRange": [
+      37,
+      57
+    ]
+  },
+  {
+    "id": "core:monster:marsh_spider",
+    "zoneId": "core:zone:cruma_marshlands",
+    "combatLevel": 35,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 30,
+      "dex": 30,
+      "con": 30,
+      "int": 26,
+      "wit": 26,
+      "men": 26
+    },
+    "stats": {
+      "maxHp": 585,
+      "maxMp": 165,
+      "pAtk": 67,
+      "mAtk": 65,
+      "pDef": 56,
+      "mDef": 114,
+      "atkSpd": 308,
+      "castSpd": 335
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_venom_bite",
+        "skillLevel": 3,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_curse_weaken",
+        "skillLevel": 2,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:marsh_spider",
+    "xpReward": 1.5,
+    "spReward": 2,
+    "goldRange": [
+      39,
+      60
+    ]
+  },
+  {
+    "id": "core:monster:marsh_stakato_queen",
+    "zoneId": "core:zone:cruma_marshlands",
+    "combatLevel": 36,
+    "isBoss": true,
+    "primaryStats": {
+      "str": 31,
+      "dex": 31,
+      "con": 31,
+      "int": 31,
+      "wit": 27,
+      "men": 27
+    },
+    "stats": {
+      "maxHp": 1069,
+      "maxMp": 169,
+      "pAtk": 85,
+      "mAtk": 92,
+      "pDef": 68,
+      "mDef": 139,
+      "atkSpd": 309,
+      "castSpd": 336
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_venom_bite",
+        "skillLevel": 3,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_magic_bolt",
+        "skillLevel": 3,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_stun_slam",
+        "skillLevel": 2,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:marsh_stakato_queen",
+    "xpReward": 3.25,
+    "spReward": 4,
+    "goldRange": [
+      90,
+      140
+    ]
+  },
+  {
+    "id": "core:monster:iron_golem",
+    "zoneId": "core:zone:cruma_tower_outskirts",
+    "combatLevel": 38,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 32,
+      "dex": 32,
+      "con": 36,
+      "int": 28,
+      "wit": 28,
+      "men": 28
+    },
+    "stats": {
+      "maxHp": 664,
+      "maxMp": 177,
+      "pAtk": 74,
+      "mAtk": 72,
+      "pDef": 68,
+      "mDef": 127,
+      "atkSpd": 312,
+      "castSpd": 338
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_heavy_smash",
+        "skillLevel": 3,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_stone_shell",
+        "skillLevel": 2,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:iron_golem",
+    "xpReward": 1.75,
+    "spReward": 2,
+    "goldRange": [
+      45,
+      70
+    ]
+  },
+  {
+    "id": "core:monster:tashaba_lizardman_shaman",
+    "zoneId": "core:zone:cruma_tower_outskirts",
+    "combatLevel": 39,
+    "isBoss": false,
+    "primaryStats": {
+      "str": 32,
+      "dex": 32,
+      "con": 32,
+      "int": 32,
+      "wit": 28,
+      "men": 28
+    },
+    "stats": {
+      "maxHp": 692,
+      "maxMp": 181,
+      "pAtk": 76,
+      "mAtk": 83,
+      "pDef": 63,
+      "mDef": 132,
+      "atkSpd": 313,
+      "castSpd": 339
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_magic_bolt",
+        "skillLevel": 3,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_curse_weaken",
+        "skillLevel": 2,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:tashaba_lizardman_shaman",
+    "xpReward": 1.75,
+    "spReward": 2,
+    "goldRange": [
+      47,
+      73
+    ]
+  },
+  {
+    "id": "core:monster:porta",
+    "zoneId": "core:zone:cruma_tower_outskirts",
+    "combatLevel": 40,
+    "isBoss": true,
+    "primaryStats": {
+      "str": 33,
+      "dex": 33,
+      "con": 37,
+      "int": 29,
+      "wit": 29,
+      "men": 29
+    },
+    "stats": {
+      "maxHp": 1260,
+      "maxMp": 185,
+      "pAtk": 96,
+      "mAtk": 93,
+      "pDef": 86,
+      "mDef": 161,
+      "atkSpd": 315,
+      "castSpd": 340
+    },
+    "skills": [
+      {
+        "skillId": "core:cskill:monster_strike",
+        "skillLevel": 1,
+        "weight": 65
+      },
+      {
+        "skillId": "core:cskill:monster_heavy_smash",
+        "skillLevel": 3,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_stun_slam",
+        "skillLevel": 2,
+        "weight": 35
+      },
+      {
+        "skillId": "core:cskill:monster_stone_shell",
+        "skillLevel": 2,
+        "weight": 35
+      }
+    ],
+    "dropTableId": "core:drop:porta",
+    "xpReward": 3.75,
+    "spReward": 4,
+    "goldRange": [
+      107,
+      166
+    ]
+  }
+]

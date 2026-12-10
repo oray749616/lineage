@@ -1,1 +1,1783 @@
-[]
+[
+  {
+    "id": "core:item:copper_ore",
+    "category": "material",
+    "sellPrice": 3
+  },
+  {
+    "id": "core:item:iron_ore",
+    "category": "material",
+    "sellPrice": 7
+  },
+  {
+    "id": "core:item:soul_crystal_shard",
+    "category": "material",
+    "sellPrice": 12
+  },
+  {
+    "id": "core:item:silver_ore",
+    "category": "material",
+    "sellPrice": 16
+  },
+  {
+    "id": "core:item:oriharukon_ore",
+    "category": "material",
+    "sellPrice": 30
+  },
+  {
+    "id": "core:item:bronze_ingot",
+    "category": "material",
+    "sellPrice": 12
+  },
+  {
+    "id": "core:item:crafted_leather",
+    "category": "material",
+    "sellPrice": 20
+  },
+  {
+    "id": "core:item:steel_ingot",
+    "category": "material",
+    "sellPrice": 28
+  },
+  {
+    "id": "core:item:spirit_crystal",
+    "category": "material",
+    "sellPrice": 36
+  },
+  {
+    "id": "core:item:mithril_ingot",
+    "category": "material",
+    "sellPrice": 65
+  },
+  {
+    "id": "core:item:oriharukon_ingot",
+    "category": "material",
+    "sellPrice": 125
+  },
+  {
+    "id": "core:item:healing_herb",
+    "category": "material",
+    "sellPrice": 3
+  },
+  {
+    "id": "core:item:mana_leaf",
+    "category": "material",
+    "sellPrice": 7
+  },
+  {
+    "id": "core:item:silver_sage",
+    "category": "material",
+    "sellPrice": 16
+  },
+  {
+    "id": "core:item:moonlight_lotus",
+    "category": "material",
+    "sellPrice": 30
+  },
+  {
+    "id": "core:item:lotus_essence",
+    "category": "material",
+    "sellPrice": 45
+  },
+  {
+    "id": "core:item:animal_pelt",
+    "category": "material",
+    "sellPrice": 4
+  },
+  {
+    "id": "core:item:beast_bone",
+    "category": "material",
+    "sellPrice": 6
+  },
+  {
+    "id": "core:item:orc_amulet",
+    "category": "material",
+    "sellPrice": 10
+  },
+  {
+    "id": "core:item:spider_silk",
+    "category": "material",
+    "sellPrice": 18
+  },
+  {
+    "id": "core:item:undead_essence",
+    "category": "material",
+    "sellPrice": 22
+  },
+  {
+    "id": "core:item:stakato_chitin",
+    "category": "material",
+    "sellPrice": 38
+  },
+  {
+    "id": "core:item:golem_core",
+    "category": "material",
+    "sellPrice": 55
+  },
+  {
+    "id": "core:item:short_sword",
+    "category": "weapon",
+    "sellPrice": 18,
+    "grade": "NG",
+    "equipSlot": "weapon",
+    "weaponType": "sword",
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 9
+      }
+    ]
+  },
+  {
+    "id": "core:item:elven_long_sword",
+    "category": "weapon",
+    "sellPrice": 100,
+    "grade": "D",
+    "equipSlot": "weapon",
+    "weaponType": "sword",
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 26
+      }
+    ]
+  },
+  {
+    "id": "core:item:stormbringer",
+    "category": "weapon",
+    "sellPrice": 220,
+    "grade": "C",
+    "equipSlot": "weapon",
+    "weaponType": "sword",
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 49
+      }
+    ]
+  },
+  {
+    "id": "core:item:broadsword_2h",
+    "category": "weapon",
+    "sellPrice": 18,
+    "grade": "NG",
+    "equipSlot": "weapon",
+    "weaponType": "two_hand_sword",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": "core:item:claymore",
+    "category": "weapon",
+    "sellPrice": 100,
+    "grade": "D",
+    "equipSlot": "weapon",
+    "weaponType": "two_hand_sword",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 28
+      }
+    ]
+  },
+  {
+    "id": "core:item:berserker_blade",
+    "category": "weapon",
+    "sellPrice": 220,
+    "grade": "C",
+    "equipSlot": "weapon",
+    "weaponType": "two_hand_sword",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 54
+      }
+    ]
+  },
+  {
+    "id": "core:item:wooden_club",
+    "category": "weapon",
+    "sellPrice": 18,
+    "grade": "NG",
+    "equipSlot": "weapon",
+    "weaponType": "blunt",
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 9
+      },
+      {
+        "stat": "accuracy",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:morning_star",
+    "category": "weapon",
+    "sellPrice": 100,
+    "grade": "D",
+    "equipSlot": "weapon",
+    "weaponType": "blunt",
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 26
+      },
+      {
+        "stat": "accuracy",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:war_axe",
+    "category": "weapon",
+    "sellPrice": 220,
+    "grade": "C",
+    "equipSlot": "weapon",
+    "weaponType": "blunt",
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 49
+      },
+      {
+        "stat": "accuracy",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:heavy_mallet",
+    "category": "weapon",
+    "sellPrice": 18,
+    "grade": "NG",
+    "equipSlot": "weapon",
+    "weaponType": "two_hand_blunt",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": "core:item:titan_hammer",
+    "category": "weapon",
+    "sellPrice": 100,
+    "grade": "D",
+    "equipSlot": "weapon",
+    "weaponType": "two_hand_blunt",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 28
+      }
+    ]
+  },
+  {
+    "id": "core:item:dwarven_war_hammer",
+    "category": "weapon",
+    "sellPrice": 220,
+    "grade": "C",
+    "equipSlot": "weapon",
+    "weaponType": "two_hand_blunt",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 54
+      }
+    ]
+  },
+  {
+    "id": "core:item:iron_dagger",
+    "category": "weapon",
+    "sellPrice": 18,
+    "grade": "NG",
+    "equipSlot": "weapon",
+    "weaponType": "dagger",
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 9
+      },
+      {
+        "stat": "pCritRate",
+        "op": "flat",
+        "value": 0.05
+      },
+      {
+        "stat": "atkSpd",
+        "op": "flat",
+        "value": 40
+      }
+    ]
+  },
+  {
+    "id": "core:item:mithril_dagger",
+    "category": "weapon",
+    "sellPrice": 100,
+    "grade": "D",
+    "equipSlot": "weapon",
+    "weaponType": "dagger",
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 26
+      },
+      {
+        "stat": "pCritRate",
+        "op": "flat",
+        "value": 0.07
+      },
+      {
+        "stat": "atkSpd",
+        "op": "flat",
+        "value": 70
+      }
+    ]
+  },
+  {
+    "id": "core:item:crystal_dagger",
+    "category": "weapon",
+    "sellPrice": 220,
+    "grade": "C",
+    "equipSlot": "weapon",
+    "weaponType": "dagger",
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 49
+      },
+      {
+        "stat": "pCritRate",
+        "op": "flat",
+        "value": 0.09
+      },
+      {
+        "stat": "atkSpd",
+        "op": "flat",
+        "value": 90
+      }
+    ]
+  },
+  {
+    "id": "core:item:hunting_bow",
+    "category": "weapon",
+    "sellPrice": 18,
+    "grade": "NG",
+    "equipSlot": "weapon",
+    "weaponType": "bow",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 10
+      },
+      {
+        "stat": "pCritRate",
+        "op": "flat",
+        "value": 0.02
+      }
+    ]
+  },
+  {
+    "id": "core:item:elven_bow",
+    "category": "weapon",
+    "sellPrice": 100,
+    "grade": "D",
+    "equipSlot": "weapon",
+    "weaponType": "bow",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 28
+      },
+      {
+        "stat": "pCritRate",
+        "op": "flat",
+        "value": 0.02
+      }
+    ]
+  },
+  {
+    "id": "core:item:eminence_bow",
+    "category": "weapon",
+    "sellPrice": 220,
+    "grade": "C",
+    "equipSlot": "weapon",
+    "weaponType": "bow",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 54
+      },
+      {
+        "stat": "pCritRate",
+        "op": "flat",
+        "value": 0.02
+      }
+    ]
+  },
+  {
+    "id": "core:item:short_spear",
+    "category": "weapon",
+    "sellPrice": 18,
+    "grade": "NG",
+    "equipSlot": "weapon",
+    "weaponType": "polearm",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 10
+      },
+      {
+        "stat": "accuracy",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:glaive",
+    "category": "weapon",
+    "sellPrice": 100,
+    "grade": "D",
+    "equipSlot": "weapon",
+    "weaponType": "polearm",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 28
+      },
+      {
+        "stat": "accuracy",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:orcish_poleaxe",
+    "category": "weapon",
+    "sellPrice": 220,
+    "grade": "C",
+    "equipSlot": "weapon",
+    "weaponType": "polearm",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 54
+      },
+      {
+        "stat": "accuracy",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:leather_cestus",
+    "category": "weapon",
+    "sellPrice": 18,
+    "grade": "NG",
+    "equipSlot": "weapon",
+    "weaponType": "fist",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 10
+      },
+      {
+        "stat": "atkSpd",
+        "op": "flat",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "id": "core:item:spiked_knuckles",
+    "category": "weapon",
+    "sellPrice": 100,
+    "grade": "D",
+    "equipSlot": "weapon",
+    "weaponType": "fist",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 28
+      },
+      {
+        "stat": "atkSpd",
+        "op": "flat",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "id": "core:item:chakram",
+    "category": "weapon",
+    "sellPrice": 220,
+    "grade": "C",
+    "equipSlot": "weapon",
+    "weaponType": "fist",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 54
+      },
+      {
+        "stat": "atkSpd",
+        "op": "flat",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "id": "core:item:squire_dual_swords",
+    "category": "weapon",
+    "sellPrice": 18,
+    "grade": "NG",
+    "equipSlot": "weapon",
+    "weaponType": "dual",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": "core:item:bastard_dual_swords",
+    "category": "weapon",
+    "sellPrice": 100,
+    "grade": "D",
+    "equipSlot": "weapon",
+    "weaponType": "dual",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 28
+      }
+    ]
+  },
+  {
+    "id": "core:item:katana_dual_swords",
+    "category": "weapon",
+    "sellPrice": 220,
+    "grade": "C",
+    "equipSlot": "weapon",
+    "weaponType": "dual",
+    "occupiesSlots": [
+      "weapon",
+      "shield"
+    ],
+    "modifiers": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 54
+      }
+    ]
+  },
+  {
+    "id": "core:item:apprentice_staff",
+    "category": "weapon",
+    "sellPrice": 18,
+    "grade": "NG",
+    "equipSlot": "weapon",
+    "weaponType": "staff",
+    "modifiers": [
+      {
+        "stat": "mAtk",
+        "op": "flat",
+        "value": 9
+      },
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "core:item:staff_of_life",
+    "category": "weapon",
+    "sellPrice": 100,
+    "grade": "D",
+    "equipSlot": "weapon",
+    "weaponType": "staff",
+    "modifiers": [
+      {
+        "stat": "mAtk",
+        "op": "flat",
+        "value": 26
+      },
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": "core:item:homunkulus_staff",
+    "category": "weapon",
+    "sellPrice": 220,
+    "grade": "C",
+    "equipSlot": "weapon",
+    "weaponType": "staff",
+    "modifiers": [
+      {
+        "stat": "mAtk",
+        "op": "flat",
+        "value": 50
+      },
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 18
+      }
+    ]
+  },
+  {
+    "id": "core:item:bronze_helmet",
+    "category": "armor",
+    "grade": "NG",
+    "armorType": "heavy",
+    "armorSetId": "core:set:bronze_heavy",
+    "equipSlot": "helmet",
+    "sellPrice": 12,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:bronze_breastplate",
+    "category": "armor",
+    "grade": "NG",
+    "armorType": "heavy",
+    "armorSetId": "core:set:bronze_heavy",
+    "equipSlot": "chest",
+    "sellPrice": 12,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "core:item:bronze_gaiters",
+    "category": "armor",
+    "grade": "NG",
+    "armorType": "heavy",
+    "armorSetId": "core:set:bronze_heavy",
+    "equipSlot": "legs",
+    "sellPrice": 12,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:bronze_boots",
+    "category": "armor",
+    "grade": "NG",
+    "armorType": "heavy",
+    "armorSetId": "core:set:bronze_heavy",
+    "equipSlot": "boots",
+    "sellPrice": 12,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:bronze_kite_shield",
+    "category": "armor",
+    "grade": "NG",
+    "armorType": "shield",
+    "armorSetId": "core:set:bronze_heavy",
+    "equipSlot": "shield",
+    "sellPrice": 14,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "core:item:leather_tunic",
+    "category": "armor",
+    "grade": "NG",
+    "armorType": "light",
+    "armorSetId": "core:set:leather_light",
+    "equipSlot": "chest",
+    "sellPrice": 12,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": "core:item:leather_leggings",
+    "category": "armor",
+    "grade": "NG",
+    "armorType": "light",
+    "armorSetId": "core:set:leather_light",
+    "equipSlot": "legs",
+    "sellPrice": 12,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:leather_gloves",
+    "category": "armor",
+    "grade": "NG",
+    "armorType": "light",
+    "armorSetId": "core:set:leather_light",
+    "equipSlot": "gloves",
+    "sellPrice": 12,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "core:item:leather_boots",
+    "category": "armor",
+    "grade": "NG",
+    "armorType": "light",
+    "armorSetId": "core:set:leather_light",
+    "equipSlot": "boots",
+    "sellPrice": 12,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "core:item:devotion_circlet",
+    "category": "armor",
+    "grade": "NG",
+    "armorType": "robe",
+    "armorSetId": "core:set:devotion_robe",
+    "equipSlot": "helmet",
+    "sellPrice": 12,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "core:item:devotion_tunic",
+    "category": "armor",
+    "grade": "NG",
+    "armorType": "robe",
+    "armorSetId": "core:set:devotion_robe",
+    "equipSlot": "chest",
+    "sellPrice": 12,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:devotion_hose",
+    "category": "armor",
+    "grade": "NG",
+    "armorType": "robe",
+    "armorSetId": "core:set:devotion_robe",
+    "equipSlot": "legs",
+    "sellPrice": 12,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "core:item:devotion_gloves",
+    "category": "armor",
+    "grade": "NG",
+    "armorType": "robe",
+    "armorSetId": "core:set:devotion_robe",
+    "equipSlot": "gloves",
+    "sellPrice": 12,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "core:item:mithril_helmet",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "heavy",
+    "armorSetId": "core:set:mithril_heavy",
+    "equipSlot": "helmet",
+    "sellPrice": 50,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "core:item:mithril_breastplate",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "heavy",
+    "armorSetId": "core:set:mithril_heavy",
+    "equipSlot": "chest",
+    "sellPrice": 50,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 8
+      }
+    ]
+  },
+  {
+    "id": "core:item:mithril_gaiters",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "heavy",
+    "armorSetId": "core:set:mithril_heavy",
+    "equipSlot": "legs",
+    "sellPrice": 50,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "core:item:mithril_gauntlets",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "heavy",
+    "armorSetId": "core:set:mithril_heavy",
+    "equipSlot": "gloves",
+    "sellPrice": 50,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "core:item:mithril_boots",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "heavy",
+    "armorSetId": "core:set:mithril_heavy",
+    "equipSlot": "boots",
+    "sellPrice": 50,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "core:item:mithril_kite_shield",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "shield",
+    "armorSetId": "core:set:mithril_heavy",
+    "equipSlot": "shield",
+    "sellPrice": 55,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 9
+      }
+    ]
+  },
+  {
+    "id": "core:item:manticore_helm",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "light",
+    "armorSetId": "core:set:manticore_light",
+    "equipSlot": "helmet",
+    "sellPrice": 50,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": "core:item:manticore_shirt",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "light",
+    "armorSetId": "core:set:manticore_light",
+    "equipSlot": "chest",
+    "sellPrice": 50,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "id": "core:item:manticore_gaiters",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "light",
+    "armorSetId": "core:set:manticore_light",
+    "equipSlot": "legs",
+    "sellPrice": 50,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "core:item:manticore_gloves",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "light",
+    "armorSetId": "core:set:manticore_light",
+    "equipSlot": "gloves",
+    "sellPrice": 50,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": "core:item:manticore_boots",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "light",
+    "armorSetId": "core:set:manticore_light",
+    "equipSlot": "boots",
+    "sellPrice": 50,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": "core:item:knowledge_circlet",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "robe",
+    "armorSetId": "core:set:knowledge_robe",
+    "equipSlot": "helmet",
+    "sellPrice": 50,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:knowledge_tunic",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "robe",
+    "armorSetId": "core:set:knowledge_robe",
+    "equipSlot": "chest",
+    "sellPrice": 50,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "core:item:knowledge_hose",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "robe",
+    "armorSetId": "core:set:knowledge_robe",
+    "equipSlot": "legs",
+    "sellPrice": 50,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": "core:item:knowledge_gloves",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "robe",
+    "armorSetId": "core:set:knowledge_robe",
+    "equipSlot": "gloves",
+    "sellPrice": 50,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:knowledge_boots",
+    "category": "armor",
+    "grade": "D",
+    "armorType": "robe",
+    "armorSetId": "core:set:knowledge_robe",
+    "equipSlot": "boots",
+    "sellPrice": 50,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:composite_helmet",
+    "category": "armor",
+    "grade": "C",
+    "armorType": "heavy",
+    "armorSetId": "core:set:composite_heavy",
+    "equipSlot": "helmet",
+    "sellPrice": 110,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "id": "core:item:composite_armor",
+    "category": "armor",
+    "grade": "C",
+    "armorType": "heavy",
+    "armorSetId": "core:set:composite_heavy",
+    "equipSlot": "chest",
+    "occupiesSlots": [
+      "chest",
+      "legs"
+    ],
+    "sellPrice": 110,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 24
+      }
+    ]
+  },
+  {
+    "id": "core:item:composite_gloves",
+    "category": "armor",
+    "grade": "C",
+    "armorType": "heavy",
+    "armorSetId": "core:set:composite_heavy",
+    "equipSlot": "gloves",
+    "sellPrice": 110,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "id": "core:item:composite_boots",
+    "category": "armor",
+    "grade": "C",
+    "armorType": "heavy",
+    "armorSetId": "core:set:composite_heavy",
+    "equipSlot": "boots",
+    "sellPrice": 110,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "id": "core:item:composite_shield",
+    "category": "armor",
+    "grade": "C",
+    "armorType": "shield",
+    "armorSetId": "core:set:composite_heavy",
+    "equipSlot": "shield",
+    "sellPrice": 120,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 16
+      }
+    ]
+  },
+  {
+    "id": "core:item:plated_leather_helm",
+    "category": "armor",
+    "grade": "C",
+    "armorType": "light",
+    "armorSetId": "core:set:plated_leather_light",
+    "equipSlot": "helmet",
+    "sellPrice": 110,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "core:item:plated_leather_armor",
+    "category": "armor",
+    "grade": "C",
+    "armorType": "light",
+    "armorSetId": "core:set:plated_leather_light",
+    "equipSlot": "chest",
+    "sellPrice": 110,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 11
+      }
+    ]
+  },
+  {
+    "id": "core:item:plated_leather_gaiters",
+    "category": "armor",
+    "grade": "C",
+    "armorType": "light",
+    "armorSetId": "core:set:plated_leather_light",
+    "equipSlot": "legs",
+    "sellPrice": 110,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 7
+      }
+    ]
+  },
+  {
+    "id": "core:item:plated_leather_gloves",
+    "category": "armor",
+    "grade": "C",
+    "armorType": "light",
+    "armorSetId": "core:set:plated_leather_light",
+    "equipSlot": "gloves",
+    "sellPrice": 110,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "core:item:plated_leather_boots",
+    "category": "armor",
+    "grade": "C",
+    "armorType": "light",
+    "armorSetId": "core:set:plated_leather_light",
+    "equipSlot": "boots",
+    "sellPrice": 110,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "core:item:karmian_circlet",
+    "category": "armor",
+    "grade": "C",
+    "armorType": "robe",
+    "armorSetId": "core:set:karmian_robe",
+    "equipSlot": "helmet",
+    "sellPrice": 110,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": "core:item:karmian_tunic",
+    "category": "armor",
+    "grade": "C",
+    "armorType": "robe",
+    "armorSetId": "core:set:karmian_robe",
+    "equipSlot": "chest",
+    "sellPrice": 110,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 8
+      }
+    ]
+  },
+  {
+    "id": "core:item:karmian_hose",
+    "category": "armor",
+    "grade": "C",
+    "armorType": "robe",
+    "armorSetId": "core:set:karmian_robe",
+    "equipSlot": "legs",
+    "sellPrice": 110,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "core:item:karmian_gloves",
+    "category": "armor",
+    "grade": "C",
+    "armorType": "robe",
+    "armorSetId": "core:set:karmian_robe",
+    "equipSlot": "gloves",
+    "sellPrice": 110,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": "core:item:karmian_boots",
+    "category": "armor",
+    "grade": "C",
+    "armorType": "robe",
+    "armorSetId": "core:set:karmian_robe",
+    "equipSlot": "boots",
+    "sellPrice": 110,
+    "modifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": "core:item:bone_necklace",
+    "category": "jewelry",
+    "grade": "NG",
+    "armorType": "jewelry",
+    "equipSlot": "necklace",
+    "sellPrice": 10,
+    "modifiers": [
+      {
+        "stat": "mDef",
+        "op": "flat",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": "core:item:elven_necklace",
+    "category": "jewelry",
+    "grade": "D",
+    "armorType": "jewelry",
+    "equipSlot": "necklace",
+    "sellPrice": 40,
+    "modifiers": [
+      {
+        "stat": "mDef",
+        "op": "flat",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "core:item:sealed_necklace",
+    "category": "jewelry",
+    "grade": "C",
+    "armorType": "jewelry",
+    "equipSlot": "necklace",
+    "sellPrice": 90,
+    "modifiers": [
+      {
+        "stat": "mDef",
+        "op": "flat",
+        "value": 9
+      }
+    ]
+  },
+  {
+    "id": "core:item:coral_earring",
+    "category": "jewelry",
+    "grade": "NG",
+    "armorType": "jewelry",
+    "equipSlot": "earring",
+    "sellPrice": 10,
+    "modifiers": [
+      {
+        "stat": "mDef",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:elven_earring",
+    "category": "jewelry",
+    "grade": "D",
+    "armorType": "jewelry",
+    "equipSlot": "earring",
+    "sellPrice": 40,
+    "modifiers": [
+      {
+        "stat": "mDef",
+        "op": "flat",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "core:item:nassen_earring",
+    "category": "jewelry",
+    "grade": "C",
+    "armorType": "jewelry",
+    "equipSlot": "earring",
+    "sellPrice": 90,
+    "modifiers": [
+      {
+        "stat": "mDef",
+        "op": "flat",
+        "value": 8
+      }
+    ]
+  },
+  {
+    "id": "core:item:bronze_ring",
+    "category": "jewelry",
+    "grade": "NG",
+    "armorType": "jewelry",
+    "equipSlot": "ring",
+    "sellPrice": 10,
+    "modifiers": [
+      {
+        "stat": "mDef",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:item:elven_ring",
+    "category": "jewelry",
+    "grade": "D",
+    "armorType": "jewelry",
+    "equipSlot": "ring",
+    "sellPrice": 40,
+    "modifiers": [
+      {
+        "stat": "mDef",
+        "op": "flat",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "core:item:aquastone_ring",
+    "category": "jewelry",
+    "grade": "C",
+    "armorType": "jewelry",
+    "equipSlot": "ring",
+    "sellPrice": 90,
+    "modifiers": [
+      {
+        "stat": "mDef",
+        "op": "flat",
+        "value": 8
+      }
+    ]
+  },
+  {
+    "id": "core:item:minor_hp_potion",
+    "category": "consumable",
+    "sellPrice": 3,
+    "consumableEffect": {
+      "healHp": 45,
+      "cooldownMs": 4000
+    }
+  },
+  {
+    "id": "core:item:minor_mp_potion",
+    "category": "consumable",
+    "sellPrice": 4,
+    "consumableEffect": {
+      "restoreMp": 28,
+      "cooldownMs": 5000
+    }
+  },
+  {
+    "id": "core:item:medium_hp_potion",
+    "category": "consumable",
+    "sellPrice": 10,
+    "consumableEffect": {
+      "healHp": 120,
+      "cooldownMs": 4000
+    }
+  },
+  {
+    "id": "core:item:medium_mp_potion",
+    "category": "consumable",
+    "sellPrice": 12,
+    "consumableEffect": {
+      "restoreMp": 65,
+      "cooldownMs": 5000
+    }
+  },
+  {
+    "id": "core:item:greater_hp_potion",
+    "category": "consumable",
+    "sellPrice": 24,
+    "consumableEffect": {
+      "healHp": 260,
+      "cooldownMs": 4000
+    }
+  },
+  {
+    "id": "core:item:greater_mp_potion",
+    "category": "consumable",
+    "sellPrice": 28,
+    "consumableEffect": {
+      "restoreMp": 130,
+      "cooldownMs": 5000
+    }
+  },
+  {
+    "id": "core:item:antidote_potion",
+    "category": "consumable",
+    "sellPrice": 6,
+    "consumableEffect": {
+      "cleanseDebuffs": 1,
+      "cooldownMs": 5000
+    }
+  },
+  {
+    "id": "core:item:purifying_elixir",
+    "category": "consumable",
+    "sellPrice": 18,
+    "consumableEffect": {
+      "healHp": 50,
+      "cleanseDebuffs": 2,
+      "cooldownMs": 6000
+    }
+  },
+  {
+    "id": "core:item:haste_potion",
+    "category": "consumable",
+    "sellPrice": 12,
+    "consumableEffect": {
+      "applyStatusId": "core:status:potion_haste",
+      "statusDurationMs": 60000,
+      "cooldownMs": 10000
+    }
+  },
+  {
+    "id": "core:item:acumen_potion",
+    "category": "consumable",
+    "sellPrice": 12,
+    "consumableEffect": {
+      "applyStatusId": "core:status:potion_acumen",
+      "statusDurationMs": 60000,
+      "cooldownMs": 10000
+    }
+  },
+  {
+    "id": "core:item:valor_elixir",
+    "category": "consumable",
+    "sellPrice": 30,
+    "consumableEffect": {
+      "applyStatusId": "core:status:potion_valor",
+      "statusDurationMs": 60000,
+      "cooldownMs": 10000
+    }
+  },
+  {
+    "id": "core:item:soulshot_ng",
+    "category": "soulshot",
+    "sellPrice": 1,
+    "grade": "NG",
+    "shotPower": {
+      "damageMult": 1.8,
+      "consumePerAttack": 1
+    }
+  },
+  {
+    "id": "core:item:spiritshot_ng",
+    "category": "spiritshot",
+    "sellPrice": 1,
+    "grade": "NG",
+    "shotPower": {
+      "damageMult": 1.8,
+      "consumePerAttack": 1,
+      "castSpdAddPct": 0.35
+    }
+  },
+  {
+    "id": "core:item:soulshot_d",
+    "category": "soulshot",
+    "sellPrice": 2,
+    "grade": "D",
+    "shotPower": {
+      "damageMult": 2,
+      "consumePerAttack": 1
+    }
+  },
+  {
+    "id": "core:item:spiritshot_d",
+    "category": "spiritshot",
+    "sellPrice": 2,
+    "grade": "D",
+    "shotPower": {
+      "damageMult": 2,
+      "consumePerAttack": 1,
+      "castSpdAddPct": 0.4
+    }
+  },
+  {
+    "id": "core:item:soulshot_c",
+    "category": "soulshot",
+    "sellPrice": 3,
+    "grade": "C",
+    "shotPower": {
+      "damageMult": 2,
+      "consumePerAttack": 1
+    }
+  },
+  {
+    "id": "core:item:spiritshot_c",
+    "category": "spiritshot",
+    "sellPrice": 3,
+    "grade": "C",
+    "shotPower": {
+      "damageMult": 2,
+      "consumePerAttack": 1,
+      "castSpdAddPct": 0.45
+    }
+  },
+  {
+    "id": "core:item:quest_mark_fighter_t1",
+    "category": "quest",
+    "sellPrice": 0
+  },
+  {
+    "id": "core:item:quest_mark_mystic_t1",
+    "category": "quest",
+    "sellPrice": 0
+  },
+  {
+    "id": "core:item:quest_mark_dwarf_craft",
+    "category": "quest",
+    "sellPrice": 0
+  },
+  {
+    "id": "core:item:quest_mark_fighter_t2",
+    "category": "quest",
+    "sellPrice": 0
+  },
+  {
+    "id": "core:item:quest_mark_mystic_t2",
+    "category": "quest",
+    "sellPrice": 0
+  },
+  {
+    "id": "core:item:quest_mimir_elixir_shard",
+    "category": "quest",
+    "sellPrice": 0
+  }
+]

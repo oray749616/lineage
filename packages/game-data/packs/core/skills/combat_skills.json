@@ -4975,6 +4975,398 @@
     ]
   },
   {
+    "id": "core:cskill:monster_battle_howl",
+    "kind": "buff",
+    "requiresShield": false,
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "cooldownMs": 24000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "statusId": "core:status:might_rank_1",
+            "target": "self",
+            "chance": 1,
+            "durationMs": 20000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 9,
+        "cooldownMs": 24000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "statusId": "core:status:might_rank_2",
+            "target": "self",
+            "chance": 1,
+            "durationMs": 20000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:monster_curse_weaken",
+    "kind": "active",
+    "requiresShield": false,
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "cooldownMs": 14000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "statusId": "core:status:weaken_attack_rank_1",
+            "target": "enemy",
+            "chance": 0.65,
+            "durationMs": 12000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 10,
+        "cooldownMs": 14000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "statusId": "core:status:weaken_attack_rank_3",
+            "target": "enemy",
+            "chance": 0.7,
+            "durationMs": 12000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:monster_heavy_smash",
+    "kind": "active",
+    "requiresShield": false,
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "cooldownMs": 6000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 4,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 10,
+        "cooldownMs": 6000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 8,
+            "ratio": 1.24
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 14,
+        "cooldownMs": 6000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 14,
+            "ratio": 1.3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:monster_magic_bolt",
+    "kind": "active",
+    "requiresShield": false,
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "cooldownMs": 4500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 3,
+            "ratio": 1.1
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 10,
+        "cooldownMs": 4500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 7,
+            "ratio": 1.18
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 14,
+        "cooldownMs": 4500,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "magic",
+            "scalingStat": "mAtk",
+            "power": 12,
+            "ratio": 1.25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:monster_rending_claw",
+    "kind": "active",
+    "requiresShield": false,
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 0,
+            "ratio": 1
+          },
+          {
+            "type": "APPLY_STATUS",
+            "statusId": "core:status:bleed_rank_1",
+            "target": "enemy",
+            "chance": 0.65,
+            "durationMs": 10000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 9,
+        "cooldownMs": 9000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 0,
+            "ratio": 1
+          },
+          {
+            "type": "APPLY_STATUS",
+            "statusId": "core:status:bleed_rank_2",
+            "target": "enemy",
+            "chance": 0.7,
+            "durationMs": 10000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:monster_stone_shell",
+    "kind": "buff",
+    "requiresShield": false,
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "cooldownMs": 24000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "statusId": "core:status:physical_guard_rank_1",
+            "target": "self",
+            "chance": 1,
+            "durationMs": 20000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 9,
+        "cooldownMs": 24000,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "statusId": "core:status:physical_guard_rank_2",
+            "target": "self",
+            "chance": 1,
+            "durationMs": 20000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:monster_strike",
+    "kind": "active",
+    "requiresShield": false,
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 0,
+        "cooldownMs": 0,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 0,
+            "ratio": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:monster_stun_slam",
+    "kind": "active",
+    "requiresShield": false,
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 6,
+        "cooldownMs": 11000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 0,
+            "ratio": 1
+          },
+          {
+            "type": "APPLY_STATUS",
+            "statusId": "core:status:stun",
+            "target": "enemy",
+            "chance": 0.45,
+            "durationMs": 2000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 10,
+        "cooldownMs": 11000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 0,
+            "ratio": 1
+          },
+          {
+            "type": "APPLY_STATUS",
+            "statusId": "core:status:stun",
+            "target": "enemy",
+            "chance": 0.55,
+            "durationMs": 2400
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "core:cskill:monster_venom_bite",
+    "kind": "active",
+    "requiresShield": false,
+    "levels": [
+      {
+        "level": 1,
+        "mpCost": 5,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 0,
+            "ratio": 1
+          },
+          {
+            "type": "APPLY_STATUS",
+            "statusId": "core:status:poison_rank_1",
+            "target": "enemy",
+            "chance": 0.65,
+            "durationMs": 10000
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "mpCost": 8,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 0,
+            "ratio": 1
+          },
+          {
+            "type": "APPLY_STATUS",
+            "statusId": "core:status:poison_rank_2",
+            "target": "enemy",
+            "chance": 0.7,
+            "durationMs": 12000
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "mpCost": 12,
+        "cooldownMs": 8000,
+        "effects": [
+          {
+            "type": "DEAL_DAMAGE",
+            "damageType": "physical",
+            "scalingStat": "pAtk",
+            "power": 0,
+            "ratio": 1
+          },
+          {
+            "type": "APPLY_STATUS",
+            "statusId": "core:status:poison_rank_3",
+            "target": "enemy",
+            "chance": 0.75,
+            "durationMs": 12000
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "core:cskill:mortal_blow",
     "kind": "active",
     "requiredWeaponTypes": [

@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "id": "core:zone:talking_island",
+    "recommendedLevel": 1
+  },
+  {
+    "id": "core:zone:elven_forest",
+    "recommendedLevel": 1
+  },
+  {
+    "id": "core:zone:dark_forest",
+    "recommendedLevel": 1
+  },
+  {
+    "id": "core:zone:dwarven_mines",
+    "recommendedLevel": 1
+  },
+  {
+    "id": "core:zone:gludio_territory",
+    "recommendedLevel": 10
+  },
+  {
+    "id": "core:zone:ruins_of_agony",
+    "recommendedLevel": 15
+  },
+  {
+    "id": "core:zone:dion_hills",
+    "recommendedLevel": 21
+  },
+  {
+    "id": "core:zone:execution_grounds",
+    "recommendedLevel": 28
+  },
+  {
+    "id": "core:zone:cruma_marshlands",
+    "recommendedLevel": 33
+  },
+  {
+    "id": "core:zone:cruma_tower_outskirts",
+    "recommendedLevel": 38
+  }
+]

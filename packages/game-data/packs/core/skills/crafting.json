@@ -1,1 +1,706 @@
-[]
+[
+  {
+    "id": "core:recipe:bronze_ingot",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 1,
+    "baseIntervalMs": 2050,
+    "xpReward": 21,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:copper_ore",
+        "qty": 4
+      }
+    ],
+    "outputItemId": "core:item:bronze_ingot",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:crafted_leather",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 4,
+    "baseIntervalMs": 2200,
+    "xpReward": 30,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:animal_pelt",
+        "qty": 5
+      }
+    ],
+    "outputItemId": "core:item:crafted_leather",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:steel_ingot",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 10,
+    "baseIntervalMs": 2500,
+    "xpReward": 48,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:iron_ore",
+        "qty": 4
+      }
+    ],
+    "outputItemId": "core:item:steel_ingot",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:spirit_crystal",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 15,
+    "baseIntervalMs": 2750,
+    "xpReward": 63,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:soul_crystal_shard",
+        "qty": 3
+      }
+    ],
+    "outputItemId": "core:item:spirit_crystal",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:mithril_ingot",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 20,
+    "baseIntervalMs": 3000,
+    "xpReward": 78,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:silver_ore",
+        "qty": 5
+      }
+    ],
+    "outputItemId": "core:item:mithril_ingot",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:oriharukon_ingot",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 30,
+    "baseIntervalMs": 3500,
+    "xpReward": 108,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:oriharukon_ore",
+        "qty": 5
+      }
+    ],
+    "outputItemId": "core:item:oriharukon_ingot",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:soulshot_ng",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 1,
+    "baseIntervalMs": 2050,
+    "xpReward": 21,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:bronze_ingot",
+        "qty": 3
+      }
+    ],
+    "outputItemId": "core:item:soulshot_ng",
+    "outputQty": 25
+  },
+  {
+    "id": "core:recipe:spiritshot_ng",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 1,
+    "baseIntervalMs": 2050,
+    "xpReward": 21,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:bronze_ingot",
+        "qty": 3
+      },
+      {
+        "itemId": "core:item:beast_bone",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:spiritshot_ng",
+    "outputQty": 25
+  },
+  {
+    "id": "core:recipe:soulshot_d",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 20,
+    "baseIntervalMs": 3000,
+    "xpReward": 78,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:steel_ingot",
+        "qty": 3
+      }
+    ],
+    "outputItemId": "core:item:soulshot_d",
+    "outputQty": 30
+  },
+  {
+    "id": "core:recipe:spiritshot_d",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 20,
+    "baseIntervalMs": 3000,
+    "xpReward": 78,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:steel_ingot",
+        "qty": 3
+      },
+      {
+        "itemId": "core:item:spirit_crystal",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:spiritshot_d",
+    "outputQty": 30
+  },
+  {
+    "id": "core:recipe:soulshot_c",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 40,
+    "baseIntervalMs": 4000,
+    "xpReward": 138,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:oriharukon_ingot",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:soulshot_c",
+    "outputQty": 40
+  },
+  {
+    "id": "core:recipe:spiritshot_c",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 40,
+    "baseIntervalMs": 4000,
+    "xpReward": 138,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:oriharukon_ingot",
+        "qty": 1
+      },
+      {
+        "itemId": "core:item:spirit_crystal",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:spiritshot_c",
+    "outputQty": 40
+  },
+  {
+    "id": "core:recipe:short_sword",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 1,
+    "baseIntervalMs": 2050,
+    "xpReward": 21,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:bronze_ingot",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "core:item:short_sword",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:bronze_kite_shield",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 3,
+    "baseIntervalMs": 2150,
+    "xpReward": 27,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:bronze_ingot",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "core:item:bronze_kite_shield",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:bronze_breastplate",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 5,
+    "baseIntervalMs": 2250,
+    "xpReward": 33,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:bronze_ingot",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "core:item:bronze_breastplate",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:leather_tunic",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 6,
+    "baseIntervalMs": 2300,
+    "xpReward": 36,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:crafted_leather",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "core:item:leather_tunic",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:devotion_tunic",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 8,
+    "baseIntervalMs": 2400,
+    "xpReward": 42,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:spider_silk",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "core:item:devotion_tunic",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:bronze_ring",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 4,
+    "baseIntervalMs": 2200,
+    "xpReward": 30,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:bronze_ingot",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:bronze_ring",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:elven_long_sword",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 20,
+    "baseIntervalMs": 3000,
+    "xpReward": 78,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:mithril_ingot",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "core:item:elven_long_sword",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:mithril_breastplate",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 20,
+    "baseIntervalMs": 3000,
+    "xpReward": 78,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:mithril_ingot",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "core:item:mithril_breastplate",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:mithril_kite_shield",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 20,
+    "baseIntervalMs": 3000,
+    "xpReward": 78,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:mithril_ingot",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:mithril_kite_shield",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:manticore_shirt",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 22,
+    "baseIntervalMs": 3100,
+    "xpReward": 84,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:crafted_leather",
+        "qty": 3
+      }
+    ],
+    "outputItemId": "core:item:manticore_shirt",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:knowledge_tunic",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 22,
+    "baseIntervalMs": 3100,
+    "xpReward": 84,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:spider_silk",
+        "qty": 3
+      }
+    ],
+    "outputItemId": "core:item:knowledge_tunic",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:elven_ring",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 24,
+    "baseIntervalMs": 3200,
+    "xpReward": 90,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:mithril_ingot",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:elven_ring",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:stormbringer",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 40,
+    "baseIntervalMs": 4000,
+    "xpReward": 138,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:oriharukon_ingot",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "core:item:stormbringer",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:composite_armor",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 40,
+    "baseIntervalMs": 4000,
+    "xpReward": 138,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:oriharukon_ingot",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "core:item:composite_armor",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:composite_shield",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 40,
+    "baseIntervalMs": 4000,
+    "xpReward": 138,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:oriharukon_ingot",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:composite_shield",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:karmian_tunic",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 40,
+    "baseIntervalMs": 4000,
+    "xpReward": 138,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:spider_silk",
+        "qty": 7
+      }
+    ],
+    "outputItemId": "core:item:karmian_tunic",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:aquastone_ring",
+    "skillId": "core:skill:smithing",
+    "requiredLevel": 40,
+    "baseIntervalMs": 4000,
+    "xpReward": 138,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:spirit_crystal",
+        "qty": 3
+      }
+    ],
+    "outputItemId": "core:item:aquastone_ring",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:minor_hp_potion",
+    "skillId": "core:skill:alchemy",
+    "requiredLevel": 1,
+    "baseIntervalMs": 2050,
+    "xpReward": 21,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:healing_herb",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:minor_hp_potion",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:minor_mp_potion",
+    "skillId": "core:skill:alchemy",
+    "requiredLevel": 5,
+    "baseIntervalMs": 2250,
+    "xpReward": 33,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:mana_leaf",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:minor_mp_potion",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:medium_hp_potion",
+    "skillId": "core:skill:alchemy",
+    "requiredLevel": 20,
+    "baseIntervalMs": 3000,
+    "xpReward": 78,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:healing_herb",
+        "qty": 2
+      },
+      {
+        "itemId": "core:item:silver_sage",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:medium_hp_potion",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:medium_mp_potion",
+    "skillId": "core:skill:alchemy",
+    "requiredLevel": 22,
+    "baseIntervalMs": 3100,
+    "xpReward": 84,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:mana_leaf",
+        "qty": 2
+      },
+      {
+        "itemId": "core:item:silver_sage",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:medium_mp_potion",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:greater_hp_potion",
+    "skillId": "core:skill:alchemy",
+    "requiredLevel": 32,
+    "baseIntervalMs": 3600,
+    "xpReward": 114,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:healing_herb",
+        "qty": 3
+      },
+      {
+        "itemId": "core:item:moonlight_lotus",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:greater_hp_potion",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:greater_mp_potion",
+    "skillId": "core:skill:alchemy",
+    "requiredLevel": 35,
+    "baseIntervalMs": 3750,
+    "xpReward": 123,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:mana_leaf",
+        "qty": 3
+      },
+      {
+        "itemId": "core:item:moonlight_lotus",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:greater_mp_potion",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:antidote_potion",
+    "skillId": "core:skill:alchemy",
+    "requiredLevel": 8,
+    "baseIntervalMs": 2400,
+    "xpReward": 42,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:healing_herb",
+        "qty": 2
+      },
+      {
+        "itemId": "core:item:mana_leaf",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:antidote_potion",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:purifying_elixir",
+    "skillId": "core:skill:alchemy",
+    "requiredLevel": 26,
+    "baseIntervalMs": 3300,
+    "xpReward": 96,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:silver_sage",
+        "qty": 1
+      },
+      {
+        "itemId": "core:item:healing_herb",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "core:item:purifying_elixir",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:haste_potion",
+    "skillId": "core:skill:alchemy",
+    "requiredLevel": 14,
+    "baseIntervalMs": 2700,
+    "xpReward": 60,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:mana_leaf",
+        "qty": 2
+      },
+      {
+        "itemId": "core:item:healing_herb",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:haste_potion",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:acumen_potion",
+    "skillId": "core:skill:alchemy",
+    "requiredLevel": 16,
+    "baseIntervalMs": 2800,
+    "xpReward": 66,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:mana_leaf",
+        "qty": 3
+      }
+    ],
+    "outputItemId": "core:item:acumen_potion",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:valor_elixir",
+    "skillId": "core:skill:alchemy",
+    "requiredLevel": 30,
+    "baseIntervalMs": 3500,
+    "xpReward": 108,
+    "goldCost": 0,
+    "inputs": [
+      {
+        "itemId": "core:item:moonlight_lotus",
+        "qty": 1
+      },
+      {
+        "itemId": "core:item:silver_sage",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "core:item:valor_elixir",
+    "outputQty": 1
+  },
+  {
+    "id": "core:recipe:lotus_mana_distillate",
+    "skillId": "core:skill:alchemy",
+    "requiredLevel": 40,
+    "baseIntervalMs": 4200,
+    "xpReward": 180,
+    "inputs": [
+      {
+        "itemId": "core:item:lotus_essence",
+        "qty": 1
+      },
+      {
+        "itemId": "core:item:mana_leaf",
+        "qty": 4
+      }
+    ],
+    "outputItemId": "core:item:greater_mp_potion",
+    "outputQty": 2,
+    "goldCost": 0
+  }
+]

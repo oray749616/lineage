@@ -1,5 +1,49 @@
 {
   "entities": {
+    "core:action:gather_healing_herb": {
+      "name": "采集疗伤草",
+      "desc": "在精灵森林采集疗伤草，每次获得 1 份。"
+    },
+    "core:action:gather_lotus_essence": {
+      "name": "采集月莲精华",
+      "desc": "在克鲁玛沼泽采集月莲精华，每次获得 1 份。"
+    },
+    "core:action:gather_mana_leaf": {
+      "name": "采集魔力叶",
+      "desc": "在黑暗森林采集魔力叶，每次获得 1 份。"
+    },
+    "core:action:gather_moonlight_lotus": {
+      "name": "采集月光莲",
+      "desc": "在克鲁玛沼泽采集月光莲，每次获得 1 份。"
+    },
+    "core:action:gather_silver_sage": {
+      "name": "采集银叶鼠尾草",
+      "desc": "在狄恩丘陵采集银叶鼠尾草，每次获得 1 份。"
+    },
+    "core:action:mine_copper_ore": {
+      "name": "开采铜矿石",
+      "desc": "在矮人矿山外围开采铜矿石，每次获得 1 份。"
+    },
+    "core:action:mine_iron_ore": {
+      "name": "开采铁矿石",
+      "desc": "在古鲁丁领地开采铁矿石，每次获得 1 份。"
+    },
+    "core:action:mine_oriharukon_ore": {
+      "name": "开采奥里哈鲁根矿石",
+      "desc": "在克鲁玛高塔外围开采奥里哈鲁根矿石，每次获得 1 份。"
+    },
+    "core:action:mine_silver_ore": {
+      "name": "开采银矿石",
+      "desc": "在狄恩丘陵开采银矿石，每次获得 1 份。"
+    },
+    "core:action:mine_soul_shard": {
+      "name": "开采灵魂原晶",
+      "desc": "在悲伤废墟开采灵魂原晶，每次获得 1 份。"
+    },
+    "core:action:mine_tower_vein": {
+      "name": "开采高塔富矿脉",
+      "desc": "在克鲁玛高塔外围开采奥里哈鲁根矿石，每次获得 2 份。"
+    },
     "core:cert:master_attack": {
       "name": "副职-攻击专家",
       "desc": "增加物理攻击力。"
@@ -252,6 +296,42 @@
       "name": "精神燃烧",
       "desc": "对敌人造成魔法伤害。"
     },
+    "core:cskill:monster_battle_howl": {
+      "name": "战斗咆声",
+      "desc": "发出战吼，暂时提高自身物理攻击力。"
+    },
+    "core:cskill:monster_curse_weaken": {
+      "name": "衰弱之咒",
+      "desc": "诅咒敌人，有几率降低其物理攻击力。"
+    },
+    "core:cskill:monster_heavy_smash": {
+      "name": "猛力重击",
+      "desc": "集中力量重击，造成物理伤害。"
+    },
+    "core:cskill:monster_magic_bolt": {
+      "name": "魔力飞弹",
+      "desc": "投出一束魔力，对敌人造成魔法伤害。"
+    },
+    "core:cskill:monster_rending_claw": {
+      "name": "撕裂",
+      "desc": "划破敌人的护甲，有几率使目标流血。"
+    },
+    "core:cskill:monster_stone_shell": {
+      "name": "岩石外壳",
+      "desc": "凝聚岩层保护自身，暂时提高物理防御力。"
+    },
+    "core:cskill:monster_strike": {
+      "name": "野性攻击",
+      "desc": "以利齿、爪牙或手中兵器进行普通物理攻击。"
+    },
+    "core:cskill:monster_stun_slam": {
+      "name": "震荡冲击",
+      "desc": "发起猛烈撞击，有几率令敌人眩晕。"
+    },
+    "core:cskill:monster_venom_bite": {
+      "name": "毒袭",
+      "desc": "以毒素侵袭目标，造成物理伤害并有几率使其中毒。"
+    },
     "core:cskill:mortal_blow": {
       "name": "致命爆破",
       "desc": "用匕首重击敌人的要害。"
@@ -403,6 +483,522 @@
     "core:cskill:wind_strike": {
       "name": "狂风之击",
       "desc": "聚拢气流冲击单个敌人，造成魔法伤害。"
+    },
+    "core:item:acumen_potion": {
+      "name": "灵思药水",
+      "desc": "施法速度提高 15%，持续一分钟。"
+    },
+    "core:item:animal_pelt": {
+      "name": "动物毛皮",
+      "desc": "可鞣制成皮革的狩猎所得。"
+    },
+    "core:item:antidote_potion": {
+      "name": "净化药水",
+      "desc": "解除一项可净化的异常状态。"
+    },
+    "core:item:apprentice_staff": {
+      "name": "学徒法杖",
+      "desc": "NG级法杖。杖身能凝聚魔力。"
+    },
+    "core:item:aquastone_ring": {
+      "name": "水石戒指",
+      "desc": "C级饰品，用于抵御魔法伤害。"
+    },
+    "core:item:bastard_dual_swords": {
+      "name": "长刃双剑",
+      "desc": "D级双刀。须同时占用双手。"
+    },
+    "core:item:beast_bone": {
+      "name": "兽骨",
+      "desc": "来自野兽的坚硬骨材。"
+    },
+    "core:item:berserker_blade": {
+      "name": "狂战士大剑",
+      "desc": "C级双手剑。须同时占用双手。"
+    },
+    "core:item:bone_necklace": {
+      "name": "白骨项链",
+      "desc": "NG级饰品，用于抵御魔法伤害。"
+    },
+    "core:item:broadsword_2h": {
+      "name": "阔刃大剑",
+      "desc": "NG级双手剑。须同时占用双手。"
+    },
+    "core:item:bronze_boots": {
+      "name": "青铜靴",
+      "desc": "青铜重甲的一件靴。"
+    },
+    "core:item:bronze_breastplate": {
+      "name": "青铜胸甲",
+      "desc": "青铜重甲的一件胸甲。"
+    },
+    "core:item:bronze_gaiters": {
+      "name": "青铜胫甲",
+      "desc": "青铜重甲的一件胫甲。"
+    },
+    "core:item:bronze_helmet": {
+      "name": "青铜头盔",
+      "desc": "青铜重甲的一件头盔。"
+    },
+    "core:item:bronze_ingot": {
+      "name": "青铜锭",
+      "desc": "矮人工匠锻打入门兵器所用的锭材。"
+    },
+    "core:item:bronze_kite_shield": {
+      "name": "青铜盾",
+      "desc": "青铜重甲的配套盾牌，可与单手武器同用。"
+    },
+    "core:item:bronze_ring": {
+      "name": "青铜戒指",
+      "desc": "NG级饰品，用于抵御魔法伤害。"
+    },
+    "core:item:chakram": {
+      "name": "飞轮拳刃",
+      "desc": "C级拳套。须同时占用双手。"
+    },
+    "core:item:claymore": {
+      "name": "巨刃剑",
+      "desc": "D级双手剑。须同时占用双手。"
+    },
+    "core:item:composite_armor": {
+      "name": "复合铠甲",
+      "desc": "复合重甲的一件铠甲。连体构造，同时覆盖躯干与双腿。"
+    },
+    "core:item:composite_boots": {
+      "name": "复合靴",
+      "desc": "复合重甲的一件靴。"
+    },
+    "core:item:composite_gloves": {
+      "name": "复合手套",
+      "desc": "复合重甲的一件手套。"
+    },
+    "core:item:composite_helmet": {
+      "name": "复合头盔",
+      "desc": "复合重甲的一件头盔。"
+    },
+    "core:item:composite_shield": {
+      "name": "复合盾",
+      "desc": "复合重甲的配套盾牌，可与单手武器同用。"
+    },
+    "core:item:copper_ore": {
+      "name": "铜矿石",
+      "desc": "矮人矿山出产的赤铜矿石。"
+    },
+    "core:item:coral_earring": {
+      "name": "珊瑚耳环",
+      "desc": "NG级饰品，用于抵御魔法伤害。"
+    },
+    "core:item:crafted_leather": {
+      "name": "精制皮革",
+      "desc": "鞣制后可用于制作护具的皮革。"
+    },
+    "core:item:crystal_dagger": {
+      "name": "水晶匕首",
+      "desc": "C级匕首。可搭配盾牌。"
+    },
+    "core:item:devotion_circlet": {
+      "name": "奉献头冠",
+      "desc": "奉献法袍的一件头冠。"
+    },
+    "core:item:devotion_gloves": {
+      "name": "奉献手套",
+      "desc": "奉献法袍的一件手套。"
+    },
+    "core:item:devotion_hose": {
+      "name": "奉献长袜",
+      "desc": "奉献法袍的一件长袜。"
+    },
+    "core:item:devotion_tunic": {
+      "name": "奉献上衣",
+      "desc": "奉献法袍的一件上衣。"
+    },
+    "core:item:dwarven_war_hammer": {
+      "name": "矮人战锤",
+      "desc": "C级双手钝器。须同时占用双手。"
+    },
+    "core:item:elven_bow": {
+      "name": "精灵弓",
+      "desc": "D级弓。须同时占用双手。"
+    },
+    "core:item:elven_earring": {
+      "name": "精灵耳环",
+      "desc": "D级饰品，用于抵御魔法伤害。"
+    },
+    "core:item:elven_long_sword": {
+      "name": "精灵长剑",
+      "desc": "D级单手剑。可搭配盾牌。"
+    },
+    "core:item:elven_necklace": {
+      "name": "精灵项链",
+      "desc": "D级饰品，用于抵御魔法伤害。"
+    },
+    "core:item:elven_ring": {
+      "name": "精灵戒指",
+      "desc": "D级饰品，用于抵御魔法伤害。"
+    },
+    "core:item:eminence_bow": {
+      "name": "卓越弓",
+      "desc": "C级弓。须同时占用双手。"
+    },
+    "core:item:glaive": {
+      "name": "战戟",
+      "desc": "D级长枪。须同时占用双手。"
+    },
+    "core:item:golem_core": {
+      "name": "高仑核心",
+      "desc": "石偶胸腔内残留的晶核。"
+    },
+    "core:item:greater_hp_potion": {
+      "name": "高级生命药水",
+      "desc": "饮用后恢复 260 点生命值。"
+    },
+    "core:item:greater_mp_potion": {
+      "name": "高级魔力药水",
+      "desc": "饮用后恢复 130 点法力值。"
+    },
+    "core:item:haste_potion": {
+      "name": "疾风药水",
+      "desc": "攻击速度提高 12%，持续一分钟。"
+    },
+    "core:item:healing_herb": {
+      "name": "疗伤草",
+      "desc": "精灵森林里可用来配制生命药水的草药。"
+    },
+    "core:item:heavy_mallet": {
+      "name": "重木槌",
+      "desc": "NG级双手钝器。须同时占用双手。"
+    },
+    "core:item:homunkulus_staff": {
+      "name": "贤者法杖",
+      "desc": "C级法杖。杖身能凝聚魔力。"
+    },
+    "core:item:hunting_bow": {
+      "name": "猎弓",
+      "desc": "NG级弓。须同时占用双手。"
+    },
+    "core:item:iron_dagger": {
+      "name": "铁匕首",
+      "desc": "NG级匕首。可搭配盾牌。"
+    },
+    "core:item:iron_ore": {
+      "name": "铁矿石",
+      "desc": "古鲁丁矿脉中的铁矿石。"
+    },
+    "core:item:karmian_boots": {
+      "name": "卡勒米安靴",
+      "desc": "卡勒米安法袍的一件靴。"
+    },
+    "core:item:karmian_circlet": {
+      "name": "卡勒米安头冠",
+      "desc": "卡勒米安法袍的一件头冠。"
+    },
+    "core:item:karmian_gloves": {
+      "name": "卡勒米安手套",
+      "desc": "卡勒米安法袍的一件手套。"
+    },
+    "core:item:karmian_hose": {
+      "name": "卡勒米安长袜",
+      "desc": "卡勒米安法袍的一件长袜。"
+    },
+    "core:item:karmian_tunic": {
+      "name": "卡勒米安上衣",
+      "desc": "卡勒米安法袍的一件上衣。"
+    },
+    "core:item:katana_dual_swords": {
+      "name": "武士双刀",
+      "desc": "C级双刀。须同时占用双手。"
+    },
+    "core:item:knowledge_boots": {
+      "name": "知识靴",
+      "desc": "知识法袍的一件靴。"
+    },
+    "core:item:knowledge_circlet": {
+      "name": "知识头冠",
+      "desc": "知识法袍的一件头冠。"
+    },
+    "core:item:knowledge_gloves": {
+      "name": "知识手套",
+      "desc": "知识法袍的一件手套。"
+    },
+    "core:item:knowledge_hose": {
+      "name": "知识长袜",
+      "desc": "知识法袍的一件长袜。"
+    },
+    "core:item:knowledge_tunic": {
+      "name": "知识上衣",
+      "desc": "知识法袍的一件上衣。"
+    },
+    "core:item:leather_boots": {
+      "name": "硬皮靴",
+      "desc": "硬皮轻甲的一件靴。"
+    },
+    "core:item:leather_cestus": {
+      "name": "皮拳套",
+      "desc": "NG级拳套。须同时占用双手。"
+    },
+    "core:item:leather_gloves": {
+      "name": "硬皮手套",
+      "desc": "硬皮轻甲的一件手套。"
+    },
+    "core:item:leather_leggings": {
+      "name": "硬皮护腿",
+      "desc": "硬皮轻甲的一件护腿。"
+    },
+    "core:item:leather_tunic": {
+      "name": "硬皮上衣",
+      "desc": "硬皮轻甲的一件上衣。"
+    },
+    "core:item:lotus_essence": {
+      "name": "月莲精华",
+      "desc": "采药师从成熟月光莲花心收集的浓缩精华。"
+    },
+    "core:item:mana_leaf": {
+      "name": "魔力叶",
+      "desc": "黑暗森林里蕴藏魔力的草叶。"
+    },
+    "core:item:manticore_boots": {
+      "name": "蝎尾狮靴",
+      "desc": "蝎尾狮轻甲的一件靴。"
+    },
+    "core:item:manticore_gaiters": {
+      "name": "蝎尾狮胫甲",
+      "desc": "蝎尾狮轻甲的一件胫甲。"
+    },
+    "core:item:manticore_gloves": {
+      "name": "蝎尾狮手套",
+      "desc": "蝎尾狮轻甲的一件手套。"
+    },
+    "core:item:manticore_helm": {
+      "name": "蝎尾狮皮盔",
+      "desc": "蝎尾狮轻甲的一件皮盔。"
+    },
+    "core:item:manticore_shirt": {
+      "name": "蝎尾狮皮甲",
+      "desc": "蝎尾狮轻甲的一件皮甲。"
+    },
+    "core:item:medium_hp_potion": {
+      "name": "中级生命药水",
+      "desc": "饮用后恢复 120 点生命值。"
+    },
+    "core:item:medium_mp_potion": {
+      "name": "中级魔力药水",
+      "desc": "饮用后恢复 65 点法力值。"
+    },
+    "core:item:minor_hp_potion": {
+      "name": "初级生命药水",
+      "desc": "饮用后恢复 45 点生命值。"
+    },
+    "core:item:minor_mp_potion": {
+      "name": "初级魔力药水",
+      "desc": "饮用后恢复 28 点法力值。"
+    },
+    "core:item:mithril_boots": {
+      "name": "米索莉靴",
+      "desc": "米索莉重甲的一件靴。"
+    },
+    "core:item:mithril_breastplate": {
+      "name": "米索莉胸甲",
+      "desc": "米索莉重甲的一件胸甲。"
+    },
+    "core:item:mithril_dagger": {
+      "name": "米索莉匕首",
+      "desc": "D级匕首。可搭配盾牌。"
+    },
+    "core:item:mithril_gaiters": {
+      "name": "米索莉胫甲",
+      "desc": "米索莉重甲的一件胫甲。"
+    },
+    "core:item:mithril_gauntlets": {
+      "name": "米索莉臂甲",
+      "desc": "米索莉重甲的一件臂甲。"
+    },
+    "core:item:mithril_helmet": {
+      "name": "米索莉头盔",
+      "desc": "米索莉重甲的一件头盔。"
+    },
+    "core:item:mithril_ingot": {
+      "name": "米索莉锭",
+      "desc": "精灵工坊常用的银白色锭材。"
+    },
+    "core:item:mithril_kite_shield": {
+      "name": "米索莉盾",
+      "desc": "米索莉重甲的配套盾牌，可与单手武器同用。"
+    },
+    "core:item:moonlight_lotus": {
+      "name": "月光莲",
+      "desc": "在克鲁玛沼泽开放的珍贵药材。"
+    },
+    "core:item:morning_star": {
+      "name": "晨星锤",
+      "desc": "D级单手钝器。可搭配盾牌。"
+    },
+    "core:item:nassen_earring": {
+      "name": "纳森耳环",
+      "desc": "C级饰品，用于抵御魔法伤害。"
+    },
+    "core:item:orc_amulet": {
+      "name": "兽人护符",
+      "desc": "兽人部族的雕纹饰物。"
+    },
+    "core:item:orcish_poleaxe": {
+      "name": "兽人长柄斧",
+      "desc": "C级长枪。须同时占用双手。"
+    },
+    "core:item:oriharukon_ingot": {
+      "name": "奥里哈鲁根锭",
+      "desc": "流动着金色光泽的高阶锭材。"
+    },
+    "core:item:oriharukon_ore": {
+      "name": "奥里哈鲁根矿石",
+      "desc": "高塔石基附近的稀有矿石。"
+    },
+    "core:item:plated_leather_armor": {
+      "name": "金属板皮铠甲",
+      "desc": "金属板皮轻甲的一件铠甲。"
+    },
+    "core:item:plated_leather_boots": {
+      "name": "金属板皮靴",
+      "desc": "金属板皮轻甲的一件靴。"
+    },
+    "core:item:plated_leather_gaiters": {
+      "name": "金属板皮胫甲",
+      "desc": "金属板皮轻甲的一件胫甲。"
+    },
+    "core:item:plated_leather_gloves": {
+      "name": "金属板皮手套",
+      "desc": "金属板皮轻甲的一件手套。"
+    },
+    "core:item:plated_leather_helm": {
+      "name": "金属板皮皮盔",
+      "desc": "金属板皮轻甲的一件皮盔。"
+    },
+    "core:item:purifying_elixir": {
+      "name": "纯净灵药",
+      "desc": "最多解除两项可净化的异常状态，并恢复少量生命值。"
+    },
+    "core:item:quest_mark_dwarf_craft": {
+      "name": "工坊印记",
+      "desc": "试炼中收取的工坊印记，可作为交付凭证。"
+    },
+    "core:item:quest_mark_fighter_t1": {
+      "name": "勇气徽记",
+      "desc": "试炼中收取的勇气徽记，可作为交付凭证。"
+    },
+    "core:item:quest_mark_fighter_t2": {
+      "name": "征战勋记",
+      "desc": "试炼中收取的征战勋记，可作为交付凭证。"
+    },
+    "core:item:quest_mark_mystic_t1": {
+      "name": "灵识徽记",
+      "desc": "试炼中收取的灵识徽记，可作为交付凭证。"
+    },
+    "core:item:quest_mark_mystic_t2": {
+      "name": "奥术勋记",
+      "desc": "试炼中收取的奥术勋记，可作为交付凭证。"
+    },
+    "core:item:quest_mimir_elixir_shard": {
+      "name": "米密尔灵药碎片",
+      "desc": "试炼中收取的米密尔灵药碎片，可作为交付凭证。"
+    },
+    "core:item:sealed_necklace": {
+      "name": "封印项链",
+      "desc": "C级饰品，用于抵御魔法伤害。"
+    },
+    "core:item:short_spear": {
+      "name": "短矛",
+      "desc": "NG级长枪。须同时占用双手。"
+    },
+    "core:item:short_sword": {
+      "name": "短剑",
+      "desc": "NG级单手剑。可搭配盾牌。"
+    },
+    "core:item:silver_ore": {
+      "name": "银矿石",
+      "desc": "狄恩丘陵的含银矿石。"
+    },
+    "core:item:silver_sage": {
+      "name": "银叶鼠尾草",
+      "desc": "狄恩丘陵的炼金药草。"
+    },
+    "core:item:soul_crystal_shard": {
+      "name": "灵魂原晶",
+      "desc": "悲伤废墟地下的结晶碎片。"
+    },
+    "core:item:soulshot_c": {
+      "name": "C级灵魂弹",
+      "desc": "配合同品级武器，加强物理攻击的伤害。"
+    },
+    "core:item:soulshot_d": {
+      "name": "D级灵魂弹",
+      "desc": "配合同品级武器，加强物理攻击的伤害。"
+    },
+    "core:item:soulshot_ng": {
+      "name": "NG级灵魂弹",
+      "desc": "配合同品级武器，加强物理攻击的伤害。"
+    },
+    "core:item:spider_silk": {
+      "name": "蛛丝",
+      "desc": "猎获蜘蛛后收取的韧丝。"
+    },
+    "core:item:spiked_knuckles": {
+      "name": "尖刺指虎",
+      "desc": "D级拳套。须同时占用双手。"
+    },
+    "core:item:spirit_crystal": {
+      "name": "灵力结晶",
+      "desc": "以原晶精炼出的半透明晶体。"
+    },
+    "core:item:spiritshot_c": {
+      "name": "C级祝福魔灵弹",
+      "desc": "配合同品级武器，加强魔法伤害，并加快法术读条。"
+    },
+    "core:item:spiritshot_d": {
+      "name": "D级祝福魔灵弹",
+      "desc": "配合同品级武器，加强魔法伤害，并加快法术读条。"
+    },
+    "core:item:spiritshot_ng": {
+      "name": "NG级祝福魔灵弹",
+      "desc": "配合同品级武器，加强魔法伤害，并加快法术读条。"
+    },
+    "core:item:squire_dual_swords": {
+      "name": "侍从双剑",
+      "desc": "NG级双刀。须同时占用双手。"
+    },
+    "core:item:staff_of_life": {
+      "name": "生命之杖",
+      "desc": "D级法杖。杖身能凝聚魔力。"
+    },
+    "core:item:stakato_chitin": {
+      "name": "司塔卡拓甲壳",
+      "desc": "司塔卡拓身上剥落的硬质甲片。"
+    },
+    "core:item:steel_ingot": {
+      "name": "钢锭",
+      "desc": "经熔炼获得的坚韧钢材。"
+    },
+    "core:item:stormbringer": {
+      "name": "暴风之剑",
+      "desc": "C级单手剑。可搭配盾牌。"
+    },
+    "core:item:titan_hammer": {
+      "name": "泰坦之锤",
+      "desc": "D级双手钝器。须同时占用双手。"
+    },
+    "core:item:undead_essence": {
+      "name": "亡灵精华",
+      "desc": "亡灵消散后留下的幽冷残渣。"
+    },
+    "core:item:valor_elixir": {
+      "name": "勇武药剂",
+      "desc": "物理和魔法攻击力提高 10%，持续一分钟。"
+    },
+    "core:item:war_axe": {
+      "name": "战斧",
+      "desc": "C级单手钝器。可搭配盾牌。"
+    },
+    "core:item:wooden_club": {
+      "name": "木棒",
+      "desc": "NG级单手钝器。可搭配盾牌。"
     },
     "core:job:abyss_walker": {
       "name": "深渊行者",
@@ -708,6 +1304,290 @@
       "name": "巫师",
       "desc": "擅长攻击魔法。专攻魔法武器和法袍，可施展强力攻击魔法。"
     },
+    "core:monster:balor_orc_fighter": {
+      "name": "贝尔勒兽人斗士",
+      "desc": "黑暗森林的野外怪物。会突然发起重击。"
+    },
+    "core:monster:black_wolf": {
+      "name": "黑毛野狼",
+      "desc": "黑暗森林的野外怪物。它的撕裂攻击可能导致流血。"
+    },
+    "core:monster:dark_stone_golem": {
+      "name": "黑暗石高仑",
+      "desc": "古鲁丁领地的野外怪物。能强化自身的岩石外壳。"
+    },
+    "core:monster:dead_seeker": {
+      "name": "死亡追踪者",
+      "desc": "处刑场的区域首领。能释放魔力飞弹。"
+    },
+    "core:monster:dion_grizzly": {
+      "name": "狄恩灰熊",
+      "desc": "狄恩丘陵的野外怪物。会突然发起重击。"
+    },
+    "core:monster:ghoul": {
+      "name": "食尸鬼",
+      "desc": "处刑场的野外怪物。当心它发动毒袭。"
+    },
+    "core:monster:giant_poison_spider": {
+      "name": "巨大毒蜘蛛",
+      "desc": "悲伤废墟的野外怪物。当心它发动毒袭。"
+    },
+    "core:monster:goblin_tomb_raider": {
+      "name": "盗墓哥布林",
+      "desc": "矮人矿山外围的野外怪物。会突然发起重击。"
+    },
+    "core:monster:gray_wolf": {
+      "name": "灰狼",
+      "desc": "说话之岛的野外怪物。以普通攻击迎敌。"
+    },
+    "core:monster:green_dryad": {
+      "name": "绿色树精",
+      "desc": "精灵森林的野外怪物。能释放魔力飞弹。"
+    },
+    "core:monster:gremlin": {
+      "name": "葛林",
+      "desc": "说话之岛的野外怪物。以普通攻击迎敌。"
+    },
+    "core:monster:iron_golem": {
+      "name": "钢铁高仑",
+      "desc": "克鲁玛高塔外围的野外怪物。能强化自身的岩石外壳。"
+    },
+    "core:monster:kaboo_orc": {
+      "name": "卡布兽人",
+      "desc": "精灵森林的野外怪物。会用战吼强化攻击。"
+    },
+    "core:monster:kasha_gray_wolf": {
+      "name": "卡沙灰狼",
+      "desc": "矮人矿山外围的野外怪物。它的撕裂攻击可能导致流血。"
+    },
+    "core:monster:keltir": {
+      "name": "尼比特狐狗",
+      "desc": "说话之岛的野外怪物。以普通攻击迎敌。"
+    },
+    "core:monster:langk_lizardman_warrior": {
+      "name": "朗克蜥蜴人战士",
+      "desc": "古鲁丁领地的区域首领。会突然发起重击。"
+    },
+    "core:monster:mandragora_sprout": {
+      "name": "曼陀罗草新芽",
+      "desc": "狄恩丘陵的野外怪物。当心它发动毒袭。"
+    },
+    "core:monster:marsh_spider": {
+      "name": "沼泽蜘蛛",
+      "desc": "克鲁玛沼泽的野外怪物。当心它发动毒袭。"
+    },
+    "core:monster:marsh_stakato_queen": {
+      "name": "沼泽司塔卡拓女王",
+      "desc": "克鲁玛沼泽的区域首领。当心它发动毒袭。"
+    },
+    "core:monster:marsh_stakato_soldier": {
+      "name": "沼泽司塔卡拓士兵",
+      "desc": "克鲁玛沼泽的野外怪物。它的撕裂攻击可能导致流血。"
+    },
+    "core:monster:marsh_stakato_worker": {
+      "name": "沼泽司塔卡拓工人",
+      "desc": "克鲁玛沼泽的野外怪物。当心它发动毒袭。"
+    },
+    "core:monster:marsh_zombie": {
+      "name": "沼泽僵尸",
+      "desc": "悲伤废墟的野外怪物。当心它发动毒袭。"
+    },
+    "core:monster:ol_mahum_officer": {
+      "name": "豺狼军官",
+      "desc": "狄恩丘陵的区域首领。会突然发起重击。"
+    },
+    "core:monster:ol_mahum_patrol": {
+      "name": "豺狼巡逻兵",
+      "desc": "狄恩丘陵的野外怪物。会突然发起重击。"
+    },
+    "core:monster:orc_fighter": {
+      "name": "兽人斗士",
+      "desc": "古鲁丁领地的野外怪物。会突然发起重击。"
+    },
+    "core:monster:porta": {
+      "name": "破塔",
+      "desc": "克鲁玛高塔外围的区域首领。能强化自身的岩石外壳。"
+    },
+    "core:monster:scavenger_gremlin": {
+      "name": "食腐葛林",
+      "desc": "矮人矿山外围的野外怪物。以普通攻击迎敌。"
+    },
+    "core:monster:skeleton_bowman": {
+      "name": "骷髅弓箭手",
+      "desc": "悲伤废墟的野外怪物。会突然发起重击。"
+    },
+    "core:monster:skeleton_tracker_leader": {
+      "name": "骷髅搜查兵队长",
+      "desc": "悲伤废墟的区域首领。它的撕裂攻击可能导致流血。"
+    },
+    "core:monster:specter": {
+      "name": "幽魂",
+      "desc": "处刑场的野外怪物。能释放魔力飞弹。"
+    },
+    "core:monster:strain": {
+      "name": "倦灵",
+      "desc": "处刑场的野外怪物。它的撕裂攻击可能导致流血。"
+    },
+    "core:monster:tashaba_lizardman_shaman": {
+      "name": "塔沙巴蜥蜴人咒术士",
+      "desc": "克鲁玛高塔外围的野外怪物。能释放魔力飞弹。"
+    },
+    "core:monster:werewolf": {
+      "name": "狼人",
+      "desc": "古鲁丁领地的野外怪物。它的撕裂攻击可能导致流血。"
+    },
+    "core:monster:young_brown_keltir": {
+      "name": "幼棕狐狗",
+      "desc": "精灵森林的野外怪物。以普通攻击迎敌。"
+    },
+    "core:monster:young_red_keltir": {
+      "name": "幼红狐狗",
+      "desc": "黑暗森林的野外怪物。以普通攻击迎敌。"
+    },
+    "core:quest:bounty_cruma_stakato": {
+      "name": "沼泽狩猎令",
+      "desc": "击败五只沼泽司塔卡拓士兵后领取赏金。此委托可重复接取。"
+    },
+    "core:quest:bounty_dion_mahum": {
+      "name": "丘陵警戒",
+      "desc": "击败五只豺狼巡逻兵后领取赏金。此委托可重复接取。"
+    },
+    "core:quest:bounty_execution_ghouls": {
+      "name": "清剿食尸鬼",
+      "desc": "击败五只食尸鬼后领取赏金。此委托可重复接取。"
+    },
+    "core:quest:bounty_gludio_orcs": {
+      "name": "商道的悬赏",
+      "desc": "击败五只兽人斗士后领取赏金。此委托可重复接取。"
+    },
+    "core:quest:bounty_ruins_undead": {
+      "name": "废墟除蛛",
+      "desc": "击败五只巨大毒蜘蛛后领取赏金。此委托可重复接取。"
+    },
+    "core:quest:bounty_starter_wilds": {
+      "name": "海岸巡猎",
+      "desc": "击败五只尼比特狐狗后领取赏金。此委托可重复接取。"
+    },
+    "core:quest:milestone_01_first_hunt": {
+      "name": "说话之岛的晨猎",
+      "desc": "替港口守卫驱赶三只尼比特狐狗。"
+    },
+    "core:quest:milestone_02_life_skills": {
+      "name": "矿山的第一炉火",
+      "desc": "在矮人矿山开采铜矿三次，冶炼一块青铜锭。"
+    },
+    "core:quest:milestone_03_gludio_armaments": {
+      "name": "古鲁丁的军备",
+      "desc": "打造一把短剑并留作随身兵器；已装备的短剑也可向守备队出示。"
+    },
+    "core:quest:milestone_04_gludio_boss": {
+      "name": "夺回商路",
+      "desc": "击败威胁商队的朗克蜥蜴人战士。"
+    },
+    "core:quest:milestone_05_dion_vanguard": {
+      "name": "狄恩的先遣队",
+      "desc": "在狄恩丘陵击败三名豺狼巡逻兵。"
+    },
+    "core:quest:milestone_06_execution_purge": {
+      "name": "处刑场的安魂曲",
+      "desc": "击败食尸鬼五次，再让死亡追踪者安息。"
+    },
+    "core:quest:milestone_07_cruma_expedition": {
+      "name": "高塔外的守门者",
+      "desc": "穿过沼泽击败司塔卡拓女王，再前往塔外挑战破塔。"
+    },
+    "core:quest:subclass_mimir_elixir": {
+      "name": "米密尔的灵药",
+      "desc": "击败破塔三次，集齐三份灵药碎片，并亲手炼制勇武药剂供仪式使用。"
+    },
+    "core:quest:transfer_t1_dark_elf_fighter": {
+      "name": "深渊之刃",
+      "desc": "接受黑暗战士导师的考验：击败狼人三次，带回两枚勇气徽记。"
+    },
+    "core:quest:transfer_t1_dark_elf_mystic": {
+      "name": "席琳的祷词",
+      "desc": "接受黑暗法师导师的考验：击败沼泽僵尸三次，带回两枚灵识徽记。"
+    },
+    "core:quest:transfer_t1_dwarven_fighter": {
+      "name": "熔炉前的考验",
+      "desc": "接受矮人战士导师的考验：击败黑暗石高仑三次，带回两枚工坊印记。"
+    },
+    "core:quest:transfer_t1_elven_fighter": {
+      "name": "银叶之誓",
+      "desc": "接受精灵战士导师的考验：击败骷髅弓箭手三次，带回两枚勇气徽记。"
+    },
+    "core:quest:transfer_t1_elven_mystic": {
+      "name": "母树的低语",
+      "desc": "接受精灵法师导师的考验：击败绿色树精三次，带回两枚灵识徽记。"
+    },
+    "core:quest:transfer_t1_human_fighter": {
+      "name": "护卫的誓言",
+      "desc": "接受人类战士导师的考验：击败兽人斗士三次，带回两枚勇气徽记。"
+    },
+    "core:quest:transfer_t1_human_mystic": {
+      "name": "神殿的烛火",
+      "desc": "接受人类法师导师的考验：击败沼泽僵尸三次，带回两枚灵识徽记。"
+    },
+    "core:quest:transfer_t2_artisan": {
+      "name": "大师的砧台",
+      "desc": "接受工匠导师的考验：击败钢铁高仑三次，带回两枚征战勋记。"
+    },
+    "core:quest:transfer_t2_assassin": {
+      "name": "暗影的见证",
+      "desc": "接受暗杀者导师的考验：击败食尸鬼三次，带回两枚征战勋记。"
+    },
+    "core:quest:transfer_t2_cleric": {
+      "name": "巡礼者的灯火",
+      "desc": "接受牧师导师的考验：击败沼泽蜘蛛三次，带回两枚奥术勋记。"
+    },
+    "core:quest:transfer_t2_dark_wizard": {
+      "name": "黑曜石祭坛",
+      "desc": "接受黑暗巫师导师的考验：击败塔沙巴蜥蜴人咒术士三次，带回两枚奥术勋记。"
+    },
+    "core:quest:transfer_t2_elven_knight": {
+      "name": "伊娃的守卫",
+      "desc": "接受精灵骑士导师的考验：击败沼泽司塔卡拓士兵三次，带回两枚征战勋记。"
+    },
+    "core:quest:transfer_t2_elven_scout": {
+      "name": "巡林者的追迹",
+      "desc": "接受精灵巡守导师的考验：击败食尸鬼三次，带回两枚征战勋记。"
+    },
+    "core:quest:transfer_t2_elven_wizard": {
+      "name": "水与风的共鸣",
+      "desc": "接受精灵巫师导师的考验：击败沼泽蜘蛛三次，带回两枚奥术勋记。"
+    },
+    "core:quest:transfer_t2_knight": {
+      "name": "守护者之盾",
+      "desc": "接受骑士导师的考验：击败钢铁高仑三次，带回两枚征战勋记。"
+    },
+    "core:quest:transfer_t2_oracle": {
+      "name": "湖畔的启示",
+      "desc": "接受神使导师的考验：击败沼泽司塔卡拓工人三次，带回两枚奥术勋记。"
+    },
+    "core:quest:transfer_t2_palus_knight": {
+      "name": "黑盾的印记",
+      "desc": "接受沼泽骑士导师的考验：击败钢铁高仑三次，带回两枚征战勋记。"
+    },
+    "core:quest:transfer_t2_rogue": {
+      "name": "无声的足迹",
+      "desc": "接受盗贼导师的考验：击败食尸鬼三次，带回两枚征战勋记。"
+    },
+    "core:quest:transfer_t2_scavenger": {
+      "name": "寻宝者的眼光",
+      "desc": "接受收集者导师的考验：击败沼泽司塔卡拓士兵三次，带回两枚征战勋记。"
+    },
+    "core:quest:transfer_t2_shillien_oracle": {
+      "name": "席琳的圣杯",
+      "desc": "接受席琳神使导师的考验：击败沼泽司塔卡拓工人三次，带回两枚奥术勋记。"
+    },
+    "core:quest:transfer_t2_warrior": {
+      "name": "斗士的决意",
+      "desc": "接受斗士导师的考验：击败沼泽司塔卡拓士兵三次，带回两枚征战勋记。"
+    },
+    "core:quest:transfer_t2_wizard": {
+      "name": "象牙塔的来信",
+      "desc": "接受巫师导师的考验：击败塔沙巴蜥蜴人咒术士三次，带回两枚奥术勋记。"
+    },
     "core:race:dark_elf": {
       "name": "黑暗精灵",
       "desc": "战士力量出众，法师以强力魔法见长，也可修习召唤或治疗。"
@@ -723,6 +1603,230 @@
     "core:race:human": {
       "name": "人类",
       "desc": "适应力强，可从战士或法师起步，选择多种战斗专精。"
+    },
+    "core:recipe:acumen_potion": {
+      "name": "调配灵思药水",
+      "desc": "以魔力叶×3调配灵思药水，每批产出 1 份。"
+    },
+    "core:recipe:antidote_potion": {
+      "name": "调配净化药水",
+      "desc": "以疗伤草×2、魔力叶×1调配净化药水，每批产出 1 份。"
+    },
+    "core:recipe:aquastone_ring": {
+      "name": "制作水石戒指",
+      "desc": "以灵力结晶×3制作水石戒指，每批产出 1 份。"
+    },
+    "core:recipe:bronze_breastplate": {
+      "name": "制作青铜胸甲",
+      "desc": "以青铜锭×2制作青铜胸甲，每批产出 1 份。"
+    },
+    "core:recipe:bronze_ingot": {
+      "name": "精炼青铜锭",
+      "desc": "以铜矿石×4精炼青铜锭，每批产出 1 份。"
+    },
+    "core:recipe:bronze_kite_shield": {
+      "name": "制作青铜盾",
+      "desc": "以青铜锭×2制作青铜盾，每批产出 1 份。"
+    },
+    "core:recipe:bronze_ring": {
+      "name": "制作青铜戒指",
+      "desc": "以青铜锭×1制作青铜戒指，每批产出 1 份。"
+    },
+    "core:recipe:composite_armor": {
+      "name": "制作复合铠甲",
+      "desc": "以奥里哈鲁根锭×2制作复合铠甲，每批产出 1 份。"
+    },
+    "core:recipe:composite_shield": {
+      "name": "制作复合盾",
+      "desc": "以奥里哈鲁根锭×1制作复合盾，每批产出 1 份。"
+    },
+    "core:recipe:crafted_leather": {
+      "name": "鞣制精制皮革",
+      "desc": "以动物毛皮×5鞣制精制皮革，每批产出 1 份。"
+    },
+    "core:recipe:devotion_tunic": {
+      "name": "制作奉献上衣",
+      "desc": "以蛛丝×2制作奉献上衣，每批产出 1 份。"
+    },
+    "core:recipe:elven_long_sword": {
+      "name": "制作精灵长剑",
+      "desc": "以米索莉锭×2制作精灵长剑，每批产出 1 份。"
+    },
+    "core:recipe:elven_ring": {
+      "name": "制作精灵戒指",
+      "desc": "以米索莉锭×1制作精灵戒指，每批产出 1 份。"
+    },
+    "core:recipe:greater_hp_potion": {
+      "name": "调配高级生命药水",
+      "desc": "以疗伤草×3、月光莲×1调配高级生命药水，每批产出 1 份。"
+    },
+    "core:recipe:greater_mp_potion": {
+      "name": "调配高级魔力药水",
+      "desc": "以魔力叶×3、月光莲×1调配高级魔力药水，每批产出 1 份。"
+    },
+    "core:recipe:haste_potion": {
+      "name": "调配疾风药水",
+      "desc": "以魔力叶×2、疗伤草×1调配疾风药水，每批产出 1 份。"
+    },
+    "core:recipe:karmian_tunic": {
+      "name": "制作卡勒米安上衣",
+      "desc": "以蛛丝×7制作卡勒米安上衣，每批产出 1 份。"
+    },
+    "core:recipe:knowledge_tunic": {
+      "name": "制作知识上衣",
+      "desc": "以蛛丝×3制作知识上衣，每批产出 1 份。"
+    },
+    "core:recipe:leather_tunic": {
+      "name": "制作硬皮上衣",
+      "desc": "以精制皮革×2制作硬皮上衣，每批产出 1 份。"
+    },
+    "core:recipe:lotus_mana_distillate": {
+      "name": "蒸馏月莲精华",
+      "desc": "以一份月莲精华与四片魔力叶调配两瓶高级魔力药水。"
+    },
+    "core:recipe:manticore_shirt": {
+      "name": "制作蝎尾狮皮甲",
+      "desc": "以精制皮革×3制作蝎尾狮皮甲，每批产出 1 份。"
+    },
+    "core:recipe:medium_hp_potion": {
+      "name": "调配中级生命药水",
+      "desc": "以疗伤草×2、银叶鼠尾草×1调配中级生命药水，每批产出 1 份。"
+    },
+    "core:recipe:medium_mp_potion": {
+      "name": "调配中级魔力药水",
+      "desc": "以魔力叶×2、银叶鼠尾草×1调配中级魔力药水，每批产出 1 份。"
+    },
+    "core:recipe:minor_hp_potion": {
+      "name": "调配初级生命药水",
+      "desc": "以疗伤草×1调配初级生命药水，每批产出 1 份。"
+    },
+    "core:recipe:minor_mp_potion": {
+      "name": "调配初级魔力药水",
+      "desc": "以魔力叶×1调配初级魔力药水，每批产出 1 份。"
+    },
+    "core:recipe:mithril_breastplate": {
+      "name": "制作米索莉胸甲",
+      "desc": "以米索莉锭×2制作米索莉胸甲，每批产出 1 份。"
+    },
+    "core:recipe:mithril_ingot": {
+      "name": "精炼米索莉锭",
+      "desc": "以银矿石×5精炼米索莉锭，每批产出 1 份。"
+    },
+    "core:recipe:mithril_kite_shield": {
+      "name": "制作米索莉盾",
+      "desc": "以米索莉锭×1制作米索莉盾，每批产出 1 份。"
+    },
+    "core:recipe:oriharukon_ingot": {
+      "name": "精炼奥里哈鲁根锭",
+      "desc": "以奥里哈鲁根矿石×5精炼奥里哈鲁根锭，每批产出 1 份。"
+    },
+    "core:recipe:purifying_elixir": {
+      "name": "调配纯净灵药",
+      "desc": "以银叶鼠尾草×1、疗伤草×2调配纯净灵药，每批产出 1 份。"
+    },
+    "core:recipe:short_sword": {
+      "name": "制作短剑",
+      "desc": "以青铜锭×2制作短剑，每批产出 1 份。"
+    },
+    "core:recipe:soulshot_c": {
+      "name": "压制C级灵魂弹",
+      "desc": "以奥里哈鲁根锭×1压制C级灵魂弹，每批产出 40 份。"
+    },
+    "core:recipe:soulshot_d": {
+      "name": "压制D级灵魂弹",
+      "desc": "以钢锭×3压制D级灵魂弹，每批产出 30 份。"
+    },
+    "core:recipe:soulshot_ng": {
+      "name": "压制NG级灵魂弹",
+      "desc": "以青铜锭×3压制NG级灵魂弹，每批产出 25 份。"
+    },
+    "core:recipe:spirit_crystal": {
+      "name": "精炼灵力结晶",
+      "desc": "以灵魂原晶×3精炼灵力结晶，每批产出 1 份。"
+    },
+    "core:recipe:spiritshot_c": {
+      "name": "灌注C级祝福魔灵弹",
+      "desc": "以奥里哈鲁根锭×1、灵力结晶×1灌注C级祝福魔灵弹，每批产出 40 份。"
+    },
+    "core:recipe:spiritshot_d": {
+      "name": "灌注D级祝福魔灵弹",
+      "desc": "以钢锭×3、灵力结晶×1灌注D级祝福魔灵弹，每批产出 30 份。"
+    },
+    "core:recipe:spiritshot_ng": {
+      "name": "灌注NG级祝福魔灵弹",
+      "desc": "以青铜锭×3、兽骨×1灌注NG级祝福魔灵弹，每批产出 25 份。"
+    },
+    "core:recipe:steel_ingot": {
+      "name": "精炼钢锭",
+      "desc": "以铁矿石×4精炼钢锭，每批产出 1 份。"
+    },
+    "core:recipe:stormbringer": {
+      "name": "制作暴风之剑",
+      "desc": "以奥里哈鲁根锭×2制作暴风之剑，每批产出 1 份。"
+    },
+    "core:recipe:valor_elixir": {
+      "name": "调配勇武药剂",
+      "desc": "以月光莲×1、银叶鼠尾草×1调配勇武药剂，每批产出 1 份。"
+    },
+    "core:set:bronze_heavy": {
+      "name": "青铜重甲套装",
+      "desc": "穿齐青铜重甲部件提高生命上限。配上同套盾牌，还能提高物防和眩晕抗性。"
+    },
+    "core:set:composite_heavy": {
+      "name": "复合重甲套装",
+      "desc": "穿齐复合重甲部件提高生命上限。配上同套盾牌，还能提高物防和眩晕抗性。"
+    },
+    "core:set:devotion_robe": {
+      "name": "奉献法袍套装",
+      "desc": "穿齐奉献法袍部件加快施法。"
+    },
+    "core:set:karmian_robe": {
+      "name": "卡勒米安法袍套装",
+      "desc": "穿齐卡勒米安法袍部件加快施法。"
+    },
+    "core:set:knowledge_robe": {
+      "name": "知识法袍套装",
+      "desc": "穿齐知识法袍部件加快施法。"
+    },
+    "core:set:leather_light": {
+      "name": "硬皮轻甲套装",
+      "desc": "穿齐硬皮轻甲部件提高闪避。"
+    },
+    "core:set:manticore_light": {
+      "name": "蝎尾狮轻甲套装",
+      "desc": "穿齐蝎尾狮轻甲部件提高闪避。"
+    },
+    "core:set:mithril_heavy": {
+      "name": "米索莉重甲套装",
+      "desc": "穿齐米索莉重甲部件提高生命上限。配上同套盾牌，还能提高物防和眩晕抗性。"
+    },
+    "core:set:plated_leather_light": {
+      "name": "金属板皮轻甲套装",
+      "desc": "穿齐金属板皮轻甲部件提高闪避。"
+    },
+    "core:shop:cruma_supply_general": {
+      "name": "克鲁玛补给站",
+      "desc": "供应沼泽远征所需的药剂和蛋弹。"
+    },
+    "core:shop:dion_equipment": {
+      "name": "狄恩兵装库",
+      "desc": "为达到二十级或四十级的冒险者供应对应品级的装备。"
+    },
+    "core:shop:dwarven_crafting": {
+      "name": "矮人工坊材料柜",
+      "desc": "出售锻造所需的矿石、锭材和狩猎材料。"
+    },
+    "core:shop:elven_herbal_crafting": {
+      "name": "精灵药草商",
+      "desc": "在森林小径旁出售药材与结晶。"
+    },
+    "core:shop:gludio_equipment": {
+      "name": "古鲁丁武具行",
+      "desc": "出售无等级武器、防具、盾牌和饰品。"
+    },
+    "core:shop:talking_island_general": {
+      "name": "说话之岛杂货铺",
+      "desc": "港口药师出售基础药剂和整束蛋弹。"
     },
     "core:status:accuracy_rank_1": {
       "name": "精准目标",
@@ -803,6 +1907,18 @@
     "core:status:poison_rank_3": {
       "name": "中毒",
       "desc": "每 2 秒因中毒损失生命值。"
+    },
+    "core:status:potion_acumen": {
+      "name": "魔力加速药效",
+      "desc": "施法速度提高 15%。"
+    },
+    "core:status:potion_haste": {
+      "name": "疾风药效",
+      "desc": "攻击速度提高 12%。"
+    },
+    "core:status:potion_valor": {
+      "name": "勇武药效",
+      "desc": "物理和魔法攻击力提高 10%。"
     },
     "core:status:rapid_shot_rank_1": {
       "name": "快速箭",
@@ -899,6 +2015,46 @@
     "core:status:weaken_attack_rank_7": {
       "name": "能量破坏",
       "desc": "暂时降低敌人的物理攻击力。"
+    },
+    "core:zone:cruma_marshlands": {
+      "name": "克鲁玛沼泽",
+      "desc": "高塔倒映在湿地的浅水中，司塔卡拓筑巢其间。"
+    },
+    "core:zone:cruma_tower_outskirts": {
+      "name": "克鲁玛高塔外围",
+      "desc": "古代巨人的残垣之下，守卫高塔的造物仍在运转。"
+    },
+    "core:zone:dark_forest": {
+      "name": "黑暗森林",
+      "desc": "幽暗树影下藏着狼群，也生长着酿制魔力药水的草叶。"
+    },
+    "core:zone:dion_hills": {
+      "name": "狄恩丘陵",
+      "desc": "狄恩城外丘陵起伏，巡逻兵把守着通往药草地的小径。"
+    },
+    "core:zone:dwarven_mines": {
+      "name": "矮人矿山外围",
+      "desc": "矮人村的矿道通向露天铜矿，盗墓者在坑口附近出没。"
+    },
+    "core:zone:elven_forest": {
+      "name": "精灵森林",
+      "desc": "精灵村旁林木葱郁，疗伤草生长在树根之间。"
+    },
+    "core:zone:execution_grounds": {
+      "name": "处刑场",
+      "desc": "废弃的刑架仍立在山坡上，怨灵徘徊不去。"
+    },
+    "core:zone:gludio_territory": {
+      "name": "古鲁丁领地",
+      "desc": "古鲁丁商路穿过铁矿带，蜥蜴人常在路边扎营。"
+    },
+    "core:zone:ruins_of_agony": {
+      "name": "悲伤废墟",
+      "desc": "断壁之间游荡着不死者，蛛网封住了荒废的巷道。"
+    },
+    "core:zone:talking_island": {
+      "name": "说话之岛",
+      "desc": "港口外的草甸适合刚拿起武器的冒险者。"
     }
   },
   "skills": {

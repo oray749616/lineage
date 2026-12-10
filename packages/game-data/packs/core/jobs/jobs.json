@@ -650,6 +650,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 20
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t1_human_fighter"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -1355,6 +1359,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 20
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t1_human_fighter"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -2012,6 +2020,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 20
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t1_human_fighter"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -2677,6 +2689,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 20
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t1_human_mystic"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -3302,6 +3318,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 20
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t1_human_mystic"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -4023,6 +4043,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_warrior"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -4047,6 +4071,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_warrior"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -4071,6 +4099,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_knight"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -4095,6 +4127,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_knight"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -4119,6 +4155,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_rogue"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -4143,6 +4183,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_rogue"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -4167,6 +4211,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_wizard"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -4191,6 +4239,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_wizard"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -4215,6 +4267,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_wizard"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -4239,6 +4295,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_cleric"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -4263,6 +4323,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_cleric"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -5215,6 +5279,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 20
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t1_elven_fighter"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -5720,6 +5788,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 20
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t1_elven_fighter"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -6513,6 +6585,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 20
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t1_elven_mystic"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -7130,6 +7206,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 20
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t1_elven_mystic"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -7859,6 +7939,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_elven_knight"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -7883,6 +7967,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_elven_knight"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -7907,6 +7995,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_elven_scout"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -7931,6 +8023,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_elven_scout"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -7955,6 +8051,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_elven_wizard"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -7979,6 +8079,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_elven_wizard"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -8003,6 +8107,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_oracle"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -8875,6 +8983,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 20
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t1_dark_elf_fighter"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -9476,6 +9588,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 20
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t1_dark_elf_fighter"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -10373,6 +10489,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 20
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t1_dark_elf_mystic"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -10990,6 +11110,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 20
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t1_dark_elf_mystic"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -11727,6 +11851,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_palus_knight"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -11751,6 +11879,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_palus_knight"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -11775,6 +11907,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_assassin"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -11799,6 +11935,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_assassin"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -11823,6 +11963,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_dark_wizard"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -11847,6 +11991,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_dark_wizard"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -11871,6 +12019,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_shillien_oracle"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -12155,6 +12307,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 20
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t1_dwarven_fighter"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -12748,6 +12904,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 20
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t1_dwarven_fighter"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -13277,6 +13437,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_scavenger"
       }
     ],
     "baseStatGrowthPerLevel": {
@@ -13301,6 +13465,10 @@
       {
         "type": "CHARACTER_LEVEL",
         "minLevel": 40
+      },
+      {
+        "type": "QUEST_COMPLETED",
+        "questId": "core:quest:transfer_t2_artisan"
       }
     ],
     "baseStatGrowthPerLevel": {

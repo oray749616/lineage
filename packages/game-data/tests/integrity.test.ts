@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import {
   ArmorSetSchema, CombatSkillSchema, DropTableSchema, ItemSchema, JobSchema, MonsterSchema, QuestSchema,
   ShopSchema, StatusEffectSchema, SubclassCertificationSchema,
+  EquipmentSlotSchema, GRADE_MIN_LEVEL, WeaponTypeSchema, isSlotCompatible,
   createGameDataRegistry, loadCoreGameData, validateGameDataIntegrity,
 } from '../src';
 import type { ModifierStat } from '../src';
@@ -73,16 +74,26 @@ function withEntry<T>(map: ReadonlyMap<string, T>, id: string, value: T): Map<st
 }
 
 describe('core pack and integrity validation', () => {
-  it('loads the complete Step 3A and 3B core pack without Step 3C entities', () => {
-    const { registry, locales } = loadCoreGameData();
-    const { races, jobs, subclassCertifications, combatSkills, statuses, ...laterCollections } = registry;
+  const core = loadCoreGameData();
+  const grades = ['NG', 'D', 'C'] as const;
+
+  it('loads all 14 collections and preserves the published player progression', () => {
+    const { registry, locales } = core;
+    const { races, jobs, subclassCertifications, combatSkills, statuses } = registry;
     expect(races.size).toBe(4);
     expect(jobs.size).toBe(76);
     expect(subclassCertifications.size).toBe(10);
-    expect(combatSkills.size).toBe(91);
-    expect(statuses.size).toBeGreaterThan(0);
-    expect(Object.keys(laterCollections)).toHaveLength(9);
-    for (const collection of Object.values(laterCollections)) expect(collection.size).toBe(0);
+    const playerSkills = [...combatSkills.values()].filter((s) => !s.id.startsWith('core:cskill:monster_'));
+    expect(playerSkills).toHaveLength(91);
+    expect([...statuses.keys()].filter((id) => !/^core:status:(monster|potion)_/.test(id))).toHaveLength(44);
+    // SHA-256 of the schema-parsed rows published in 5570872, not of the mutable generator output.
+    const fingerprint = (rows: unknown[]) => new Bun.CryptoHasher('sha256').update(JSON.stringify(rows)).digest('hex');
+    expect(fingerprint(playerSkills)).toBe('e87bf52647dc9b2e9a6be83e4cb8de45e088247c482636ff76d693d2330a1b8c');
+    const learned = [...jobs.values()].map((job) => job.learnableSkills);
+    expect(learned.flat()).toHaveLength(1437);
+    expect(fingerprint(learned)).toBe('27c7560309c87c4d0d76624cbb8ba5cc3a082a0d3ed03b12d34d5b14b2c09a42');
+    expect(Object.keys(registry)).toHaveLength(14);
+    for (const collection of Object.values(registry)) expect(collection.size).toBeGreaterThan(0);
 
     const distribution = {
       human: [2, 5, 11, 11],
@@ -135,7 +146,15 @@ describe('core pack and integrity validation', () => {
         expect(jobs.get(job.parentJobId!)).toMatchObject({
           raceId: job.raceId, tier: job.tier - 1, archetype: job.archetype,
         });
-        expect(job.unlockConditions).toEqual([{ type: 'CHARACTER_LEVEL', minLevel: [0, 20, 40, 76][job.tier]! }]);
+        const levelGate = { type: 'CHARACTER_LEVEL', minLevel: [0, 20, 40, 76][job.tier]! } as const;
+        if (job.tier === 3) {
+          expect(job.unlockConditions).toEqual([levelGate]);
+        } else {
+          const trials = [...registry.quests.values()].filter((q) => q.category === 'class_transfer' && q.allowedJobIds?.includes(job.parentJobId!));
+          expect(trials, job.id).toHaveLength(1);
+          expect(job.unlockConditions).toHaveLength(2);
+          expect(job.unlockConditions).toEqual(expect.arrayContaining([levelGate, { type: 'QUEST_COMPLETED', questId: trials[0]!.id }]));
+        }
       }
     }
     for (const [skillId, jobSlugs] of [
@@ -166,10 +185,10 @@ describe('core pack and integrity validation', () => {
     expect(noviceStats.sort()).toEqual(['mAtk', 'mDef', 'pAtk', 'pDef']);
     expect(masterStats.sort()).toEqual(['castSpd', 'mAtk', 'mDef', 'pAtk', 'pCritRate', 'pDef']);
 
-    const entityIds = [...races.keys(), ...jobs.keys(), ...subclassCertifications.keys(), ...combatSkills.keys(), ...statuses.keys()];
+    const entityIds = Object.entries(registry).filter(([key]) => key !== 'dropTables').flatMap(([, rows]) => [...rows.keys()]);
     expect(Object.keys(locales.entities).sort()).toEqual(entityIds.sort());
     expect(Object.keys(locales.skills)).toHaveLength(4);
-    for (const { name, desc } of Object.values(locales.entities)) {
+    for (const { name, desc } of [...Object.values(locales.entities), ...Object.values(locales.skills)]) {
       for (const value of [name, desc]) {
         expect(value).toMatch(/\p{Script=Han}/u);
         expect(value).not.toMatch(/\p{Script=Cyrillic}/u);
@@ -178,8 +197,212 @@ describe('core pack and integrity validation', () => {
     expect(validateGameDataIntegrity(registry, locales)).toEqual({ valid: true, errors: [] });
   });
 
+  it('populates the four starter areas and a continuous Lv 1–40 hunting route', () => {
+    const { zones, monsters, combatSkills, statuses, items, dropTables } = core.registry;
+    const mobs = [...monsters.values()];
+    expect(zones.size).toBeGreaterThanOrEqual(8);
+    expect(zones.size).toBeLessThanOrEqual(10);
+    expect(mobs.length).toBeGreaterThanOrEqual(28);
+    expect(mobs.length).toBeLessThanOrEqual(36);
+    expect(mobs.filter((m) => m.isBoss).length).toBeGreaterThanOrEqual(2);
+    const starters = [...zones.values()].filter((z) => z.recommendedLevel === 1);
+    expect(starters).toHaveLength(4);
+    for (const { id } of starters) expect(mobs.some((m) => m.zoneId === id && m.combatLevel === 1 && !m.isBoss), id).toBe(true);
+    expect(new Set(mobs.map((m) => m.zoneId))).toEqual(new Set(zones.keys()));
+    const levels = mobs.map((m) => m.combatLevel).sort((a, b) => a - b);
+    expect([levels[0], levels.at(-1)]).toEqual([1, 40]);
+    for (let i = 1; i < levels.length; i++) expect(levels[i]! - levels[i - 1]!).toBeLessThanOrEqual(5);
+
+    const monsterSkills = [...combatSkills.values()].filter((s) => s.id.startsWith('core:cskill:monster_'));
+    expect(monsterSkills.length).toBeGreaterThanOrEqual(6);
+    expect(monsterSkills.length).toBeLessThanOrEqual(10);
+    for (const skill of monsterSkills) {
+      expect(['active', 'buff']).toContain(skill.kind);
+      expect(skill.requiresShield).toBe(false);
+      expect(skill.requiredWeaponTypes).toBeUndefined();
+    }
+    const moves = mobs.flatMap((m) => m.skills);
+    expect(new Set(moves.map((move) => move.skillId))).toEqual(new Set(monsterSkills.map((s) => s.id)));
+    const effects = moves.flatMap((m) => combatSkills.get(m.skillId)!.levels[m.skillLevel - 1]!.effects!);
+    const hits = effects.filter((e) => e.type === 'DEAL_DAMAGE');
+    for (const type of ['physical', 'magic']) expect(hits.some((hit) => hit.damageType === type)).toBe(true);
+    const debuffs = effects.flatMap((e) => e.type === 'APPLY_STATUS' && e.target === 'enemy' && e.chance > 0 ? [statuses.get(e.statusId)!] : []);
+    expect(debuffs.some((s) => s.control === 'stun')).toBe(true);
+    for (const group of ['poison', 'bleed']) expect(debuffs.some((s) => s.stackGroup === group && s.cleanseable)).toBe(true);
+
+    expect(new Set(mobs.map((m) => m.dropTableId))).toEqual(new Set(dropTables.keys()));
+    for (const mob of mobs) {
+      expect([mob.xpReward, mob.spReward, mob.goldRange[0]].every((reward) => reward > 0), mob.id).toBe(true);
+      const entries = dropTables.get(mob.dropTableId)!.entries.flatMap((e) => e.itemId ? [{ item: items.get(e.itemId)!, weight: e.weight }] : []);
+      const materials = entries.filter((e) => e.item.category === 'material');
+      const gear = entries.filter((e) => e.item.equipSlot);
+      expect(materials.length, mob.id).toBeGreaterThan(0);
+      expect(gear.length, mob.id).toBeGreaterThan(0);
+      expect(Math.max(...gear.map((e) => e.weight)), mob.id).toBeLessThan(Math.max(...materials.map((e) => e.weight)));
+      expect(entries.some((e) => e.item.category === 'consumable'), mob.id).toBe(true);
+    }
+  });
+
+  it('covers all twelve slots, ten weapons, three armor families, sets and shots at each grade', () => {
+    const { items, armorSets } = core.registry;
+    const all = [...items.values()];
+    expect(items.size).toBeGreaterThanOrEqual(110);
+    expect(items.size).toBeLessThanOrEqual(140);
+    expect(armorSets.size).toBeGreaterThanOrEqual(6);
+    expect(armorSets.size).toBeLessThanOrEqual(9);
+    expect(new Set(all.flatMap((item) => item.grade ? [item.grade] : []))).toEqual(new Set(grades));
+    for (const grade of grades) {
+      const group = all.filter((item) => item.grade === grade);
+      const weapons = group.filter((item) => item.category === 'weapon');
+      expect(new Set(weapons.map((w) => w.weaponType)), grade).toEqual(new Set(WeaponTypeSchema.options));
+      for (const weapon of weapons) {
+        if (['two_hand_sword', 'two_hand_blunt', 'bow', 'polearm', 'fist', 'dual'].includes(weapon.weaponType!)) {
+          expect(weapon.occupiesSlots, weapon.id).toEqual(['weapon', 'shield']);
+        }
+      }
+      for (const slot of EquipmentSlotSchema.options) expect(group.some((i) => i.equipSlot && isSlotCompatible(i.equipSlot, slot)), `${grade} ${slot}`).toBe(true);
+      for (const category of ['soulshot', 'spiritshot']) expect(group.some((i) => i.category === category && i.shotPower), `${grade} ${category}`).toBe(true);
+      const sets = [...armorSets.values()].filter((s) => s.grade === grade);
+      const families = sets.flatMap((s) => s.requiredItemIds.map((key) => items.get(key)!.armorType));
+      expect(new Set(families), grade).toEqual(new Set(['heavy', 'light', 'robe']));
+    }
+    expect(all.some((i) => i.equipSlot === 'chest' && i.occupiesSlots?.includes('legs'))).toBe(true);
+    const shieldSets = [...armorSets.values()].filter((s) => s.optionalShieldId);
+    expect(shieldSets.length).toBeGreaterThanOrEqual(2);
+    for (const s of shieldSets) {
+      expect(items.get(s.optionalShieldId!)).toMatchObject({ equipSlot: 'shield', armorSetId: s.id, grade: s.grade });
+      expect(s.shieldModifiers?.length, s.id).toBeGreaterThan(0);
+    }
+  });
+
+  it('connects gathered materials to smithing and alchemy from the starter grade through Lv 40', () => {
+    const { gatheringActions, craftingRecipes, items, zones, dropTables, statuses } = core.registry;
+    const gather = [...gatheringActions.values()];
+    const recipes = [...craftingRecipes.values()];
+    const huntLoot = [...dropTables.values()].flatMap((table) => table.entries.flatMap((e) => e.itemId ? [e.itemId] : []));
+    for (const [gatherer, crafter] of [['mining', 'smithing'], ['herbalism', 'alchemy']] as const) {
+      const nodes = gather.filter((a) => a.skillId === `core:skill:${gatherer}`);
+      const plans = recipes.filter((r) => r.skillId === `core:skill:${crafter}`);
+      for (const rows of [nodes, plans]) {
+        const levels = rows.map((r) => r.requiredLevel);
+        expect([Math.min(...levels), Math.max(...levels)], crafter).toEqual([1, 40]);
+        expect(new Set(levels).size, crafter).toBeGreaterThanOrEqual(4);
+      }
+      for (const a of nodes) {
+        expect(zones.has(a.zoneId!), a.id).toBe(true);
+        expect(items.get(a.outputItemId)?.category).toBe('material');
+        expect(plans.some((p) => p.inputs.some((i) => i.itemId === a.outputItemId)), a.id).toBe(true);
+      }
+      // Starting with only gathered or hunted raw materials, not vendor stock, unlock each feasible output.
+      const available = new Set([...nodes.map((a) => a.outputItemId), ...huntLoot.filter((id) => items.get(id)!.category === 'material')]);
+      let oldSize: number;
+      do {
+        oldSize = available.size;
+        for (const p of plans) if (p.inputs.every((i) => available.has(i.itemId))) available.add(p.outputItemId);
+      } while (available.size !== oldSize);
+      for (const p of plans) expect(p.inputs.every((i) => available.has(i.itemId)), p.id).toBe(true);
+      const outputs = plans.map((p) => items.get(p.outputItemId)!);
+      if (crafter === 'smithing') {
+        expect(outputs.some((i) => i.category === 'material')).toBe(true);
+        for (const grade of grades) for (const category of ['weapon', 'armor', 'jewelry', 'soulshot', 'spiritshot']) {
+          expect(outputs.some((i) => i.category === category && i.grade === grade), `${grade} ${category}`).toBe(true);
+        }
+      } else {
+        const potionIds = [...items.values()].filter((i) => i.category === 'consumable').map((i) => i.id);
+        expect(new Set(outputs.map((i) => i.id))).toEqual(new Set(potionIds));
+        const effects = potionIds.map((id) => items.get(id)!.consumableEffect!);
+        for (const resource of ['healHp', 'restoreMp'] as const) {
+          expect(new Set(effects.flatMap((e) => e[resource] ? [e[resource]] : [])).size).toBeGreaterThanOrEqual(3);
+        }
+        expect(effects.some((e) => e.cleanseDebuffs)).toBe(true);
+        const buffs = effects.filter((e) => e.applyStatusId);
+        expect(buffs.length).toBeGreaterThan(0);
+        for (const effect of buffs) {
+          expect(statuses.get(effect.applyStatusId!)?.category).toBe('buff');
+          expect(effect.statusDurationMs).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it('prices bundles and recipes without resale arbitrage and gates higher-grade merchandise', () => {
+    const { items, shops, craftingRecipes, zones } = core.registry;
+    expect(new Set([...shops.values()].map((s) => s.category))).toEqual(new Set(['general', 'equipment', 'crafting']));
+    const allowed = { general: ['consumable', 'soulshot', 'spiritshot'], equipment: ['weapon', 'armor', 'jewelry'], crafting: ['material'] };
+    for (const shop of shops.values()) {
+      expect(zones.has(shop.zoneId!), shop.id).toBe(true);
+      for (const row of shop.listings) {
+        const item = items.get(row.itemId)!;
+        expect(allowed[shop.category]).toContain(item.category);
+        expect(row.buyPrice, `${shop.id}: ${row.itemId}`).toBeGreaterThan(item.sellPrice * row.bundleQty);
+        if (item.grade === 'D' || item.grade === 'C') {
+          expect(row.unlockConditions).toContainEqual({ type: 'CHARACTER_LEVEL', minLevel: GRADE_MIN_LEVEL[item.grade] });
+        }
+      }
+    }
+    // With strict vendor margins, this per-recipe lower bound also protects arbitrarily long crafting chains.
+    for (const recipe of craftingRecipes.values()) {
+      const inputs = recipe.inputs.reduce((sum, i) => sum + items.get(i.itemId)!.sellPrice * i.qty, recipe.goldCost);
+      expect(items.get(recipe.outputItemId)!.sellPrice * recipe.outputQty, recipe.id).toBeLessThanOrEqual(inputs);
+    }
+  });
+
+  it('provides attainable parent-only trials, a milestone chain, repeatable bounties and the subclass ritual', () => {
+    const { quests, jobs, monsters, items, dropTables } = core.registry;
+    const all = [...quests.values()];
+    const trials = all.filter((q) => q.category === 'class_transfer');
+    expect(trials).toHaveLength(22);
+    const parents = [...jobs.values()].filter((j) => j.tier <= 1);
+    expect(trials.map((q) => q.allowedJobIds?.[0]).sort()).toEqual(parents.map((p) => p.id).sort());
+    for (const q of trials) {
+      expect(q.allowedRaceIds, q.id).toBeUndefined(); // evaluated against the main race even for a subclass
+      expect(q.allowedJobIds).toHaveLength(1);
+      expect(q.repeatable).toBe(false);
+      const parent = jobs.get(q.allowedJobIds![0])!;
+      const transferLevel = parent.tier === 0 ? 20 : 40;
+      expect([transferLevel - 1, transferLevel]).toContain(q.minLevel);
+      const kills = q.objectives.filter((o) => o.type === 'KILL_MONSTER');
+      const tokens = q.objectives.filter((o) => o.type === 'COLLECT_ITEM');
+      expect(kills.length).toBeGreaterThan(0);
+      expect(tokens.length).toBeGreaterThan(0);
+      expect(kills.length + tokens.length).toBe(q.objectives.length);
+      const drops = kills.flatMap((kill) => {
+        const target = monsters.get(kill.monsterId)!;
+        expect(target.combatLevel, q.id).toBeLessThanOrEqual(transferLevel);
+        return dropTables.get(target.dropTableId)!.entries.map((e) => e.itemId);
+      });
+      for (const t of tokens) {
+        expect(items.get(t.itemId)?.category).toBe('quest');
+        expect(t.consumeOnTurnIn).toBe(true);
+        expect(drops, q.id).toContain(t.itemId);
+      }
+    }
+    const main = all.filter((q) => q.category === 'milestone');
+    let frontier = main.filter((q) => !q.prerequisiteQuestIds.length);
+    const chain: typeof main = [];
+    while (frontier.length > 0) {
+      expect(frontier).toHaveLength(1);
+      const q = frontier[0]!;
+      chain.push(q);
+      frontier = main.filter((next) => next.prerequisiteQuestIds.length === 1 && next.prerequisiteQuestIds[0] === q.id);
+    }
+    expect(chain).toHaveLength(main.length);
+    const levels = chain.map((q) => q.minLevel);
+    expect(levels).toEqual([...levels].sort((a, b) => a - b));
+    expect(levels).toEqual(expect.arrayContaining([1, 10, 20, 30, 40]));
+    const objectives = chain.flatMap((q) => q.objectives);
+    expect(objectives.map((o) => o.type)).toEqual(expect.arrayContaining(['GATHER_ACTION', 'CRAFT_ITEM']));
+    expect(objectives.some((o) => o.type === 'COLLECT_ITEM' && !o.consumeOnTurnIn && items.get(o.itemId)?.equipSlot)).toBe(true);
+    expect(objectives.some((o) => o.type === 'KILL_MONSTER' && monsters.get(o.monsterId)?.isBoss)).toBe(true);
+    const bounties = all.filter((q) => q.category === 'bounty');
+    expect(bounties.every((q) => q.repeatable)).toBe(true);
+    const bountyZones = bounties.flatMap((q) => q.objectives.flatMap((o) => o.type === 'KILL_MONSTER' ? [monsters.get(o.monsterId)!.zoneId] : []));
+    expect(new Set(bountyZones).size).toBeGreaterThanOrEqual(3);
+    expect(all.filter((q) => q.category === 'subclass_unlock')).toEqual([expect.objectContaining({ minLevel: 75, repeatable: false })]);
+  });
+
   it('preserves representative Step 3B effects and equipment gates', () => {
-    const { registry: { combatSkills, statuses } } = loadCoreGameData();
+    const { registry: { combatSkills, statuses } } = core;
     const skill = (slug: string) => combatSkills.get(`core:cskill:${slug}`)!;
     const shieldStun = skill('shield_stun');
     expect(shieldStun.requiresShield).toBe(true);

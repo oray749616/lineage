@@ -1,1 +1,112 @@
-[]
+[
+  {
+    "id": "core:action:mine_copper_ore",
+    "skillId": "core:skill:mining",
+    "zoneId": "core:zone:dwarven_mines",
+    "requiredLevel": 1,
+    "baseIntervalMs": 2600,
+    "xpReward": 18,
+    "outputItemId": "core:item:copper_ore",
+    "outputQty": 1
+  },
+  {
+    "id": "core:action:mine_iron_ore",
+    "skillId": "core:skill:mining",
+    "zoneId": "core:zone:gludio_territory",
+    "requiredLevel": 10,
+    "baseIntervalMs": 3000,
+    "xpReward": 34,
+    "outputItemId": "core:item:iron_ore",
+    "outputQty": 1
+  },
+  {
+    "id": "core:action:mine_soul_shard",
+    "skillId": "core:skill:mining",
+    "zoneId": "core:zone:ruins_of_agony",
+    "requiredLevel": 15,
+    "baseIntervalMs": 3200,
+    "xpReward": 48,
+    "outputItemId": "core:item:soul_crystal_shard",
+    "outputQty": 1
+  },
+  {
+    "id": "core:action:mine_silver_ore",
+    "skillId": "core:skill:mining",
+    "zoneId": "core:zone:dion_hills",
+    "requiredLevel": 20,
+    "baseIntervalMs": 3400,
+    "xpReward": 68,
+    "outputItemId": "core:item:silver_ore",
+    "outputQty": 1
+  },
+  {
+    "id": "core:action:mine_oriharukon_ore",
+    "skillId": "core:skill:mining",
+    "zoneId": "core:zone:cruma_tower_outskirts",
+    "requiredLevel": 30,
+    "baseIntervalMs": 3800,
+    "xpReward": 110,
+    "outputItemId": "core:item:oriharukon_ore",
+    "outputQty": 1
+  },
+  {
+    "id": "core:action:mine_tower_vein",
+    "skillId": "core:skill:mining",
+    "zoneId": "core:zone:cruma_tower_outskirts",
+    "requiredLevel": 40,
+    "baseIntervalMs": 4300,
+    "xpReward": 175,
+    "outputItemId": "core:item:oriharukon_ore",
+    "outputQty": 2
+  },
+  {
+    "id": "core:action:gather_healing_herb",
+    "skillId": "core:skill:herbalism",
+    "zoneId": "core:zone:elven_forest",
+    "requiredLevel": 1,
+    "baseIntervalMs": 2500,
+    "xpReward": 18,
+    "outputItemId": "core:item:healing_herb",
+    "outputQty": 1
+  },
+  {
+    "id": "core:action:gather_mana_leaf",
+    "skillId": "core:skill:herbalism",
+    "zoneId": "core:zone:dark_forest",
+    "requiredLevel": 5,
+    "baseIntervalMs": 2800,
+    "xpReward": 26,
+    "outputItemId": "core:item:mana_leaf",
+    "outputQty": 1
+  },
+  {
+    "id": "core:action:gather_silver_sage",
+    "skillId": "core:skill:herbalism",
+    "zoneId": "core:zone:dion_hills",
+    "requiredLevel": 20,
+    "baseIntervalMs": 3300,
+    "xpReward": 68,
+    "outputItemId": "core:item:silver_sage",
+    "outputQty": 1
+  },
+  {
+    "id": "core:action:gather_moonlight_lotus",
+    "skillId": "core:skill:herbalism",
+    "zoneId": "core:zone:cruma_marshlands",
+    "requiredLevel": 30,
+    "baseIntervalMs": 3700,
+    "xpReward": 110,
+    "outputItemId": "core:item:moonlight_lotus",
+    "outputQty": 1
+  },
+  {
+    "id": "core:action:gather_lotus_essence",
+    "skillId": "core:skill:herbalism",
+    "zoneId": "core:zone:cruma_marshlands",
+    "requiredLevel": 40,
+    "baseIntervalMs": 4200,
+    "xpReward": 175,
+    "outputItemId": "core:item:lotus_essence",
+    "outputQty": 1
+  }
+]

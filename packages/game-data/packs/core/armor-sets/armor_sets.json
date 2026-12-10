@@ -1,1 +1,199 @@
-[]
+[
+  {
+    "id": "core:set:bronze_heavy",
+    "grade": "NG",
+    "requiredItemIds": [
+      "core:item:bronze_helmet",
+      "core:item:bronze_breastplate",
+      "core:item:bronze_gaiters",
+      "core:item:bronze_boots"
+    ],
+    "setModifiers": [
+      {
+        "stat": "maxHp",
+        "op": "flat",
+        "value": 12
+      }
+    ],
+    "optionalShieldId": "core:item:bronze_kite_shield",
+    "shieldModifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 2
+      },
+      {
+        "stat": "stunResist",
+        "op": "flat",
+        "value": 0.1
+      }
+    ]
+  },
+  {
+    "id": "core:set:leather_light",
+    "grade": "NG",
+    "requiredItemIds": [
+      "core:item:leather_tunic",
+      "core:item:leather_leggings",
+      "core:item:leather_gloves",
+      "core:item:leather_boots"
+    ],
+    "setModifiers": [
+      {
+        "stat": "evasion",
+        "op": "flat",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "core:set:devotion_robe",
+    "grade": "NG",
+    "requiredItemIds": [
+      "core:item:devotion_circlet",
+      "core:item:devotion_tunic",
+      "core:item:devotion_hose",
+      "core:item:devotion_gloves"
+    ],
+    "setModifiers": [
+      {
+        "stat": "castSpd",
+        "op": "flat",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": "core:set:mithril_heavy",
+    "grade": "D",
+    "requiredItemIds": [
+      "core:item:mithril_helmet",
+      "core:item:mithril_breastplate",
+      "core:item:mithril_gaiters",
+      "core:item:mithril_gauntlets",
+      "core:item:mithril_boots"
+    ],
+    "setModifiers": [
+      {
+        "stat": "maxHp",
+        "op": "flat",
+        "value": 30
+      }
+    ],
+    "optionalShieldId": "core:item:mithril_kite_shield",
+    "shieldModifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 4
+      },
+      {
+        "stat": "stunResist",
+        "op": "flat",
+        "value": 0.15
+      }
+    ]
+  },
+  {
+    "id": "core:set:manticore_light",
+    "grade": "D",
+    "requiredItemIds": [
+      "core:item:manticore_helm",
+      "core:item:manticore_shirt",
+      "core:item:manticore_gaiters",
+      "core:item:manticore_gloves",
+      "core:item:manticore_boots"
+    ],
+    "setModifiers": [
+      {
+        "stat": "evasion",
+        "op": "flat",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": "core:set:knowledge_robe",
+    "grade": "D",
+    "requiredItemIds": [
+      "core:item:knowledge_circlet",
+      "core:item:knowledge_tunic",
+      "core:item:knowledge_hose",
+      "core:item:knowledge_gloves",
+      "core:item:knowledge_boots"
+    ],
+    "setModifiers": [
+      {
+        "stat": "castSpd",
+        "op": "flat",
+        "value": 20
+      }
+    ]
+  },
+  {
+    "id": "core:set:composite_heavy",
+    "grade": "C",
+    "requiredItemIds": [
+      "core:item:composite_helmet",
+      "core:item:composite_armor",
+      "core:item:composite_gloves",
+      "core:item:composite_boots"
+    ],
+    "setModifiers": [
+      {
+        "stat": "maxHp",
+        "op": "flat",
+        "value": 60
+      }
+    ],
+    "optionalShieldId": "core:item:composite_shield",
+    "shieldModifiers": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 7
+      },
+      {
+        "stat": "stunResist",
+        "op": "flat",
+        "value": 0.2
+      }
+    ]
+  },
+  {
+    "id": "core:set:plated_leather_light",
+    "grade": "C",
+    "requiredItemIds": [
+      "core:item:plated_leather_helm",
+      "core:item:plated_leather_armor",
+      "core:item:plated_leather_gaiters",
+      "core:item:plated_leather_gloves",
+      "core:item:plated_leather_boots"
+    ],
+    "setModifiers": [
+      {
+        "stat": "evasion",
+        "op": "flat",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "core:set:karmian_robe",
+    "grade": "C",
+    "requiredItemIds": [
+      "core:item:karmian_circlet",
+      "core:item:karmian_tunic",
+      "core:item:karmian_hose",
+      "core:item:karmian_gloves",
+      "core:item:karmian_boots"
+    ],
+    "setModifiers": [
+      {
+        "stat": "castSpd",
+        "op": "flat",
+        "value": 30
+      }
+    ]
+  }
+]

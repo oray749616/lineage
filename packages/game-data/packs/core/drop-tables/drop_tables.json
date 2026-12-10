@@ -1,1 +1,1340 @@
-[]
+[
+  {
+    "id": "core:drop:keltir",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:animal_pelt",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:copper_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:bronze_boots",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:gremlin",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:beast_bone",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:copper_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:bronze_boots",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:gray_wolf",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:animal_pelt",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:copper_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:coral_earring",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:young_brown_keltir",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:animal_pelt",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:copper_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:bronze_boots",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:kaboo_orc",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:orc_amulet",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:copper_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:coral_earring",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:green_dryad",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:healing_herb",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:copper_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_mp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:coral_earring",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:quest_mark_mystic_t1",
+        "weight": 40,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:young_red_keltir",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:animal_pelt",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:copper_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:iron_dagger",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:black_wolf",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:animal_pelt",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:copper_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:coral_earring",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:balor_orc_fighter",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:orc_amulet",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:copper_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:iron_dagger",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:scavenger_gremlin",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:beast_bone",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:copper_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:bronze_boots",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:goblin_tomb_raider",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:iron_ore",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:copper_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:bronze_boots",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:kasha_gray_wolf",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:animal_pelt",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:copper_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:coral_earring",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:werewolf",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:animal_pelt",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:soul_crystal_shard",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:coral_earring",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:quest_mark_fighter_t1",
+        "weight": 40,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:orc_fighter",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:orc_amulet",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:soul_crystal_shard",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:coral_earring",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:quest_mark_fighter_t1",
+        "weight": 40,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:dark_stone_golem",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:golem_core",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:soul_crystal_shard",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:bronze_boots",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:quest_mark_dwarf_craft",
+        "weight": 40,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:langk_lizardman_warrior",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:beast_bone",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:soul_crystal_shard",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:coral_earring",
+        "weight": 3,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:skeleton_bowman",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:undead_essence",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:soul_crystal_shard",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:bronze_boots",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:quest_mark_fighter_t1",
+        "weight": 40,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:marsh_zombie",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:undead_essence",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:soul_crystal_shard",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:coral_earring",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:quest_mark_mystic_t1",
+        "weight": 40,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:giant_poison_spider",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:spider_silk",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:soul_crystal_shard",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:iron_dagger",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:skeleton_tracker_leader",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:undead_essence",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:soul_crystal_shard",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:minor_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:coral_earring",
+        "weight": 3,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:dion_grizzly",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:animal_pelt",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:silver_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:medium_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:manticore_gloves",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:mandragora_sprout",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:silver_sage",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:silver_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:medium_mp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:elven_ring",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:ol_mahum_patrol",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:beast_bone",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:silver_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:medium_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:manticore_gloves",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:ol_mahum_officer",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:animal_pelt",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:silver_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:medium_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:morning_star",
+        "weight": 3,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:specter",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:undead_essence",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:silver_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:medium_mp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:manticore_gloves",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:strain",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:undead_essence",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:silver_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:medium_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:manticore_gloves",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:ghoul",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:undead_essence",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:silver_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:medium_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:morning_star",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:quest_mark_fighter_t2",
+        "weight": 40,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:dead_seeker",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:undead_essence",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:oriharukon_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:medium_mp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:elven_ring",
+        "weight": 3,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:marsh_stakato_worker",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:stakato_chitin",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:oriharukon_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:medium_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:manticore_gloves",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:quest_mark_mystic_t2",
+        "weight": 40,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:marsh_stakato_soldier",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:stakato_chitin",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:oriharukon_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:medium_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:elven_ring",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:quest_mark_fighter_t2",
+        "weight": 40,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:marsh_spider",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:spider_silk",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:oriharukon_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:medium_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:manticore_gloves",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:quest_mark_mystic_t2",
+        "weight": 40,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:marsh_stakato_queen",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:stakato_chitin",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:oriharukon_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:greater_mp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:elven_ring",
+        "weight": 3,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:iron_golem",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:golem_core",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:oriharukon_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:greater_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:aquastone_ring",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:quest_mark_fighter_t2",
+        "weight": 40,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:tashaba_lizardman_shaman",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:beast_bone",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:oriharukon_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:greater_mp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:aquastone_ring",
+        "weight": 1,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:quest_mark_mystic_t2",
+        "weight": 40,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  },
+  {
+    "id": "core:drop:porta",
+    "rolls": 2,
+    "entries": [
+      {
+        "itemId": null,
+        "weight": 22,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:golem_core",
+        "weight": 24,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "core:item:oriharukon_ore",
+        "weight": 18,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:greater_hp_potion",
+        "weight": 7,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:war_axe",
+        "weight": 3,
+        "minQty": 1,
+        "maxQty": 1
+      },
+      {
+        "itemId": "core:item:quest_mimir_elixir_shard",
+        "weight": 40,
+        "minQty": 1,
+        "maxQty": 1
+      }
+    ]
+  }
+]

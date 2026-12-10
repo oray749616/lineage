@@ -15,11 +15,49 @@ const promotionPaths = [
   ['dwarf', 'dwarven_fighter', 'artisan', 'warsmith', 'maestro'],
 ] as const;
 
-// 核心包尚无经验来源，只注入等级对应的 XP，建角、晋升与认证均走真实引擎入口。
+// 跳过反复刷级，只注入门槛 XP；试炼的击杀、印记和完成记录均由真实命令产生。
 function atLevel(engine: GameEngine, slotIndex: number, level: number): GameEngine {
   const state = engine.exportState();
   state.classSlots[slotIndex]!.xp = xpForLevel(level);
   return GameEngine.fromState(state, registry);
+}
+
+function completeTransferTrial(character: GameEngine, tier: 1 | 2): GameEngine {
+  // 只准备普通武器和补给，不注入任务进度、印记或击杀。
+  const state = character.exportState();
+  const potion = 'core:item:medium_hp_potion';
+  state.equipment.weapon = 'core:item:short_sword';
+  state.bank[potion] = 50;
+  const engine = GameEngine.fromState(state, registry);
+  expect(engine.dispatch({ type: 'SET_AUTO_HP_POTION', itemId: potion, thresholdPct: 0.75 }).ok).toBe(true);
+
+  const source = engine.getUiSnapshot().activeJobId.slice('core:job:'.length);
+  const questId = `core:quest:transfer_t${tier}_${source}`;
+  const objectives = registry.quests.get(questId)!.objectives;
+  const kill = objectives.find((o) => o.type === 'KILL_MONSTER')!;
+  const mark = objectives.find((o) => o.type === 'COLLECT_ITEM')!;
+  const turnIn = { type: 'TURN_IN_QUEST', questId } as const;
+  expect(engine.dispatch({ type: 'ACCEPT_QUEST', questId }).events).toContainEqual({ type: 'QUEST_ACCEPTED', questId });
+  expect(engine.getQuestSnapshot().active[questId]!.progress).toEqual([0, 0]);
+  expect(engine.dispatch(turnIn)).toMatchObject({ ok: false, code: 'QUEST_INCOMPLETE' });
+  expect(engine.dispatch({ type: 'START_COMBAT', monsterId: kill.monsterId }).ok).toBe(true);
+
+  let kills = 0, marks = 0;
+  for (let batch = 0; batch < 60 && (kills < kill.qty || marks < mark.qty); batch++) {
+    const summary = engine.fastForward(5000);
+    expect(summary.playerDefeated).toBe(false);
+    kills += summary.monstersDefeated[kill.monsterId] ?? 0;
+    marks += summary.itemsGained[mark.itemId] ?? 0;
+  }
+  expect(kills).toBeGreaterThanOrEqual(kill.qty);
+  expect(marks).toBeGreaterThanOrEqual(mark.qty);
+  expect(engine.getQuestSnapshot().active[questId]!.progress).toEqual(objectives.map((o) => o.qty));
+  expect(engine.dispatch({ type: 'STOP_ACTION' }).ok).toBe(true);
+  const { events } = engine.dispatch(turnIn);
+  expect(events).toContainEqual({ type: 'ITEM_REMOVED', itemId: mark.itemId, quantity: mark.qty });
+  expect(events).toContainEqual({ type: 'QUEST_COMPLETED', questId });
+  expect(engine.getQuestSnapshot().completed[questId]).toBe(1);
+  return engine;
 }
 
 for (const [race, starter, first, second, third] of promotionPaths) {
@@ -31,11 +69,16 @@ for (const [race, starter, first, second, third] of promotionPaths) {
     expect(engine.getUiSnapshot()).toMatchObject({ raceId, activeJobId: starterJobId, characterLevel: 1 });
 
     const history = [starterJobId];
-    for (const [level, target] of [[20, first], [40, second], [76, third]] as const) {
+    for (const [tier, level, target] of [[1, 20, first], [2, 40, second], [3, 76, third]] as const) {
       const targetJobId = `core:job:${target}`;
       const promotion = { type: 'PROMOTE_JOB', targetJobId } as const;
-      engine = atLevel(engine, 0, level - 1);
-      expect(engine.dispatch(promotion)).toMatchObject({ ok: false, code: 'JOB_LOCKED' });
+      if (tier !== 3) {
+        // 等级足够但未交任务不可转；试炼可在转职等级前一级接取。
+        expect(atLevel(engine, 0, level).dispatch(promotion)).toMatchObject({ ok: false, code: 'JOB_LOCKED' });
+        engine = completeTransferTrial(atLevel(engine, 0, level - 1), tier);
+      }
+      // 击杀可能已使角色升级；在保留真实完成记录的副本上独立检查等级门槛。
+      expect(atLevel(engine, 0, level - 1).dispatch(promotion)).toMatchObject({ ok: false, code: 'JOB_LOCKED' });
       engine = atLevel(engine, 0, level);
       expect(engine.dispatch(promotion).ok).toBe(true);
       history.push(targetJobId);
@@ -56,6 +99,14 @@ it('adds a cross-race core subclass at 75 and persists both basic ranks and a ma
   expect(engine.dispatch(add).events).toContainEqual({ type: 'SUBCLASS_ADDED', slotIndex: 1, jobId: add.starterJobId });
   expect(engine.exportState().classSlots[1]).toMatchObject({ jobId: add.starterJobId, xp: xpForLevel(40) });
 
+  expect(engine.dispatch({ type: 'SWITCH_CLASS_SLOT', slotIndex: 1 }).ok).toBe(true);
+  for (const [tier, target] of [[1, 'elven_knight'], [2, 'swordsinger']] as const) {
+    expect(engine.dispatch(promote(target))).toMatchObject({ ok: false, code: 'JOB_LOCKED' });
+    engine = completeTransferTrial(engine, tier);
+    expect(engine.dispatch(promote(target)).ok).toBe(true);
+  }
+  expect(engine.getUiSnapshot()).toMatchObject({ raceId, activeJobId: 'core:job:swordsinger' });
+  expect(engine.dispatch({ type: 'SWITCH_CLASS_SLOT', slotIndex: 0 }).ok).toBe(true);
   const basePAtk = engine.getUiSnapshot().derivedStats.pAtk;
   const novice = 'core:cert:novice_attack';
   const master = 'core:cert:master_attack';
@@ -90,7 +141,7 @@ const soulshotId = 'core:item:training_soulshot';
 const spiritshotId = 'core:item:training_spiritshot';
 const trainingWeapon = (type: string) => `core:item:training_${type}`;
 
-// 核心包的怪物、区域、掉落与装备仍为空。夹具以慢速目标和无修饰符装备验证正式技能数据。
+// 技能行为隔离夹具：以慢速目标和无修饰符装备排除正式怪物、掉落与套装对断言的干扰。
 const combatRegistry = {
   ...registry,
   items: new Map([
@@ -118,6 +169,8 @@ const combatRegistry = {
 function combatCharacter(starter: string, first: string, level: number, setup?: (state: EngineState) => void): GameEngine {
   const state = new GameEngine(combatRegistry, { starterJobId: job(starter), seed: 1 }).exportState();
   Object.assign(state.classSlots[0]!, { xp: xpForLevel(level), sp: 999 });
+  // 慢速假人不掉转职印记；此处只测试晋升后的正式技能，任务链由上面的核心包用例覆盖。
+  state.quests.completed[`core:quest:transfer_t1_${starter}`] = 1;
   setup?.(state);
   const engine = GameEngine.fromState(state, combatRegistry);
   expect(engine.dispatch(promote(first)).ok).toBe(true);
@@ -131,10 +184,12 @@ function playerHits(events: GameEvent[]) {
 
 it('locks Warsmith on a dwarf subclass and on load, but allows the same main-class promotion', () => {
   const dwarf = job('dwarven_fighter');
-  const subclass = atLevel(new GameEngine(registry, { starterJobId: job('human_fighter') }), 0, 75);
+  let subclass = atLevel(new GameEngine(registry, { starterJobId: job('human_fighter') }), 0, 75);
   expect(subclass.dispatch({ type: 'ADD_SUBCLASS', starterJobId: dwarf }).ok).toBe(true);
   expect(subclass.dispatch({ type: 'SWITCH_CLASS_SLOT', slotIndex: 1 }).ok).toBe(true);
+  subclass = completeTransferTrial(subclass, 1);
   expect(subclass.dispatch(promote('artisan')).ok).toBe(true);
+  subclass = completeTransferTrial(subclass, 2);
   const before = subclass.exportState();
   expect(subclass.dispatch(promote('warsmith'))).toEqual({ ok: false, code: 'JOB_LOCKED', events: [] });
   expect(subclass.exportState()).toEqual(before);
@@ -150,8 +205,10 @@ it('locks Warsmith on a dwarf subclass and on load, but allows the same main-cla
   const jobs = new Map(registry.jobs).set(oldSlot.jobId, { ...registry.jobs.get(oldSlot.jobId)!, canBeSubclass: true });
   expect(() => GameEngine.fromState(before, { ...registry, jobs })).toThrow('Invalid save reference classSlots.jobHistory: core:job:warsmith');
 
-  const main = atLevel(new GameEngine(registry, { starterJobId: dwarf }), 0, 75);
+  let main = atLevel(new GameEngine(registry, { starterJobId: dwarf }), 0, 40);
+  main = completeTransferTrial(main, 1);
   expect(main.dispatch(promote('artisan')).ok).toBe(true);
+  main = completeTransferTrial(main, 2);
   expect(main.dispatch(promote('warsmith')).ok).toBe(true);
   const restored = deserializeSave(serializeSave(main, metadata), registry);
   expect(restored.getUiSnapshot().activeJobId).toBe(job('warsmith'));
@@ -218,10 +275,11 @@ it('auto-learns initial mystic skills and purchases consecutive ranks across pro
     expect(engine.dispatch(learn(heal)).events).toContainEqual({ type: 'SKILL_LEARNED', skillId: heal, level, slotIndex: 0 });
   }
   expect(engine.dispatch(learn(heal))).toMatchObject({ ok: false, code: 'SKILL_NOT_LEARNABLE' });
-  engine = atLevel(engine, 0, 20);
+  engine = completeTransferTrial(atLevel(engine, 0, 20), 1);
   expect(engine.dispatch(promote('cleric')).ok).toBe(true);
+  const spBeforeRank7 = engine.getUiSnapshot().sp;
   expect(engine.dispatch(learn(heal)).events).toContainEqual({ type: 'SKILL_LEARNED', skillId: heal, level: 7, slotIndex: 0 });
-  expect(engine.exportState().classSlots[0]!.sp).toBeLessThan(200);
+  expect(engine.getUiSnapshot().sp).toBeLessThan(spBeforeRank7);
 });
 
 it('casts a prepared core attack in skill bar order', () => {
@@ -442,3 +500,232 @@ it('core Vampiric Touch converts damage actually dealt into healing', () => {
   expect(amount).toBeGreaterThan(0);
   expect(events[events.indexOf(hit) + 1]).toEqual({ type: 'COMBAT_HEAL', target: 'player', source: 'skill', skillId: touch, amount });
 });
+
+// 以下场景只加载正式注册表，不替换怪物属性、掉落权重、技能或库存规则。
+const coreId = (kind: string, slug: string) => `core:${kind}:${slug}`;
+const coreItem = (slug: string) => coreId('item', slug);
+function runCommand(engine: GameEngine, command: Parameters<GameEngine['dispatch']>[0]) {
+  const result = engine.dispatch(command);
+  if (!result.ok) throw new Error(`${JSON.stringify(command)}: ${result.code}`);
+  return result.events;
+}
+function buySupply(engine: GameEngine, shopSlug: string, slug: string, quantity = 1) {
+  runCommand(engine, { type: 'BUY_ITEM', shopId: coreId('shop', shopSlug), itemId: coreItem(slug), quantity });
+}
+function equipCore(engine: GameEngine, itemId: string) {
+  const slot = registry.items.get(itemId)!.equipSlot!;
+  runCommand(engine, { type: 'EQUIP_ITEM', itemId, slot: slot === 'earring' ? 'earring1' : slot === 'ring' ? 'ring1' : slot });
+}
+function produce(engine: GameEngine, kind: 'action' | 'recipe', slug: string, cycles: number) {
+  const id = coreId(kind, slug);
+  const activity = (kind === 'action' ? registry.gatheringActions : registry.craftingRecipes).get(id)!;
+  runCommand(engine, kind === 'action' ? { type: 'START_GATHERING', actionId: id } : { type: 'START_CRAFTING', recipeId: id });
+  const report = engine.fastForward(Math.ceil((activity.baseIntervalMs * cycles) / 100) * 100);
+  expect(report.itemsGained[activity.outputItemId]).toBe(cycles * activity.outputQty);
+}
+
+it('survives Lv1–3 first encounters naked on every starter, including all mystics and the dwarf', () => {
+  const home: Record<string, string> = {
+    human: 'keltir',
+    elf: 'young_brown_keltir',
+    dark_elf: 'young_red_keltir',
+    dwarf: 'scavenger_gremlin',
+  };
+  for (const [race, starter] of promotionPaths)
+    for (const slug of [home[race]!, 'gremlin', 'gray_wolf'])
+      for (const seed of [1, 42, 202603]) {
+        const engine = new GameEngine(registry, { starterJobId: job(starter), seed });
+        expect(engine.getInventorySnapshot().equipment).toEqual({});
+        runCommand(engine, { type: 'START_COMBAT', monsterId: coreId('monster', slug) });
+        const report = engine.fastForward(slug === home[race] ? 60_000 : 25_000);
+        expect(report.playerDefeated).toBe(false);
+        expect(report.monstersDefeated[coreId('monster', slug)] ?? 0).toBeGreaterThanOrEqual(slug === home[race] ? 4 : 1);
+        expect(report.classXpGained).toBeGreaterThan(0);
+        if (slug === home[race] && seed === 202603) {
+          const levelUp = engine.fastForward(70 * 60_000);
+          expect(levelUp.playerDefeated).toBe(false);
+          expect(engine.getUiSnapshot().characterLevel).toBeGreaterThanOrEqual(2);
+        }
+      }
+});
+
+it('turns in milestone and repeatable bounty, then mines, forges, equips and barters from an empty bank', () => {
+  const e = new GameEngine(registry, { starterJobId: job('human_fighter'), seed: 202603 });
+  const hunt = coreId('quest', 'milestone_01_first_hunt'),
+    forge = coreId('quest', 'milestone_02_life_skills'),
+    bounty = coreId('quest', 'bounty_starter_wilds');
+  expect(e.dispatch({ type: 'ACCEPT_QUEST', questId: forge })).toMatchObject({ code: 'QUEST_LOCKED' });
+  runCommand(e, { type: 'ACCEPT_QUEST', questId: hunt });
+  runCommand(e, { type: 'ACCEPT_QUEST', questId: bounty });
+  runCommand(e, { type: 'START_COMBAT', monsterId: coreId('monster', 'keltir') });
+  e.fastForward(58_000);
+  for (const questId of [hunt, bounty])
+    expect(runCommand(e, { type: 'TURN_IN_QUEST', questId })).toContainEqual({ type: 'QUEST_COMPLETED', questId });
+  runCommand(e, { type: 'ACCEPT_QUEST', questId: bounty });
+  expect(e.getQuestSnapshot().active[bounty]?.progress).toEqual([0]);
+  e.fastForward(8 * 60_000);
+  runCommand(e, { type: 'TURN_IN_QUEST', questId: bounty });
+  expect(e.getQuestSnapshot().completed[bounty]).toBe(2);
+  runCommand(e, { type: 'ACCEPT_QUEST', questId: forge });
+  produce(e, 'action', 'mine_copper_ore', 20);
+  produce(e, 'recipe', 'bronze_ingot', 5);
+  runCommand(e, { type: 'TURN_IN_QUEST', questId: forge });
+  produce(e, 'recipe', 'short_sword', 1);
+  produce(e, 'recipe', 'soulshot_ng', 1);
+  const base = e.getUiSnapshot().derivedStats.pAtk;
+  equipCore(e, coreItem('short_sword'));
+  expect(e.getUiSnapshot().derivedStats.pAtk).toBeGreaterThan(base);
+  expect(e.getInventorySnapshot().bank[coreItem('soulshot_ng')]).toBe(25);
+  const pelt = coreItem('animal_pelt'),
+    before = e.getUiSnapshot().gold;
+  runCommand(e, { type: 'SELL_ITEM', itemId: pelt, quantity: 1 });
+  expect(e.getUiSnapshot().gold - before).toBe(registry.items.get(pelt)!.sellPrice);
+  buySupply(e, 'talking_island_general', 'minor_hp_potion');
+  buySupply(e, 'talking_island_general', 'soulshot_ng');
+  buySupply(e, 'gludio_equipment', 'bronze_kite_shield');
+  expect(e.getInventorySnapshot().bank[coreItem('soulshot_ng')]).toBe(50);
+});
+
+it('brews HP, MP, cleanse and haste potions from gathered herbs, with actual skill XP unlocking each batch', () => {
+  const e = new GameEngine(registry);
+  produce(e, 'action', 'gather_healing_herb', 180);
+  produce(e, 'action', 'gather_mana_leaf', 6);
+  produce(e, 'recipe', 'minor_hp_potion', 150);
+  produce(e, 'recipe', 'minor_mp_potion', 2);
+  produce(e, 'recipe', 'antidote_potion', 1);
+  produce(e, 'recipe', 'haste_potion', 1);
+  const before = e.getUiSnapshot().derivedStats.atkSpd;
+  expect(runCommand(e, { type: 'USE_CONSUMABLE', itemId: coreItem('haste_potion') })).toContainEqual(
+    expect.objectContaining({ type: 'STATUS_APPLIED', statusId: 'core:status:potion_haste' }),
+  );
+  expect(e.getUiSnapshot().derivedStats.atkSpd).toBeCloseTo(before * 1.12);
+  e.fastForward(60_000);
+  expect(e.getUiSnapshot().derivedStats.atkSpd).toBe(before);
+});
+
+it('unlocks D and C listings at their exact character levels', () => {
+  for (const [level, slug] of [
+    [20, 'elven_long_sword'],
+    [40, 'stormbringer'],
+  ] as const) {
+    const state = new GameEngine(registry).exportState();
+    state.gold = 1000;
+    state.classSlots[0]!.xp = xpForLevel(level - 1);
+    const e = GameEngine.fromState(state, registry);
+    const command = { type: 'BUY_ITEM', shopId: 'core:shop:dion_equipment', itemId: coreItem(slug), quantity: 1 } as const;
+    expect(e.dispatch(command)).toMatchObject({ code: 'ITEM_LOCKED' });
+    expect(e.exportState()).toEqual(state);
+    const ready = atLevel(e, 0, level);
+    runCommand(ready, command);
+    expect(ready.getInventorySnapshot().bank[command.itemId]).toBe(1);
+  }
+});
+
+// Isolate the loadout under test at the requested checkpoint. Actual equipment, skills,
+// preferences and consumables are selected through commands; the transfer chain is tested above.
+function expedition(level: 24 | 40, seed: number) {
+  const e0 = new GameEngine(registry, { starterJobId: job('human_fighter'), seed });
+  const state = e0.exportState();
+  const slot = state.classSlots[0]!;
+  slot.jobId = job('warrior');
+  slot.jobHistory.push(slot.jobId);
+  slot.xp = xpForLevel(level);
+  slot.sp = 200;
+  state.quests.completed['core:quest:transfer_t1_human_fighter'] = 1;
+  state.gold = 30_000;
+  state.combat.playerHp = 999;
+  state.combat.playerMp = 999;
+  const e = GameEngine.fromState(state, registry);
+  const d = level === 24;
+  const set = registry.armorSets.get(coreId('set', d ? 'mithril_heavy' : 'composite_heavy'))!;
+  if (!d) {
+    buySupply(e, 'dion_equipment', 'mithril_gaiters');
+    equipCore(e, coreItem('mithril_gaiters'));
+  }
+  for (const itemId of set.requiredItemIds) {
+    buySupply(e, 'dion_equipment', itemId.split(':')[2]!);
+    equipCore(e, itemId);
+  }
+  if (!d) {
+    expect(e.getInventorySnapshot().equipment.legs).toBeUndefined();
+    expect(e.getInventorySnapshot().bank[coreItem('mithril_gaiters')]).toBe(1);
+  }
+  const unshielded = e.getUiSnapshot().derivedStats;
+  const shield = set.optionalShieldId!,
+    weapon = d ? 'elven_long_sword' : 'stormbringer';
+  buySupply(e, 'dion_equipment', shield.split(':')[2]!);
+  equipCore(e, shield);
+  expect(e.getUiSnapshot().derivedStats.pDef - unshielded.pDef).toBe(d ? 13 : 23);
+  expect(e.getUiSnapshot().derivedStats.stunResist - unshielded.stunResist).toBeCloseTo(d ? 0.15 : 0.2);
+  buySupply(e, 'dion_equipment', weapon);
+  equipCore(e, coreItem(weapon));
+  if (!d) {
+    buySupply(e, 'dion_equipment', 'berserker_blade');
+    equipCore(e, coreItem('berserker_blade'));
+    expect(e.getInventorySnapshot().equipment.shield).toBeUndefined();
+    expect(e.getInventorySnapshot().bank[shield]).toBe(1);
+    expect(e.getInventorySnapshot().bank[coreItem(weapon)]).toBe(1);
+    equipCore(e, coreItem(weapon));
+    equipCore(e, shield);
+  }
+  const hp = d ? 'medium_hp_potion' : 'greater_hp_potion',
+    mp = d ? 'medium_mp_potion' : 'greater_mp_potion',
+    shot = d ? 'soulshot_d' : 'soulshot_c';
+  for (const slug of [hp, mp]) buySupply(e, 'cruma_supply_general', slug, 60);
+  buySupply(e, 'talking_island_general', 'antidote_potion', 100);
+  buySupply(e, 'cruma_supply_general', shot, 4);
+  runCommand(e, { type: 'SET_AUTO_HP_POTION', itemId: coreItem(hp), thresholdPct: 0.95 });
+  runCommand(e, { type: 'SET_AUTO_MP_POTION', itemId: coreItem(mp), thresholdPct: 0.85 });
+  runCommand(e, { type: 'SET_AUTO_CLEANSE_POTION', itemId: coreItem('antidote_potion') });
+  runCommand(e, { type: 'SET_AUTO_SHOTS', soulshotItemId: coreItem(shot), spiritshotItemId: null });
+  for (const slug of ['vicious_stance', 'power_strike']) runCommand(e, learn(skill(slug)));
+  runCommand(e, toggle(skill('vicious_stance'), true));
+  runCommand(e, bar(skill('power_strike')));
+  return e;
+}
+
+it('uses a complete C set, shield, skill bar, shots and auto supplies against the Stakato queen', () => {
+  const e = expedition(40, 202603);
+  runCommand(e, { type: 'START_COMBAT', monsterId: coreId('monster', 'marsh_stakato_queen') });
+  const events = e.step(180_000);
+  expect(events).toContainEqual(
+    expect.objectContaining({
+      type: 'COMBAT_ATTACK',
+      attacker: 'player',
+      skillId: skill('power_strike'),
+      shotUsed: coreItem('soulshot_c'),
+    }),
+  );
+  for (const type of ['STATUS_APPLIED', 'STATUS_CLEANSED'])
+    expect(events).toContainEqual(expect.objectContaining({ type, target: 'player', statusId: 'core:status:poison_rank_3' }));
+  for (const slug of ['antidote_potion', 'greater_hp_potion', 'greater_mp_potion'])
+    expect(events).toContainEqual({ type: 'ITEM_REMOVED', itemId: coreItem(slug), quantity: 1 });
+  expect(events).toContainEqual(expect.objectContaining({ type: 'MONSTER_DEFEATED' }));
+  expect(events.some((ev) => ev.type === 'PLAYER_DEFEATED')).toBe(false);
+});
+
+it('matches all 864,000 real-core online combat ticks against one offline day from a fractional save', () => {
+  const online = expedition(24, 202603),
+    target = coreId('monster', 'giant_poison_spider'),
+    bounty = coreId('quest', 'bounty_ruins_undead');
+  runCommand(online, { type: 'ACCEPT_QUEST', questId: bounty });
+  runCommand(online, { type: 'START_COMBAT', monsterId: target });
+  online.step(137.5);
+  const offline = deserializeSave(serializeSave(online, metadata), registry);
+  for (let i = 0; i < 864_000; i++) online.step(100);
+  const report = offline.fastForward(86_400_000);
+  const state = offline.exportState();
+  expect(report).toMatchObject({ ticks: 864_000, capped: false, playerDefeated: false, stoppedReason: null });
+  expect(report.monstersDefeated[target]).toBeGreaterThan(1000);
+  for (const slug of ['soulshot_d', 'medium_mp_potion', 'antidote_potion'])
+    expect(report.itemsConsumed[coreItem(slug)] ?? 0).toBeGreaterThan(0);
+  expect(Object.keys(report.itemsGained).length).toBeGreaterThan(0);
+  expect(offline.getQuestSnapshot().active[bounty]?.progress).toEqual([5]);
+  expect(state).toMatchObject({
+    tick: 864_001,
+    tickAccumulatorMs: 37.5,
+    activeActivity: { kind: 'combat', monsterId: target },
+  });
+  expect(state).toEqual(online.exportState());
+  expect(deserializeSave(serializeSave(offline, metadata), registry).exportState()).toEqual(state);
+}, 30_000);

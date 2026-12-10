@@ -1,1 +1,890 @@
-[]
+[
+  {
+    "id": "core:quest:transfer_t1_human_fighter",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:human_fighter"
+    ],
+    "minLevel": 19,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:orc_fighter",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_fighter_t1",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 75,
+      "sp": 12
+    }
+  },
+  {
+    "id": "core:quest:transfer_t1_human_mystic",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:human_mystic"
+    ],
+    "minLevel": 19,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:marsh_zombie",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_mystic_t1",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 75,
+      "sp": 12
+    }
+  },
+  {
+    "id": "core:quest:transfer_t1_elven_fighter",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:elven_fighter"
+    ],
+    "minLevel": 19,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:skeleton_bowman",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_fighter_t1",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 75,
+      "sp": 12
+    }
+  },
+  {
+    "id": "core:quest:transfer_t1_elven_mystic",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:elven_mystic"
+    ],
+    "minLevel": 19,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:green_dryad",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_mystic_t1",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 75,
+      "sp": 12
+    }
+  },
+  {
+    "id": "core:quest:transfer_t1_dark_elf_fighter",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:dark_elf_fighter"
+    ],
+    "minLevel": 19,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:werewolf",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_fighter_t1",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 75,
+      "sp": 12
+    }
+  },
+  {
+    "id": "core:quest:transfer_t1_dark_elf_mystic",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:dark_elf_mystic"
+    ],
+    "minLevel": 19,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:marsh_zombie",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_mystic_t1",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 75,
+      "sp": 12
+    }
+  },
+  {
+    "id": "core:quest:transfer_t1_dwarven_fighter",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:dwarven_fighter"
+    ],
+    "minLevel": 19,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:dark_stone_golem",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_dwarf_craft",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 75,
+      "sp": 12
+    }
+  },
+  {
+    "id": "core:quest:transfer_t2_warrior",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:warrior"
+    ],
+    "minLevel": 39,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:marsh_stakato_soldier",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_fighter_t2",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 150,
+      "sp": 24
+    }
+  },
+  {
+    "id": "core:quest:transfer_t2_knight",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:knight"
+    ],
+    "minLevel": 39,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:iron_golem",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_fighter_t2",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 150,
+      "sp": 24
+    }
+  },
+  {
+    "id": "core:quest:transfer_t2_rogue",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:rogue"
+    ],
+    "minLevel": 39,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:ghoul",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_fighter_t2",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 150,
+      "sp": 24
+    }
+  },
+  {
+    "id": "core:quest:transfer_t2_wizard",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:wizard"
+    ],
+    "minLevel": 39,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:tashaba_lizardman_shaman",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_mystic_t2",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 150,
+      "sp": 24
+    }
+  },
+  {
+    "id": "core:quest:transfer_t2_cleric",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:cleric"
+    ],
+    "minLevel": 39,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:marsh_spider",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_mystic_t2",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 150,
+      "sp": 24
+    }
+  },
+  {
+    "id": "core:quest:transfer_t2_elven_knight",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:elven_knight"
+    ],
+    "minLevel": 39,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:marsh_stakato_soldier",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_fighter_t2",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 150,
+      "sp": 24
+    }
+  },
+  {
+    "id": "core:quest:transfer_t2_elven_scout",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:elven_scout"
+    ],
+    "minLevel": 39,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:ghoul",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_fighter_t2",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 150,
+      "sp": 24
+    }
+  },
+  {
+    "id": "core:quest:transfer_t2_elven_wizard",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:elven_wizard"
+    ],
+    "minLevel": 39,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:marsh_spider",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_mystic_t2",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 150,
+      "sp": 24
+    }
+  },
+  {
+    "id": "core:quest:transfer_t2_oracle",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:oracle"
+    ],
+    "minLevel": 39,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:marsh_stakato_worker",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_mystic_t2",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 150,
+      "sp": 24
+    }
+  },
+  {
+    "id": "core:quest:transfer_t2_palus_knight",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:palus_knight"
+    ],
+    "minLevel": 39,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:iron_golem",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_fighter_t2",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 150,
+      "sp": 24
+    }
+  },
+  {
+    "id": "core:quest:transfer_t2_assassin",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:assassin"
+    ],
+    "minLevel": 39,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:ghoul",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_fighter_t2",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 150,
+      "sp": 24
+    }
+  },
+  {
+    "id": "core:quest:transfer_t2_dark_wizard",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:dark_wizard"
+    ],
+    "minLevel": 39,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:tashaba_lizardman_shaman",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_mystic_t2",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 150,
+      "sp": 24
+    }
+  },
+  {
+    "id": "core:quest:transfer_t2_shillien_oracle",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:shillien_oracle"
+    ],
+    "minLevel": 39,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:marsh_stakato_worker",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_mystic_t2",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 150,
+      "sp": 24
+    }
+  },
+  {
+    "id": "core:quest:transfer_t2_scavenger",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:scavenger"
+    ],
+    "minLevel": 39,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:marsh_stakato_soldier",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_fighter_t2",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 150,
+      "sp": 24
+    }
+  },
+  {
+    "id": "core:quest:transfer_t2_artisan",
+    "category": "class_transfer",
+    "repeatable": false,
+    "allowedJobIds": [
+      "core:job:artisan"
+    ],
+    "minLevel": 39,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:iron_golem",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mark_fighter_t2",
+        "qty": 2,
+        "consumeOnTurnIn": true
+      }
+    ],
+    "rewards": {
+      "gold": 150,
+      "sp": 24
+    }
+  },
+  {
+    "id": "core:quest:milestone_01_first_hunt",
+    "category": "milestone",
+    "minLevel": 1,
+    "prerequisiteQuestIds": [],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:keltir",
+        "qty": 3
+      }
+    ],
+    "rewards": {
+      "gold": 21,
+      "xp": 22,
+      "sp": 3
+    }
+  },
+  {
+    "id": "core:quest:milestone_02_life_skills",
+    "category": "milestone",
+    "minLevel": 1,
+    "prerequisiteQuestIds": [
+      "core:quest:milestone_01_first_hunt"
+    ],
+    "objectives": [
+      {
+        "type": "GATHER_ACTION",
+        "actionId": "core:action:mine_copper_ore",
+        "qty": 3
+      },
+      {
+        "type": "CRAFT_ITEM",
+        "itemId": "core:item:bronze_ingot",
+        "qty": 1
+      }
+    ],
+    "rewards": {
+      "gold": 21,
+      "xp": 22,
+      "sp": 3
+    }
+  },
+  {
+    "id": "core:quest:milestone_03_gludio_armaments",
+    "category": "milestone",
+    "minLevel": 10,
+    "prerequisiteQuestIds": [
+      "core:quest:milestone_02_life_skills"
+    ],
+    "objectives": [
+      {
+        "type": "CRAFT_ITEM",
+        "itemId": "core:item:short_sword",
+        "qty": 1
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:short_sword",
+        "qty": 1,
+        "consumeOnTurnIn": false
+      }
+    ],
+    "rewards": {
+      "gold": 75,
+      "xp": 112,
+      "sp": 12
+    }
+  },
+  {
+    "id": "core:quest:milestone_04_gludio_boss",
+    "category": "milestone",
+    "minLevel": 16,
+    "prerequisiteQuestIds": [
+      "core:quest:milestone_03_gludio_armaments"
+    ],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:langk_lizardman_warrior",
+        "qty": 1
+      }
+    ],
+    "rewards": {
+      "gold": 111,
+      "xp": 172,
+      "sp": 18
+    }
+  },
+  {
+    "id": "core:quest:milestone_05_dion_vanguard",
+    "category": "milestone",
+    "minLevel": 20,
+    "prerequisiteQuestIds": [
+      "core:quest:milestone_04_gludio_boss"
+    ],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:ol_mahum_patrol",
+        "qty": 3
+      }
+    ],
+    "rewards": {
+      "gold": 135,
+      "xp": 212,
+      "sp": 22
+    }
+  },
+  {
+    "id": "core:quest:milestone_06_execution_purge",
+    "category": "milestone",
+    "minLevel": 30,
+    "prerequisiteQuestIds": [
+      "core:quest:milestone_05_dion_vanguard"
+    ],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:ghoul",
+        "qty": 5
+      },
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:dead_seeker",
+        "qty": 1
+      }
+    ],
+    "rewards": {
+      "gold": 195,
+      "xp": 312,
+      "sp": 32
+    }
+  },
+  {
+    "id": "core:quest:milestone_07_cruma_expedition",
+    "category": "milestone",
+    "minLevel": 40,
+    "prerequisiteQuestIds": [
+      "core:quest:milestone_06_execution_purge"
+    ],
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:marsh_stakato_queen",
+        "qty": 1
+      },
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:porta",
+        "qty": 1
+      }
+    ],
+    "rewards": {
+      "gold": 255,
+      "xp": 412,
+      "sp": 42
+    }
+  },
+  {
+    "id": "core:quest:bounty_starter_wilds",
+    "category": "bounty",
+    "repeatable": true,
+    "minLevel": 1,
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:keltir",
+        "qty": 5
+      }
+    ],
+    "rewards": {
+      "gold": 13,
+      "sp": 2,
+      "xp": 0.5
+    }
+  },
+  {
+    "id": "core:quest:bounty_gludio_orcs",
+    "category": "bounty",
+    "repeatable": true,
+    "minLevel": 10,
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:orc_fighter",
+        "qty": 5
+      }
+    ],
+    "rewards": {
+      "gold": 40,
+      "sp": 3,
+      "xp": 0.75
+    }
+  },
+  {
+    "id": "core:quest:bounty_ruins_undead",
+    "category": "bounty",
+    "repeatable": true,
+    "minLevel": 15,
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:giant_poison_spider",
+        "qty": 5
+      }
+    ],
+    "rewards": {
+      "gold": 55,
+      "sp": 4,
+      "xp": 1
+    }
+  },
+  {
+    "id": "core:quest:bounty_dion_mahum",
+    "category": "bounty",
+    "repeatable": true,
+    "minLevel": 21,
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:ol_mahum_patrol",
+        "qty": 5
+      }
+    ],
+    "rewards": {
+      "gold": 73,
+      "sp": 6,
+      "xp": 1.5
+    }
+  },
+  {
+    "id": "core:quest:bounty_execution_ghouls",
+    "category": "bounty",
+    "repeatable": true,
+    "minLevel": 28,
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:ghoul",
+        "qty": 5
+      }
+    ],
+    "rewards": {
+      "gold": 94,
+      "sp": 7,
+      "xp": 2.25
+    }
+  },
+  {
+    "id": "core:quest:bounty_cruma_stakato",
+    "category": "bounty",
+    "repeatable": true,
+    "minLevel": 33,
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:marsh_stakato_soldier",
+        "qty": 5
+      }
+    ],
+    "rewards": {
+      "gold": 109,
+      "sp": 8,
+      "xp": 2.75
+    }
+  },
+  {
+    "id": "core:quest:subclass_mimir_elixir",
+    "category": "subclass_unlock",
+    "minLevel": 75,
+    "objectives": [
+      {
+        "type": "KILL_MONSTER",
+        "monsterId": "core:monster:porta",
+        "qty": 3
+      },
+      {
+        "type": "COLLECT_ITEM",
+        "itemId": "core:item:quest_mimir_elixir_shard",
+        "qty": 3,
+        "consumeOnTurnIn": true
+      },
+      {
+        "type": "CRAFT_ITEM",
+        "itemId": "core:item:valor_elixir",
+        "qty": 1
+      }
+    ],
+    "rewards": {
+      "gold": 750,
+      "sp": 75
+    }
+  }
+]

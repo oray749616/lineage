@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
   createGameDataRegistry, JobSchema, LocalePackSchema,
-  type CombatSkillSchema, type JobLearnableSkill, type LocalePack, type StatusEffectSchema,
+  CombatSkillSchema, type JobLearnableSkill, type LocalePack, StatusEffectSchema,
 } from '../packages/game-data/src';
 import { skillProfiles, skippedSkills } from './l2db-step3b-skills';
 
@@ -82,8 +82,20 @@ for (const id of [...skillProfiles.map(([id]) => id), ...skippedSkills.flatMap((
 const missing = [...sourceRanks.keys()].filter((id) => !classified.has(id)).sort((a, b) => a - b);
 if (missing.length) throw new Error(`源技能未分类：${missing.map((id) => `${id} ${sourceNames.get(id)}`).join('、')}`);
 
+const monsterSkill = (id: string) => id.startsWith('core:cskill:monster_');
+const worldStatus = (id: string) => /^core:status:(monster|potion)_/.test(id);
+// Validate foreign rows in the final registry, but retain raw JSON (no injected Zod defaults).
+function preservedRows<T extends { id: string }>(file: string, owns: (id: string) => boolean, schema: { parse(value: unknown): unknown }): T[] {
+  let rows: unknown;
+  try { rows = readCore(file); } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return [];
+    throw error;
+  }
+  if (!Array.isArray(rows)) throw new Error(`预期数组：${file}`);
+  return rows.filter((row) => owns(row.id)).map((row) => { schema.parse(row); return row as T; });
+}
 const entities: LocalePack['entities'] = Object.fromEntries(
-  Object.entries(currentLocale.entities).filter(([id]) => !/^core:(cskill|status):/.test(id)),
+  Object.entries(currentLocale.entities).filter(([id]) => !/^core:(cskill|status):/.test(id) || monsterSkill(id) || worldStatus(id)),
 );
 const statusesById = new Map<string, typeof StatusEffectSchema['_input']>();
 function addStatus(slug: string, definition: Omit<typeof StatusEffectSchema['_input'], 'id'>, locale: LocalePack['entities'][string]): string {
@@ -108,7 +120,7 @@ for (const [sourceId, slug, { name, desc, makeLevel, ...fields }] of skillProfil
   });
 }
 combatSkills.sort(byId);
-const statuses = [...statusesById.values()].sort(byId);
+const statuses = [...statusesById.values(), ...preservedRows<typeof StatusEffectSchema['_input']>('statuses/statuses.json', worldStatus, StatusEffectSchema)].sort(byId);
 
 const skillIds = new Map(skillProfiles.map(([sourceId, slug]) => [sourceId, `core:cskill:${slug}`]));
 const rowsByJob = new Map<string, JobLearnableSkill[]>();
@@ -161,6 +173,10 @@ for (const skill of combatSkills) {
   if (learnedRanks.get(skill.id) !== skill.levels.length) throw new Error(`没有职业能学到技能的最高阶：${skill.id}`);
 }
 
+const playerSkillCount = combatSkills.length;
+combatSkills.push(...preservedRows<typeof CombatSkillSchema['_input']>('skills/combat_skills.json', monsterSkill, CombatSkillSchema));
+combatSkills.sort(byId);
+
 const locales: LocalePack = {
   entities: Object.fromEntries(Object.entries(entities).sort(([a], [b]) => compare(a, b))),
   skills: currentLocale.skills,
@@ -198,7 +214,7 @@ for (const [file, content] of Object.entries({
 }
 
 console.log(`已核对源表 ${rows.length} 行、${countedJobs.size} 职业，已分类 ${classified.size}/${sourceRanks.size} 技能。`);
-console.log(`已导入 ${combatSkills.length} 技能、${statuses.length} 状态和 ${jobs.reduce((sum, job) => sum + job.learnableSkills.length, 0)} 个可学等级，跳过 ${classified.size - combatSkills.length} 技能。`);
+console.log(`已导入 ${combatSkills.length} 技能、${statuses.length} 状态和 ${jobs.reduce((sum, job) => sum + job.learnableSkills.length, 0)} 个可学等级，跳过 ${classified.size - playerSkillCount} 技能。`);
 for (const [category, reason, ids] of skippedSkills) {
   console.log(`- unsupported:${category} (${ids.length}) ${reason}：${[...ids].sort((a, b) => a - b).map((id) => `${id} ${sourceNames.get(id)}`).join('、')}`);
 }
