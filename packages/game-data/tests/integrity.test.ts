@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import {
-  ArmorSetSchema, CombatSkillSchema, ItemSchema, JobSchema, QuestSchema, ShopSchema, StatusEffectSchema, SubclassCertificationSchema,
+  ArmorSetSchema, CombatSkillSchema, DropTableSchema, ItemSchema, JobSchema, MonsterSchema, QuestSchema,
+  ShopSchema, StatusEffectSchema, SubclassCertificationSchema,
   createGameDataRegistry, loadCoreGameData, validateGameDataIntegrity,
 } from '../src';
 import type { ModifierStat } from '../src';
@@ -23,8 +24,8 @@ const modifier = { stat: 'pAtk', op: 'flat', value: 1 } as const;
 const strike = { type: 'DEAL_DAMAGE', damageType: 'physical', scalingStat: 'pAtk' } as const;
 const text = { name: '测试', desc: '测试说明。' };
 
-function createSampleFixture() {
-  return createGameDataRegistry({
+function samplePack() {
+  return {
     manifest: { namespace: 'test', version: '0.2.0' },
     items: [
       { id: ore, category: 'material', sellPrice: 2 },
@@ -54,8 +55,10 @@ function createSampleFixture() {
       entities: Object.fromEntries([ore, axe, potion, zone, action, recipe, attack, passive, monster, race, novice, warrior].map((id) => [id, text])),
       skills: { 'core:skill:mining': text, 'core:skill:smithing': text, 'core:skill:herbalism': text, 'core:skill:alchemy': text },
     },
-  });
+  };
 }
+
+const createSampleFixture = () => createGameDataRegistry(samplePack());
 
 const questId = 'test:quest:trial';
 const rawQuest = { id: questId, category: 'class_transfer', objectives: [{ type: 'KILL_MONSTER', monsterId: monster, qty: 1 }], rewards: {} };
@@ -415,5 +418,60 @@ describe('core pack and integrity validation', () => {
     expect(() => JobSchema.parse({ ...registry.jobs.get(novice), basePrimaryStats: undefined })).toThrow('require basePrimaryStats');
     expect(() => CombatSkillSchema.parse({ id: attack, kind: 'active', levels: [{ level: 2, effects: [strike] }] })).toThrow('contiguous');
     expect(() => QuestSchema.parse({ ...rawQuest, repeatable: true })).toThrow('Only bounty quests can repeat');
+  });
+
+  it('rejects inverted and unsafe RNG ranges in schemas, registry creation and integrity validation', () => {
+    const pack = samplePack();
+    const limit = Number.MAX_SAFE_INTEGER;
+    const { registry, locales } = createGameDataRegistry(pack);
+    const goldRange = (min: number, max: number) => ({ ...pack.monsters[0]!, goldRange: [min, max] });
+    const dropRange = (minQty: number, maxQty: number) => ({
+      ...pack.dropTables[0]!, entries: [{ ...pack.dropTables[0]!.entries[0]!, minQty, maxQty }],
+    });
+    for (const [min, max, error] of [[0, limit, 'goldRange span'], [2, 1, 'Inverted goldRange']] as const) {
+      const invalid = goldRange(min, max);
+      expect(() => MonsterSchema.parse(invalid)).toThrow(error);
+      expect(() => createGameDataRegistry({ ...pack, monsters: [invalid] })).toThrow(error);
+    }
+    for (const [min, max, error] of [[0, limit, 'Drop quantity span'], [2, 1, 'minQty exceeds maxQty']] as const) {
+      const invalid = dropRange(min, max);
+      expect(() => DropTableSchema.parse(invalid)).toThrow(error);
+      expect(() => createGameDataRegistry({ ...pack, dropTables: [invalid] })).toThrow(error);
+    }
+    expect(DropTableSchema.safeParse(dropRange(1, limit + 1)).success).toBe(false);
+    const validMonster = MonsterSchema.parse(goldRange(0, limit - 1));
+    const validDrop = DropTableSchema.parse(dropRange(1, limit));
+    const valid = createGameDataRegistry({ ...pack, monsters: [validMonster], dropTables: [validDrop] });
+    expect(validateGameDataIntegrity(valid.registry, valid.locales)).toEqual({ valid: true, errors: [] });
+
+    expect(validateGameDataIntegrity({
+      ...registry,
+      monsters: withEntry(registry.monsters, monster, { ...validMonster, goldRange: [0, limit] }),
+      dropTables: withEntry(registry.dropTables, validDrop.id, {
+        ...validDrop, entries: [{ ...validDrop.entries[0], minQty: 0 }],
+      }),
+    }, locales).errors).toEqual([
+      `${validDrop.id}: drop quantity span must be a safe integer`,
+      `${monster}: goldRange span must be a safe integer`,
+    ]);
+  });
+
+  it('rejects item fields outside their allowed categories, including equipment fields on materials', () => {
+    const material = { id: ore, category: 'material', sellPrice: 1 };
+    const fields = {
+      equipSlot: 'weapon', occupiesSlots: ['weapon'], modifiers: [], weaponType: 'sword', armorType: 'heavy',
+      armorSetId: setId, consumableEffect: { healHp: 1 }, shotPower: { damageMult: 2 }, grade: 'NG',
+    };
+    for (const [field, value] of Object.entries(fields)) {
+      const result = ItemSchema.safeParse({ ...material, [field]: value });
+      expect(result.error?.issues).toContainEqual(expect.objectContaining({ path: [field], message: expect.stringContaining('only allowed') }));
+    }
+    const ring = { ...material, category: 'jewelry', equipSlot: 'ring', grade: 'NG', armorType: 'jewelry', modifiers: [modifier] };
+    expect(ItemSchema.safeParse(ring).success).toBe(true);
+    expect(() => ItemSchema.parse({ ...ring, armorSetId: setId })).toThrow('armorSetId is only allowed on armor');
+    expect(() => ItemSchema.parse({ ...ring, weaponType: 'sword' })).toThrow('weaponType is only allowed on weapons');
+    const shot = { ...material, category: 'soulshot', grade: 'NG', shotPower: fields.shotPower };
+    expect(ItemSchema.safeParse(shot).success).toBe(true);
+    expect(() => ItemSchema.parse({ ...shot, equipSlot: 'weapon' })).toThrow('equipSlot is only allowed on equipment');
   });
 });

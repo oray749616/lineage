@@ -23,7 +23,9 @@ export const MonsterSchema = z.object({
   dropTableId: NamespacedIdSchema,
   xpReward: z.number().finite().positive(),
   spReward: counter,
-  goldRange: z.tuple([counter, counter]),
+  goldRange: z.tuple([counter, counter])
+    .refine(([min, max]) => min <= max, { message: 'Inverted goldRange.' })
+    .refine(([min, max]) => Number.isSafeInteger(max - min + 1), { message: 'goldRange span must be a safe integer.' }),
 }).strict();
 
 export type Monster = z.infer<typeof MonsterSchema>;

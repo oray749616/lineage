@@ -1,5 +1,6 @@
 import { expect, it } from 'bun:test';
 import { deserializeSave, GameEngine, serializeSave, xpForLevel } from '@lineage/engine';
+import type { CharacterSnapshot, GameCommand } from '@lineage/engine';
 import type { EquipmentSlot } from '@lineage/game-data';
 import { ModifierPipeline } from '../src/modifiers/pipeline';
 import { cert, item, job, m15, metadata, race, scenario, skill, status } from './fixtures/m15-pack';
@@ -182,4 +183,87 @@ it('does not auto-learn rank 2 over an unpurchased manual rank 1', () => {
   // 触发升级或转职都不应跳过未付费的 1 级被动直接习得 2 级。
   expect(engine.dispatch({ type: 'PROMOTE_JOB', targetJobId: job.promoted }).ok).toBe(true);
   expect(engine.exportState().classSlots[0]!.learnedSkills[skill.mastery]).toBeUndefined();
+});
+
+it('auto-learns the next rank immediately after purchasing its prerequisite and refreshes passive stats and toggles', () => {
+  const mainJob = m15.jobs.get(job.main)!;
+  const jobs = new Map(m15.jobs).set(job.main, {
+    ...mainJob,
+    learnableSkills: mainJob.learnableSkills.map((row) =>
+      row.skillLevel === 2 && (row.skillId === skill.mastery || row.skillId === skill.toggle)
+        ? { ...row, requiredLevel: 2, autoLearn: true, spCost: 0, goldCost: 0 } : row),
+  });
+  const registry = { ...m15, jobs };
+  const starter = new GameEngine(registry);
+  expect(starter.dispatch(toggle).ok).toBe(true);
+  const state = starter.exportState();
+  Object.assign(state.classSlots[0]!, { xp: xpForLevel(2), sp: 4 });
+  state.gold = 3;
+  const engine = GameEngine.fromState(state, registry);
+  const before = engine.getUiSnapshot().derivedStats;
+
+  const result = engine.dispatch(learn(skill.mastery));
+  expect(result.ok).toBe(true);
+  expect(result.events.filter((event) => event.type === 'SKILL_LEARNED')).toEqual([
+    { type: 'SKILL_LEARNED', slotIndex: 0, skillId: skill.mastery, level: 1 },
+    { type: 'SKILL_LEARNED', slotIndex: 0, skillId: skill.mastery, level: 2 },
+    { type: 'SKILL_LEARNED', slotIndex: 0, skillId: skill.toggle, level: 2 },
+    { type: 'SKILL_LEARNED', slotIndex: 0, skillId: skill.bonus, level: 1 },
+  ]);
+  expect(result.events).toContainEqual({ type: 'STATUS_EXPIRED', target: 'player', statusId: status.focus });
+  expect(engine.getUiSnapshot()).toMatchObject({
+    gold: 0, sp: 0,
+    combat: { playerStatuses: [expect.objectContaining({ statusId: status.focus2 })] },
+    derivedStats: { pAtk: before.pAtk + 9, mAtk: before.mAtk + 4, maxHp: before.maxHp + 20 },
+  });
+});
+
+it('restores a deeply frozen character snapshot with both class slots and combat preferences', () => {
+  const starter = scenario((state) => { state.classSlots[0]!.xp = xpForLevel(75); });
+  expect(starter.dispatch(add(job.alt)).ok).toBe(true);
+  const state = starter.exportState();
+  Object.assign(state.classSlots[1]!, { xp: xpForLevel(65), sp: 12 });
+  const engine = GameEngine.fromState(state, m15);
+  const commands: GameCommand[] = [
+    toggle, switchTo(1), claim(1, 65, cert.first), toggle,
+    { type: 'SET_SKILL_BAR', skillIds: [skill.strike] },
+    { type: 'TOGGLE_SKILL', skillId: skill.strike, enabled: false },
+    { type: 'SET_AUTO_HP_POTION', itemId: item.red, thresholdPct: 0.65 },
+    { type: 'SET_AUTO_MP_POTION', itemId: item.blue, thresholdPct: 0.25 },
+    { type: 'SET_AUTO_CLEANSE_POTION', itemId: item.clean },
+    { type: 'SET_AUTO_SHOTS', soulshotItemId: item.soul, spiritshotItemId: item.spirit },
+  ];
+  for (const command of commands) expect(engine.dispatch(command).ok).toBe(true);
+
+  const restored = deserializeSave(serializeSave(engine, metadata), m15);
+  const snapshot: CharacterSnapshot = restored.getCharacterSnapshot();
+  expect(snapshot).toEqual(engine.getCharacterSnapshot());
+  expect(snapshot).toMatchObject({
+    raceId: race.main, activeClassSlotIndex: 1,
+    classSlots: [
+      { jobId: job.main, level: 75, activeToggles: [skill.toggle] },
+      { jobId: job.alt, jobHistory: [job.alt], xp: xpForLevel(65), level: 65, sp: 12,
+        learnedSkills: { [skill.strike]: 1, [skill.toggle]: 1 }, skillBar: [skill.strike], disabledSkills: [skill.strike],
+        activeToggles: [skill.toggle], claimedCertifications: { 65: cert.first } },
+    ],
+    combatPreferences: {
+      autoHpPotionId: item.red, autoHpThresholdPct: 0.65, autoMpPotionId: item.blue, autoMpThresholdPct: 0.25,
+      autoCleansePotionId: item.clean, autoSoulshotId: item.soul, autoSpiritshotId: item.spirit,
+    },
+  });
+  expect(Object.isFrozen(snapshot)).toBe(true);
+  expect(Object.isFrozen(snapshot.classSlots)).toBe(true);
+  expect(Object.isFrozen(snapshot.combatPreferences)).toBe(true);
+  for (const slot of snapshot.classSlots) {
+    expect(Object.isFrozen(slot)).toBe(true);
+    for (const value of [slot.jobHistory, slot.learnedSkills, slot.skillBar, slot.disabledSkills, slot.activeToggles, slot.claimedCertifications]) {
+      expect(Object.isFrozen(value)).toBe(true);
+    }
+  }
+  expect(Reflect.set(snapshot.classSlots[1]!.learnedSkills, skill.strike, 99)).toBe(false);
+  expect(Reflect.set(snapshot.combatPreferences, 'autoHpPotionId', null)).toBe(false);
+  expect(restored.getCharacterSnapshot()).toEqual(snapshot);
+  expect(restored.dispatch({ type: 'SET_SKILL_BAR', skillIds: [] }).ok).toBe(true);
+  expect(snapshot.classSlots[1]!.skillBar).toEqual([skill.strike]);
+  expect(restored.getCharacterSnapshot().classSlots[1]!.skillBar).toEqual([]);
 });

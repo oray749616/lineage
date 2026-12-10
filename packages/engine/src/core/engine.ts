@@ -1,17 +1,20 @@
 import { EquipmentSlotSchema, GRADE_MIN_LEVEL, SkillIdSchema, isSlotCompatible } from '@lineage/game-data';
 import type { EquipmentSlot, GameDataRegistry, Item, SkillId, UnlockCondition } from '@lineage/game-data';
 import { MAX_OFFLINE_MS, MAX_SUBCLASS_SLOTS, SUBCLASS_START_LEVEL, SUBCLASS_UNLOCK_LEVEL, TICK_MS } from '../contracts';
-import type { ActiveStatusInstance, CertificationTier, ClassSlotState, CommandResult, EmitEvent, EngineState, GameCommand, GameEvent, InventorySnapshot, OfflineSummary, QuestSnapshot, UiSnapshot } from '../contracts';
+import type { ActiveStatusInstance, CertificationTier, CharacterSnapshot, ClassSlotState, CommandResult, EmitEvent, EngineState, GameCommand, GameEvent, InventorySnapshot, OfflineSummary, QuestSnapshot, UiSnapshot } from '../contracts';
 import { buildModifierContext, ModifierPipeline } from '../modifiers/pipeline';
 import { parseEngineState } from '../persistence/schema';
 import { addItem, canAddItems, getItemQty, getOwnedItemQty, hasAllInputs, removeItem } from '../systems/bank';
 import { combatStats, effectiveMonsterStats, getPlayerActionIntervalMs, handlePlayerDefeated, newEncounter, tickCombat, tickCooldowns, tickRegen, useConsumable } from '../systems/combat';
 import { craftingInterval, tickCrafting } from '../systems/crafting';
 import { gatheringInterval, tickGathering } from '../systems/gathering';
-import { abandonQuest, acceptQuest, syncCollectQuests, turnInQuest } from '../systems/quests';
+import { abandonQuest, acceptQuest, normalizeQuestProgress, syncCollectQuests, turnInQuest } from '../systems/quests';
 import { applyStatus, canApplyStatus, collectStatusModifiers, hasControl, reconcileActiveToggles, removeStatusById, tickTargetStatuses } from '../systems/status';
 import { DeterministicRng } from './prng';
 import { autoLearnForSlot, levelForXp, xpForLevel } from './xp';
+
+const TIME_SCALE = 1_000;
+const TICK_UNITS = TICK_MS * TIME_SCALE;
 
 /** 创建新角色引擎实例时的初始化参数（默认选注册表中第一个种族及其首个 0 转职业）。 */
 export interface GameEngineOptions {
@@ -84,7 +87,8 @@ function checkRestoredReferences(state: EngineState, registry: GameDataRegistry)
     slot.jobHistory.forEach((id, position) => {
       const ancestor = registry.jobs.get(id);
       const expectedParent = position === 0 ? null : slot.jobHistory[position - 1];
-      requireRef(Boolean(ancestor) && ancestor?.raceId === job?.raceId && ancestor?.tier === position && ancestor?.parentJobId === expectedParent, 'classSlots.jobHistory', id);
+      requireRef(Boolean(ancestor && ancestor.raceId === job?.raceId && ancestor.tier === position
+        && ancestor.parentJobId === expectedParent && (index === 0 || ancestor.canBeSubclass === true)), 'classSlots.jobHistory', id);
     });
     const rootId = slot.jobHistory[0]!;
     requireRef(Boolean(job && registry.races.get(job.raceId)?.starterJobIds.includes(rootId)), 'classSlots.jobHistory root', rootId);
@@ -134,7 +138,7 @@ function checkRestoredReferences(state: EngineState, registry: GameDataRegistry)
     const groups = new Set<string>();
     for (const status of instances) {
       const definition = registry.statuses.get(status.statusId);
-      requireRef(Boolean(definition && status.stacks <= definition.maxStacks), 'statusId', status.statusId);
+      requireRef(Boolean(definition), 'statusId', status.statusId);
       requireRef(!groups.has(definition!.stackGroup), 'duplicate status group', status.statusId);
       groups.add(definition!.stackGroup);
       requireRef(player ? playerSource(status.sourceSkillId) : registry.combatSkills.has(status.sourceSkillId), 'sourceSkillId', status.sourceSkillId);
@@ -144,8 +148,7 @@ function checkRestoredReferences(state: EngineState, registry: GameDataRegistry)
   statuses(state.combat.encounter?.monsterStatuses ?? [], false);
   for (const [id, quest] of Object.entries(state.quests.active)) {
     const def = registry.quests.get(id);
-    requireRef(Boolean(def && id === quest.questId && quest.progress.length === def.objectives.length
-      && quest.progress.every((count, i) => count <= def.objectives[i]!.qty)), 'quests.active', id);
+    requireRef(Boolean(def && id === quest.questId && quest.progress.length === def.objectives.length), 'quests.active', id);
   }
   for (const id of Object.keys(state.quests.completed)) requireRef(registry.quests.has(id), 'quests.completed', id);
   for (const id of Object.keys(state.combat.playerCooldowns)) requireRef(playerSource(id), 'playerCooldowns', id);
@@ -201,22 +204,24 @@ export class GameEngine {
     this.state.combat.playerMp = stats.maxMp;
   }
 
-  /** 从序列化状态恢复引擎实例：先走共享 EngineStateSchema 与外键校验，再按最新静态表钳制 HP/MP 上限。 */
+  /** 从序列化状态恢复引擎实例：校验结构与引用，再按最新静态表归一化进度、状态和 HP/MP。 */
   static fromState(state: EngineState, registry: GameDataRegistry): GameEngine {
     const validated = parseEngineState(state);
     checkRestoredReferences(validated, registry);
     const engine = new GameEngine(registry, { raceId: validated.raceId, starterJobId: validated.classSlots[0]!.jobHistory[0]! });
     engine.state = cloneState(validated);
     engine.rng = DeterministicRng.fromState(validated.rngState);
-    // 静态平衡调整缩短状态周期时，将旧档累加余数按新周期取模归位，避免读档失败。
+    // 按当前静态配置修正旧档的状态层数、周期余数和任务进度。
     const normalizeStatuses = (instances: ActiveStatusInstance[]) => {
       for (const status of instances) {
-        const interval = registry.statuses.get(status.statusId)?.tickIntervalMs;
-        status.tickAccumulatorMs = interval ? status.tickAccumulatorMs % interval : 0;
+        const { maxStacks, tickIntervalMs } = registry.statuses.get(status.statusId)!;
+        status.stacks = Math.min(status.stacks, maxStacks);
+        status.tickAccumulatorMs = tickIntervalMs ? status.tickAccumulatorMs % tickIntervalMs : 0;
       }
     };
     normalizeStatuses(engine.state.combat.playerStatuses);
     if (engine.state.combat.encounter) normalizeStatuses(engine.state.combat.encounter.monsterStatuses);
+    normalizeQuestProgress(engine.state, registry);
     engine.modifiers.markDirty();
     // 静态平衡性数值调整可能改变衍生血蓝上限，读档时钳制避免越界。
     engine.clampPlayerResources();
@@ -377,7 +382,8 @@ export class GameEngine {
         const slot = activeClass(state);
         const currentJob = this.registry.jobs.get(slot.jobId)!;
         // 副职业允许跨种族，因此按当前职业槽位所属种族（而非角色主种族 state.raceId）校验晋升。
-        if (job.parentJobId !== slot.jobId || job.raceId !== currentJob.raceId || !job.unlockConditions.every((condition) => this.meets(condition))) {
+        if (job.parentJobId !== slot.jobId || job.raceId !== currentJob.raceId || (state.activeClassSlotIndex > 0 && !job.canBeSubclass)
+          || !job.unlockConditions.every((condition) => this.meets(condition))) {
           return fail('JOB_LOCKED');
         }
         const fromJobId = slot.jobId;
@@ -457,8 +463,9 @@ export class GameEngine {
         if (row.goldCost) { state.gold -= row.goldCost; emit({ type: 'GOLD_CHANGED', amount: -row.goldCost }); }
         slot.learnedSkills[skill.id] = next;
         emit({ type: 'SKILL_LEARNED', slotIndex, skillId: skill.id, level: next });
-        if (skill.kind === 'passive') this.modifiers.markDirty();
-        if (skill.kind === 'toggle') reconcileActiveToggles(state, this.registry, this.modifiers, emit);
+        const learnedPassive = autoLearnForSlot(slot, slotIndex, this.registry, emit);
+        if (skill.kind === 'passive' || learnedPassive) this.modifiers.markDirty();
+        reconcileActiveToggles(state, this.registry, this.modifiers, emit);
         this.clampPlayerResources();
         break;
       }
@@ -615,6 +622,29 @@ export class GameEngine {
     });
   }
 
+  /** 按需读取职业槽位与战斗配置，不增加高频 UI 快照的拷贝开销。 */
+  getCharacterSnapshot(): CharacterSnapshot {
+    const { raceId, activeClassSlotIndex, classSlots, combat } = this.state;
+    const { autoHpPotionId, autoHpThresholdPct, autoMpPotionId, autoMpThresholdPct,
+      autoCleansePotionId, autoSoulshotId, autoSpiritshotId } = combat;
+    return Object.freeze({
+      raceId, activeClassSlotIndex,
+      classSlots: Object.freeze(classSlots.map((slot) => Object.freeze({
+        jobId: slot.jobId, jobHistory: Object.freeze([...slot.jobHistory]),
+        xp: slot.xp, level: levelForXp(slot.xp), sp: slot.sp,
+        learnedSkills: Object.freeze({ ...slot.learnedSkills }),
+        skillBar: Object.freeze([...slot.skillBar]),
+        disabledSkills: Object.freeze([...slot.disabledSkills]),
+        activeToggles: Object.freeze([...slot.activeToggles]),
+        claimedCertifications: Object.freeze({ ...slot.claimedCertifications }),
+      }))),
+      combatPreferences: Object.freeze({
+        autoHpPotionId, autoHpThresholdPct, autoMpPotionId, autoMpThresholdPct,
+        autoCleansePotionId, autoSoulshotId, autoSpiritshotId,
+      }),
+    });
+  }
+
   /** 生成深度冻结的任务进度只读快照，供 UI 在读档或离线快进后渲染任务板。 */
   getQuestSnapshot(): QuestSnapshot {
     const active = Object.fromEntries(
@@ -746,19 +776,15 @@ export class GameEngine {
     target[key] = (target[key] ?? 0) + amount;
   }
 
-  /** 累加注入时长并按固定 TICK_MS 步进，严格保留小数余数 tickAccumulatorMs ∈ [0, TICK_MS)。 */
+  /** 按微秒累加余数，再以固定 TICK_MS 步进，存档继续使用毫秒。 */
   private advance(ms: number, emit: EmitEvent, onProgress?: (fraction: number) => void): number {
-    const totalMs = this.state.tickAccumulatorMs + ms;
-    let ticks = Math.floor(totalMs / TICK_MS);
-    let remainder = totalMs - ticks * TICK_MS;
-    if (remainder >= TICK_MS) {
-      ticks += 1;
-      remainder = 0;
-    } else if (remainder <= 0) {
-      remainder = 0;
-    }
+    // 大跨度时长先拆出整 Tick，避免缩放后的总时长超过安全整数范围。
+    const partialMs = ms % TICK_MS;
+    const wholeTicks = (ms - partialMs) / TICK_MS;
+    const units = Math.round(partialMs * TIME_SCALE) + Math.round(this.state.tickAccumulatorMs * TIME_SCALE);
+    const ticks = wholeTicks + Math.floor(units / TICK_UNITS);
     if (!Number.isSafeInteger(this.state.elapsedMs + ticks * TICK_MS)) throw new RangeError('Elapsed time overflow');
-    this.state.tickAccumulatorMs = remainder;
+    this.state.tickAccumulatorMs = (units % TICK_UNITS) / TIME_SCALE;
     for (let tick = 1; tick <= ticks; tick++) {
       this.stepOneTick(emit);
       if (onProgress && tick % 5000 === 0 && tick < ticks) onProgress(tick / ticks);

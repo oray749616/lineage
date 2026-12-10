@@ -10,6 +10,14 @@ function collected(state: EngineState, objective: Extract<QuestObjective, { type
   return Math.min(objective.qty, owned);
 }
 
+/** 读档时按当前配置修正进度，不发事件。 */
+export function normalizeQuestProgress(state: EngineState, registry: GameDataRegistry): void {
+  for (const quest of Object.values(state.quests.active)) {
+    quest.progress = registry.quests.get(quest.questId)!.objectives.map((objective, index) =>
+      objective.type === 'COLLECT_ITEM' ? collected(state, objective) : Math.min(quest.progress[index]!, objective.qty));
+  }
+}
+
 /** 按任务 ID 固定遍历顺序，避免存档键序影响进度事件。 */
 function updateProgress(
   state: EngineState, registry: GameDataRegistry, emit: EmitEvent,

@@ -1,4 +1,5 @@
-export { createGameDataRegistry, loadCoreGameData, validateGameDataIntegrity } from './registry';
+export { loadCoreGameData } from './core-pack';
+export { createGameDataRegistry, validateGameDataIntegrity } from './registry';
 export type { GameDataRegistry, RawGameDataPack } from './registry';
 export * from '../schemas/common.schema';
 export * from '../schemas/item.schema';

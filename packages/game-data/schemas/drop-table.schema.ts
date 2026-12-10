@@ -10,7 +10,11 @@ export const DropTableSchema = z.object({
     weight: z.number().finite().positive(),
     minQty: z.number().int().safe().positive(),
     maxQty: z.number().int().safe().positive(),
-  }).strict()).nonempty(),
+  }).strict()
+    .refine(({ minQty, maxQty }) => minQty <= maxQty, { path: ['maxQty'], message: 'minQty exceeds maxQty.' })
+    .refine(({ minQty, maxQty }) => Number.isSafeInteger(maxQty - minQty + 1), {
+      path: ['maxQty'], message: 'Drop quantity span must be a safe integer.',
+    })).nonempty(),
 }).strict();
 
 export type DropTable = z.infer<typeof DropTableSchema>;

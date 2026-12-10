@@ -3,7 +3,7 @@ import type { DamageType, EquipmentSlot, PrimaryStats, SkillId } from '@lineage/
 /**
  * 模拟引擎公开 CQRS 契约：
  * - 写入入口唯一为 GameCommand（经 engine.dispatch）；
- * - 读取出口为节流只读 UiSnapshot、按 bankVersion 按需拉取的 InventorySnapshot 以及结构化 GameEvent[]。
+ * - 读取出口为节流只读 UiSnapshot、按需拉取的 InventorySnapshot / CharacterSnapshot / QuestSnapshot，以及结构化 GameEvent[]。
  */
 
 /** 固定模拟步长（100ms / 10Hz）。 */
@@ -139,7 +139,7 @@ export interface EncounterState {
 
 /**
  * 引擎完整权威动态状态（纯 JSON 可序列化，直接作为 SaveEnvelope.payload 持久化）。
- * 禁止将本对象直接暴露给 UI 展示；UI 应消费 UiSnapshot 与 InventorySnapshot。
+ * 禁止将本对象直接暴露给 UI 展示；UI 应消费公开只读快照。
  */
 export interface EngineState {
   rngState: RngState;
@@ -233,6 +233,37 @@ export interface InventorySnapshot {
   readonly bankVersion: number;
   readonly bank: Readonly<Record<string, number>>;
   readonly equipment: Readonly<Partial<Record<EquipmentSlot, string>>>;
+}
+
+export interface ClassSlotSnapshot {
+  readonly jobId: string;
+  readonly jobHistory: readonly string[];
+  readonly level: number;
+  readonly xp: number;
+  readonly sp: number;
+  readonly learnedSkills: Readonly<Record<string, number>>;
+  readonly skillBar: readonly string[];
+  readonly disabledSkills: readonly string[];
+  readonly activeToggles: readonly string[];
+  readonly claimedCertifications: Readonly<Partial<Record<CertificationTierKey, string>>>;
+}
+
+export interface CombatPreferencesSnapshot {
+  readonly autoHpPotionId: string | null;
+  readonly autoHpThresholdPct: number;
+  readonly autoMpPotionId: string | null;
+  readonly autoMpThresholdPct: number;
+  readonly autoCleansePotionId: string | null;
+  readonly autoSoulshotId: string | null;
+  readonly autoSpiritshotId: string | null;
+}
+
+/** 深度冻结的角色配置快照，供 UI 按需读取。 */
+export interface CharacterSnapshot {
+  readonly raceId: string;
+  readonly activeClassSlotIndex: number;
+  readonly classSlots: readonly ClassSlotSnapshot[];
+  readonly combatPreferences: CombatPreferencesSnapshot;
 }
 
 /** 深度冻结的任务面板只读快照（用于读档或离线快进后初始化 UI，不暴露内部可变状态）。 */

@@ -86,6 +86,9 @@ const heavyChestId = 'core:item:training_heavy_chest';
 const zoneId = 'core:zone:training_ground';
 const dropId = 'core:drop:training_empty';
 const start = { type: 'START_COMBAT', monsterId } as const;
+const soulshotId = 'core:item:training_soulshot';
+const spiritshotId = 'core:item:training_spiritshot';
+const trainingWeapon = (type: string) => `core:item:training_${type}`;
 
 // 核心包的怪物、区域、掉落与装备仍为空。夹具以慢速目标和无修饰符装备验证正式技能数据。
 const combatRegistry = {
@@ -93,6 +96,13 @@ const combatRegistry = {
   items: new Map([
     [shieldId, ItemSchema.parse({ id: shieldId, category: 'armor', equipSlot: 'shield', armorType: 'shield', grade: 'NG', sellPrice: 1 })],
     [heavyChestId, ItemSchema.parse({ id: heavyChestId, category: 'armor', equipSlot: 'chest', armorType: 'heavy', grade: 'NG', sellPrice: 1 })],
+    ...['blunt', 'bow', 'sword'].map((weaponType) => [trainingWeapon(weaponType), ItemSchema.parse({
+      id: trainingWeapon(weaponType), category: 'weapon', equipSlot: 'weapon', grade: 'NG', weaponType, sellPrice: 1,
+      ...(weaponType === 'bow' && { occupiesSlots: ['weapon', 'shield'] }),
+    })] as const),
+    [soulshotId, ItemSchema.parse({ id: soulshotId, category: 'soulshot', grade: 'NG', sellPrice: 1, shotPower: { damageMult: 2 } })],
+    [spiritshotId, ItemSchema.parse({ id: spiritshotId, category: 'spiritshot', grade: 'NG', sellPrice: 1,
+      shotPower: { damageMult: 2, castSpdAddPct: 0.5 } })],
   ]),
   zones: new Map([[zoneId, ZoneSchema.parse({ id: zoneId, recommendedLevel: 1 })]]),
   dropTables: new Map([[dropId, DropTableSchema.parse({ id: dropId, rolls: 1, entries: [{ itemId: null, weight: 1, minQty: 1, maxQty: 1 }] })]]),
@@ -118,6 +128,78 @@ function playerHits(events: GameEvent[]) {
   return events.filter((event): event is Extract<GameEvent, { type: 'COMBAT_ATTACK' }> =>
     event.type === 'COMBAT_ATTACK' && event.attacker === 'player');
 }
+
+it('locks Warsmith on a dwarf subclass and on load, but allows the same main-class promotion', () => {
+  const dwarf = job('dwarven_fighter');
+  const subclass = atLevel(new GameEngine(registry, { starterJobId: job('human_fighter') }), 0, 75);
+  expect(subclass.dispatch({ type: 'ADD_SUBCLASS', starterJobId: dwarf }).ok).toBe(true);
+  expect(subclass.dispatch({ type: 'SWITCH_CLASS_SLOT', slotIndex: 1 }).ok).toBe(true);
+  expect(subclass.dispatch(promote('artisan')).ok).toBe(true);
+  const before = subclass.exportState();
+  expect(subclass.dispatch(promote('warsmith'))).toEqual({ ok: false, code: 'JOB_LOCKED', events: [] });
+  expect(subclass.exportState()).toEqual(before);
+
+  // 旧版本可能已经把受限职业写进副职槽，甚至晋升为更高阶职业。
+  const oldSlot = before.classSlots[1]!;
+  oldSlot.jobId = job('warsmith');
+  oldSlot.jobHistory.push(oldSlot.jobId);
+  expect(() => GameEngine.fromState(before, registry)).toThrow('Invalid save reference classSlots.jobHistory: core:job:warsmith');
+  oldSlot.jobId = job('maestro');
+  oldSlot.jobHistory.push(oldSlot.jobId);
+  oldSlot.xp = xpForLevel(76);
+  const jobs = new Map(registry.jobs).set(oldSlot.jobId, { ...registry.jobs.get(oldSlot.jobId)!, canBeSubclass: true });
+  expect(() => GameEngine.fromState(before, { ...registry, jobs })).toThrow('Invalid save reference classSlots.jobHistory: core:job:warsmith');
+
+  const main = atLevel(new GameEngine(registry, { starterJobId: dwarf }), 0, 75);
+  expect(main.dispatch(promote('artisan')).ok).toBe(true);
+  expect(main.dispatch(promote('warsmith')).ok).toBe(true);
+  const restored = deserializeSave(serializeSave(main, metadata), registry);
+  expect(restored.getUiSnapshot().activeJobId).toBe(job('warsmith'));
+});
+
+it.each([
+  ['human_fighter', 'warrior', 20, 'stun_attack', 'blunt'],
+  ['human_fighter', 'rogue', 36, 'stunning_shot', 'bow'],
+  ['dark_elf_fighter', 'assassin', 24, 'sting', 'sword'],
+] as const)('core %s → %s at level %i uses only soulshots for %s with a %s', (starter, first, level, attack, weaponType) => {
+  const engine = combatCharacter(starter, first, level, (state) => {
+    state.equipment.weapon = trainingWeapon(weaponType);
+    state.bank = { [soulshotId]: 3, [spiritshotId]: 3 };
+  });
+  const skillId = skill(attack);
+  expect(engine.dispatch(learn(skillId)).ok).toBe(true);
+  expect(engine.dispatch(bar(skillId)).ok).toBe(true);
+  expect(engine.dispatch(start).ok).toBe(true);
+  const unboosted = engine.getUiSnapshot().combat.playerActionIntervalMs;
+  expect(engine.dispatch({ type: 'SET_AUTO_SHOTS', soulshotItemId: soulshotId, spiritshotItemId: spiritshotId }).ok).toBe(true);
+  expect(engine.getUiSnapshot().combat.playerActionIntervalMs).toBe(unboosted);
+
+  const readyAt = Math.ceil(unboosted / 100) * 100;
+  expect(playerHits(engine.step(readyAt - 100))).toEqual([]);
+  expect(playerHits(engine.step(100))).toEqual([expect.objectContaining({ skillId, damageType: 'physical', shotUsed: soulshotId })]);
+  expect(engine.getInventorySnapshot().bank).toEqual({ [soulshotId]: 2, [spiritshotId]: 3 });
+});
+
+it('accelerates a pure core status spell and consumes only its spiritshot', () => {
+  const engine = combatCharacter('human_mystic', 'wizard', 25, (state) => {
+    state.equipment.weapon = trainingWeapon('sword');
+    state.bank = { [soulshotId]: 3, [spiritshotId]: 3 };
+  });
+  const sleep = skill('sleep');
+  expect(engine.dispatch(learn(sleep)).ok).toBe(true);
+  expect(engine.dispatch(bar(sleep)).ok).toBe(true);
+  expect(engine.dispatch(start).ok).toBe(true);
+  const unboosted = engine.getUiSnapshot().combat.playerActionIntervalMs;
+  expect(engine.dispatch({ type: 'SET_AUTO_SHOTS', soulshotItemId: soulshotId, spiritshotItemId: spiritshotId }).ok).toBe(true);
+  const boosted = engine.getUiSnapshot().combat.playerActionIntervalMs;
+  expect(boosted).toBeLessThan(unboosted);
+  const readyAt = Math.ceil(boosted / 100) * 100;
+  expect(readyAt).toBeLessThan(unboosted);
+  expect(engine.step(readyAt - 100)).toEqual([]);
+  expect(engine.step(100)).toContainEqual({ type: 'ITEM_REMOVED', itemId: spiritshotId, quantity: 1 });
+  expect(engine.exportState().combat.playerCooldowns[sleep]).toBeGreaterThan(0);
+  expect(engine.getInventorySnapshot().bank).toEqual({ [soulshotId]: 3, [spiritshotId]: 2 });
+});
 
 it('auto-learns initial mystic skills and purchases consecutive ranks across promotion', () => {
   const heal = skill('heal');

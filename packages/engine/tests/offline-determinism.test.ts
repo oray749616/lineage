@@ -212,6 +212,40 @@ describe('deterministic offline catch-up', () => {
     expect(reloaded.exportState()).toEqual(fast.exportState());
   });
 
+  it.each([gather, { type: 'START_COMBAT', monsterId: goblin }] as const)(
+    'matches 1,000 fractional steps, a mid-tick save and batch catch-up during $type', (command) => {
+      const online = new GameEngine(registry, { seed: 42 });
+      expect(online.dispatch(command).ok).toBe(true);
+      const offline = GameEngine.fromState(online.exportState(), registry);
+
+      for (let i = 0; i < 333; i++) online.step(16.6);
+      const resumed = deserializeSave(serializeSave(online, metadata), registry);
+      expect(resumed.exportState().tickAccumulatorMs).toBe(27.8);
+      for (let i = 333; i < 1000; i++) {
+        online.step(16.6);
+        resumed.step(16.6);
+      }
+      expect(offline.fastForward(16_600).ticks).toBe(166);
+      const state = offline.exportState();
+      expect(state).toMatchObject({ tick: 166, elapsedMs: 16_600, tickAccumulatorMs: 0 });
+      expect(online.exportState()).toEqual(state);
+      expect(resumed.exportState()).toEqual(state);
+      if (command.type === 'START_COMBAT') expect(state.monstersDefeated[goblin]).toBeGreaterThan(0);
+      else expect(state.bank[log]).toBeGreaterThan(0);
+    },
+  );
+
+  it('caps near-max-safe elapsed input at 24h and rejects cumulative overflow before mutation', () => {
+    const engine = new GameEngine(registry);
+    const requestedMs = Number.MAX_SAFE_INTEGER - TICK_MS;
+    engine.step(16.6);
+    expect(engine.fastForward(requestedMs)).toMatchObject({ requestedMs, capped: true, ticks: ticksPerDay });
+    const state = engine.exportState();
+    expect(state).toMatchObject({ tick: ticksPerDay, elapsedMs: MAX_OFFLINE_MS, tickAccumulatorMs: 16.6 });
+    expect(() => engine.fastForward(requestedMs, { maxOfflineMs: requestedMs })).toThrow('Elapsed time overflow');
+    expect(engine.exportState()).toEqual(state);
+  });
+
   it('applies equipment modifiers in a fixed slot order regardless of JSON key order', () => {
     const metadata = { revision: 1, updatedAt: 100, characterName: '测试', gameVersion: '0.1.0' };
     const state = new GameEngine(registry, { seed: 1 }).exportState();

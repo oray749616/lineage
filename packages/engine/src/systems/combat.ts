@@ -173,8 +173,8 @@ function getMatchingShot(state: EngineState, category: 'soulshot' | 'spiritshot'
 
 type SkillChoice = { skill: CombatSkill; level: CombatSkillLevel };
 
-/** 沉默仅阻止法术/增益/纯异常施法，不以是否耗蓝误判物理战技。 */
-function isBlockedBySilence({ skill, level }: SkillChoice): boolean {
+/** 沉默与魔灵弹共用法术判定，不以耗蓝或附带异常状态误判物理战技。 */
+function isSpellCast({ skill, level }: SkillChoice): boolean {
   if (skill.kind !== 'active') return true;
   const effects = level.effects ?? [];
   const hasPhysicalStrike = effects.some((effect) => effect.type === 'DEAL_DAMAGE' && effect.damageType === 'physical');
@@ -225,7 +225,7 @@ function selectPlayerSkill(state: EngineState, registry: GameDataRegistry, stats
     if (skill.requiresShield && !shieldEquipped) return;
     if (effectiveMpCost(level, modifiers) > combat.playerMp || level.hpCost >= combat.playerHp) return;
     const choice = { skill, level };
-    if ((!silenced || !isBlockedBySilence(choice)) && needsSkill(choice, combat.playerHp, combat.playerMp, stats, combat.playerStatuses, registry)) return choice;
+    if ((!silenced || !isSpellCast(choice)) && needsSkill(choice, combat.playerHp, combat.playerMp, stats, combat.playerStatuses, registry)) return choice;
   };
   for (const id of slot.skillBar) {
     const choice = ready(id);
@@ -260,9 +260,7 @@ function skillInterval(stats: DerivedCombatStats, level?: CombatSkillLevel, shot
 
 /** 只有法术类读条使用魔灵弹加速，纯物理读条只使用灵魂弹。 */
 function usesSpiritshot(choice: SkillChoice | undefined): boolean {
-  return Boolean(choice?.level.castTimeMs && (choice.skill.kind !== 'active' || choice.level.effects?.some((effect) =>
-    (effect.type === 'DEAL_DAMAGE' && effect.damageType === 'magic') || effect.type === 'RESTORE_MP'
-    || effect.type === 'CLEANSE' || effect.type === 'APPLY_STATUS' || (effect.type === 'HEAL_SELF' && effect.ratioOfDamage === undefined))));
+  return Boolean(choice?.level.castTimeMs && isSpellCast(choice));
 }
 
 export function getPlayerActionIntervalMs(state: EngineState, registry: GameDataRegistry, stats: DerivedCombatStats, modifiers: ModifierPipeline): number {
@@ -549,7 +547,7 @@ export function tickCombat(
     const skill = registry.combatSkills.get(skillId)!;
     const level = skill.levels[skillLevel - 1]!;
     const choice = { skill, level };
-    if (encounter.monsterCooldowns[skillId] || skill.requiredWeaponTypes || skill.requiresShield || (silenced && isBlockedBySilence(choice))
+    if (encounter.monsterCooldowns[skillId] || skill.requiredWeaponTypes || skill.requiresShield || (silenced && isSpellCast(choice))
       || effectiveMpCost(level, foe.modifiers) > encounter.monsterMp || level.hpCost >= encounter.monsterHp
       || !needsSkill(choice, encounter.monsterHp, encounter.monsterMp, foe.stats, statuses, registry)) return [];
     return [{ choice, weight }];

@@ -1,8 +1,11 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { createGameDataRegistry, LocalePackSchema } from '../packages/game-data/src';
+import { JobSchema } from '../packages/game-data/schemas/job.schema';
+import { LocalePackSchema } from '../packages/game-data/schemas/locale.schema';
+import { createGameDataRegistry } from '../packages/game-data/src/registry';
 import type { Job, LocalePack, ModifierStat, PrimaryStats, Race, SubclassCertification } from '../packages/game-data/src';
+import { preservePublishedJobFields } from './preserve-published-job-fields';
 
 // combatStats 将当前职业的每级成长乘以 (等级 - 1)，再应用六维系数。
 // 相邻定位的斜率保持接近，避免转职时按当前等级重算造成过大的跳变。
@@ -199,6 +202,12 @@ if (!sourceDir) throw new Error('用法：bun scripts/import-l2db-step3a.ts --so
 const coreDir = resolve(import.meta.dir, '../packages/game-data/packs/core');
 const readJson = (directory: string, file: string): unknown => JSON.parse(readFileSync(resolve(directory, file), 'utf8'));
 const readCore = (file: string) => readJson(coreDir, file);
+let existingJobs: Job[] = [];
+try {
+  existingJobs = JobSchema.array().parse(readCore('jobs/jobs.json'));
+} catch (error) {
+  if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
+}
 const sourceClasses = readJson(sourceDir, 'classes.json') as SourceClass[];
 const skillGroups = readJson(sourceDir, 'skills_other.json') as { certification: SourceCertification[] } & Record<string, unknown[]>;
 const classById = new Map(sourceClasses.map((row) => [row.class_id, row]));
@@ -209,7 +218,7 @@ const entities: LocalePack['entities'] = Object.fromEntries(
   Object.entries(currentLocale.entities).filter(([id]) => !/^core:(race|job|cert):/.test(id)),
 );
 const races: Race[] = [];
-const jobs: Job[] = [];
+const generatedJobs: Job[] = [];
 const jobsBySlug = new Map<string, Job>();
 const levelByTier = [0, 20, 40, 76] as const;
 
@@ -233,7 +242,7 @@ for (const race of raceDefinitions) {
       passiveModifiers: [], learnableSkills: [],
     };
     if (tier === 0) starterJobIds.push(id);
-    jobs.push(job);
+    generatedJobs.push(job);
     jobsBySlug.set(slug, job);
     const locale = localized(row);
     entities[id] = race.slug === 'human' && tier === 0 ? { ...locale, name: `人类${locale.name}` } : locale;
@@ -280,6 +289,7 @@ const locales = {
   entities: Object.fromEntries(Object.keys(entities).sort().map((id) => [id, entities[id]])),
   skills: currentLocale.skills,
 };
+const jobs = preservePublishedJobFields(generatedJobs, existingJobs);
 
 // 在写盘前对候选数据运行与 loadCoreGameData 同一套 Schema、引用、DAG 和文案门禁。
 createGameDataRegistry({

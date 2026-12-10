@@ -1,19 +1,3 @@
-import manifestJson from '../packs/core/manifest.json';
-import itemsJson from '../packs/core/items/items.json';
-import zonesJson from '../packs/core/zones/zones.json';
-import gatheringJson from '../packs/core/skills/gathering.json';
-import craftingJson from '../packs/core/skills/crafting.json';
-import combatSkillsJson from '../packs/core/skills/combat_skills.json';
-import racesJson from '../packs/core/races/races.json';
-import armorSetsJson from '../packs/core/armor-sets/armor_sets.json';
-import statusesJson from '../packs/core/statuses/statuses.json';
-import certificationsJson from '../packs/core/jobs/certifications.json';
-import questsJson from '../packs/core/quests/quests.json';
-import shopsJson from '../packs/core/shops/shops.json';
-import monstersJson from '../packs/core/monsters/monsters.json';
-import dropTablesJson from '../packs/core/drop-tables/drop_tables.json';
-import jobsJson from '../packs/core/jobs/jobs.json';
-import zhCN from '../packs/core/locales/zh-CN.json';
 import { SkillIdSchema } from '../schemas/common.schema';
 import type { ModifierEntry, UnlockCondition } from '../schemas/common.schema';
 import { ItemSchema, type Item } from '../schemas/item.schema';
@@ -110,28 +94,6 @@ export function createGameDataRegistry(
   return { registry, locales };
 }
 
-/** 加载内置正式数据包（packages/game-data/packs/core/）。 */
-export function loadCoreGameData(): { registry: GameDataRegistry; locales: LocalePack } {
-  return createGameDataRegistry({
-    manifest: manifestJson,
-    items: itemsJson,
-    zones: zonesJson,
-    gatheringActions: gatheringJson,
-    craftingRecipes: craftingJson,
-    combatSkills: combatSkillsJson,
-    races: racesJson,
-    armorSets: armorSetsJson,
-    statuses: statusesJson,
-    subclassCertifications: certificationsJson,
-    quests: questsJson,
-    shops: shopsJson,
-    monsters: monstersJson,
-    dropTables: dropTablesJson,
-    jobs: jobsJson,
-    locales: zhCN,
-  });
-}
-
 /** 基于三色 DFS（visiting / visited）检测有向依赖图中的环（用于职业树与任务前置链）。 */
 function checkCycles<T>(entries: ReadonlyMap<string, T>, dependencies: (entry: T) => readonly string[], report: (id: string) => void): void {
   const visiting = new Set<string>();
@@ -226,6 +188,7 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
     for (const { itemId, minQty, maxQty } of table.entries) {
       if (itemId !== null) ref(table.id, 'itemId', itemId, registry.items);
       if (minQty > maxQty) errors.push(`${table.id}: minQty exceeds maxQty`);
+      else if (!Number.isSafeInteger(maxQty - minQty + 1)) errors.push(`${table.id}: drop quantity span must be a safe integer`);
     }
   }
   const cleanseableGroups = new Set<string>();
@@ -274,7 +237,9 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
       if (skill?.requiredWeaponTypes) errors.push(`${monster.id}: monster skill cannot require a weapon ${skillId}`);
       if (skill?.requiresShield) errors.push(`${monster.id}: monster skill cannot require a shield ${skillId}`);
     }
-    if (monster.goldRange[0] > monster.goldRange[1]) errors.push(`${monster.id}: inverted goldRange`);
+    const [minGold, maxGold] = monster.goldRange;
+    if (minGold > maxGold) errors.push(`${monster.id}: inverted goldRange`);
+    else if (!Number.isSafeInteger(maxGold - minGold + 1)) errors.push(`${monster.id}: goldRange span must be a safe integer`);
   }
   for (const job of registry.jobs.values()) {
     ref(job.id, 'raceId', job.raceId, registry.races);

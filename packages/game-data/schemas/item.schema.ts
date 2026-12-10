@@ -50,6 +50,18 @@ export const ItemSchema = z.object({
 }).strict().superRefine((item, ctx) => {
   const invalid = (field: string, message: string) => ctx.addIssue({ code: 'custom', path: [field], message });
   const { category, equipSlot, grade, armorType, occupiesSlots } = item;
+  const equipment = category === 'weapon' || category === 'armor' || category === 'jewelry';
+  const shot = category === 'soulshot' || category === 'spiritshot';
+  if (!equipment) {
+    for (const field of ['equipSlot', 'occupiesSlots', 'modifiers'] as const) {
+      if (item[field] !== undefined) invalid(field, `${field} is only allowed on equipment.`);
+    }
+  }
+  if (item.weaponType !== undefined && category !== 'weapon') invalid('weaponType', 'weaponType is only allowed on weapons.');
+  if (armorType !== undefined && category !== 'armor' && category !== 'jewelry') invalid('armorType', 'armorType is only allowed on armor and jewelry.');
+  if (item.armorSetId !== undefined && category !== 'armor') invalid('armorSetId', 'armorSetId is only allowed on armor.');
+  if (item.consumableEffect !== undefined && category !== 'consumable') invalid('consumableEffect', 'consumableEffect is only allowed on consumables.');
+  if (item.shotPower !== undefined && !shot) invalid('shotPower', 'shotPower is only allowed on shots.');
   switch (category) {
     case 'weapon':
       if (equipSlot !== 'weapon') invalid('equipSlot', 'Weapons require the weapon slot.');
@@ -75,7 +87,11 @@ export const ItemSchema = z.object({
       if (!item.shotPower) invalid('shotPower', 'Shots require shotPower.');
       break;
   }
-  if (['weapon', 'armor', 'jewelry', 'soulshot', 'spiritshot'].includes(category) && !grade) invalid('grade', 'Equipment and shots require a grade.');
+  if (equipment || shot) {
+    if (!grade) invalid('grade', 'Equipment and shots require a grade.');
+  } else if (grade !== undefined) {
+    invalid('grade', 'grade is only allowed on equipment and shots.');
+  }
   if (occupiesSlots) {
     if (new Set(occupiesSlots).size !== occupiesSlots.length) invalid('occupiesSlots', 'Duplicate occupied slot.');
     if (!equipSlot || !occupiesSlots.some((slot) => isSlotCompatible(equipSlot, slot))) invalid('occupiesSlots', 'Include a compatible primary slot.');

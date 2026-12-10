@@ -10,6 +10,7 @@ export {
 } from './contracts';
 export type {
   ActiveActivity, ActiveQuestState, ActiveStatusInstance, CertificationTier, CertificationTierKey,
-  ClassSlotState, CombatSide, CommandResult, DerivedCombatStats, EncounterState, EngineState, GameCommand, GameEvent,
+  CharacterSnapshot, ClassSlotSnapshot, ClassSlotState, CombatPreferencesSnapshot, CombatSide, CommandResult,
+  DerivedCombatStats, EncounterState, EngineState, GameCommand, GameEvent,
   InventorySnapshot, OfflineSummary, QuestSnapshot, RngState, SaveEnvelope, SaveMetadata, SaveSummary, StopReason, UiSnapshot,
 } from './contracts';

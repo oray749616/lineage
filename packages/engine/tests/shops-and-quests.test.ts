@@ -1,6 +1,7 @@
 import { expect, it } from 'bun:test';
-import { GameEngine, xpForLevel } from '@lineage/engine';
-import { activity, item, job, m15, monster, quest, scenario, skill } from './fixtures/m15-pack';
+import { deserializeSave, GameEngine, serializeSave, xpForLevel } from '@lineage/engine';
+import { QuestSchema } from '@lineage/game-data';
+import { activity, item, job, m15, metadata, monster, quest, scenario, skill } from './fixtures/m15-pack';
 
 const buy = (itemId = item.ore, quantity = 1, shopId = activity.shop) => ({ type: 'BUY_ITEM', shopId, itemId, quantity } as const);
 const accept = (questId: string) => ({ type: 'ACCEPT_QUEST', questId } as const);
@@ -111,6 +112,39 @@ it('keeps collect progress valid through save and load when required items are e
   expect(Object.isFrozen(questSnapshot)).toBe(true);
   expect(Object.isFrozen(questSnapshot.active[quest.work]?.progress)).toBe(true);
   expect(questSnapshot.active[quest.work]).toEqual({ questId: quest.work, progress: [0, 0, 0, 1] });
+});
+
+it('loads lowered quest targets, clamping recorded objectives and recomputing collection from holdings', () => {
+  const original = QuestSchema.parse({
+    ...m15.quests.get(quest.work),
+    objectives: [
+      { type: 'KILL_MONSTER', monsterId: monster.mob, qty: 10 },
+      { type: 'GATHER_ACTION', actionId: activity.gather, qty: 10 },
+      { type: 'CRAFT_ITEM', itemId: item.bar, qty: 10 },
+      { type: 'COLLECT_ITEM', itemId: item.bar, qty: 10 },
+      { type: 'COLLECT_ITEM', itemId: item.sword, qty: 2 },
+    ],
+  });
+  const oldRegistry = { ...m15, quests: new Map(m15.quests).set(quest.work, original) };
+  const state = new GameEngine(oldRegistry).exportState();
+  state.bank[item.bar] = 2;
+  state.equipment.weapon = item.sword;
+  state.quests.active[quest.work] = { questId: quest.work, progress: [9, 8, 7, 2, 0] };
+  const saved = serializeSave(GameEngine.fromState(state, oldRegistry), metadata);
+  expect(saved.payload.quests.active[quest.work]?.progress).toEqual([9, 8, 7, 2, 0]);
+
+  const lowered = QuestSchema.parse({ ...original, objectives: original.objectives.map((objective) =>
+    objective.type === 'COLLECT_ITEM' && objective.itemId === item.sword
+      ? { ...objective, qty: 1, consumeOnTurnIn: false } : { ...objective, qty: 3 }),
+  });
+  const registry = { ...m15, quests: new Map(m15.quests).set(quest.work, lowered) };
+  const restored = deserializeSave(saved, registry);
+  expect(restored.getQuestSnapshot().active[quest.work]?.progress).toEqual([3, 3, 3, 2, 1]);
+  expect(restored.step(0)).toEqual([]);
+
+  const invalid = restored.exportState();
+  invalid.quests.active[quest.work]!.progress.pop();
+  expect(() => GameEngine.fromState(invalid, registry)).toThrow('Invalid save reference quests.active');
 });
 
 it('reconciles active toggle statuses when a quest level-up auto-learns a higher rank', () => {

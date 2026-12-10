@@ -1,6 +1,6 @@
 import { expect, it } from 'bun:test';
 import { DEATH_XP_PENALTY_PCT, deserializeSave, GameEngine, serializeSave, xpForLevel } from '@lineage/engine';
-import type { ModifierEntry } from '@lineage/game-data';
+import type { ModifierEntry, StatusEffect } from '@lineage/game-data';
 import type { ActiveStatusInstance, GameEngine as Engine, GameEvent } from '@lineage/engine';
 import { applyStatus, computeStatusLandChance } from '../src/systems/status';
 import { instance, item, job, m15, metadata, monster, race, scenario, skill, status } from './fixtures/m15-pack';
@@ -387,6 +387,31 @@ it('normalizes status tick accumulators when a balance update shortens tickInter
   const shorterStatuses = new Map(m15.statuses).set(status.focus, { ...m15.statuses.get(status.focus)!, tickIntervalMs: 500 });
   const reloaded = deserializeSave(saved, { ...m15, statuses: shorterStatuses });
   expect(reloaded.exportState().combat.playerStatuses[0]!.tickAccumulatorMs).toBe(300);
+});
+
+it('clamps old player and monster status stacks before recalculating stats and resources', () => {
+  const oldDefinition: StatusEffect = { ...m15.statuses.get(status.weak)!, modifiers: [{ stat: 'maxHp', op: 'flat', value: 20 }] };
+  const oldRegistry = { ...m15, statuses: new Map(m15.statuses).set(status.weak, oldDefinition) };
+  const engine = new GameEngine(oldRegistry);
+  expect(engine.dispatch(start()).ok).toBe(true);
+  const state = engine.exportState();
+  state.combat.playerStatuses = [{ ...instance(status.weak), stacks: 2 }];
+  state.combat.encounter!.monsterStatuses = [{ ...instance(status.weak), stacks: 2 }];
+  state.combat.playerHp += 40;
+  state.combat.encounter!.monsterHp += 40;
+  const oldEngine = GameEngine.fromState(state, oldRegistry);
+  const before = oldEngine.getUiSnapshot().combat;
+  expect(before.playerHp).toBe(before.playerMaxHp);
+  expect(before.monsterHp).toBe(before.monsterMaxHp);
+
+  const statuses = new Map(oldRegistry.statuses).set(status.weak, { ...oldDefinition, maxStacks: 1 });
+  const restored = deserializeSave(serializeSave(oldEngine, metadata), { ...oldRegistry, statuses });
+  expect(restored.getUiSnapshot().combat).toMatchObject({
+    playerStatuses: [expect.objectContaining({ statusId: status.weak, stacks: 1 })],
+    monsterStatuses: [expect.objectContaining({ statusId: status.weak, stacks: 1 })],
+    playerMaxHp: before.playerMaxHp - 20, playerHp: before.playerHp - 20,
+    monsterMaxHp: before.monsterMaxHp - 20, monsterHp: before.monsterHp - 20,
+  });
 });
 
 it('does not starve longer monster skills, allows silenced MP physical skills, and consumes soulshots on miss', () => {
