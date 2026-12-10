@@ -1,1 +1,1847 @@
-[]
+[
+  {
+    "id": "core:job:human_fighter",
+    "raceId": "core:race:human",
+    "tier": 0,
+    "parentJobId": null,
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [],
+    "basePrimaryStats": {
+      "str": 40,
+      "dex": 30,
+      "con": 43,
+      "int": 21,
+      "wit": 11,
+      "men": 25
+    },
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10,
+      "maxMp": 3.5,
+      "pAtk": 1.25,
+      "mAtk": 0.55,
+      "pDef": 0.6,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:human_mystic",
+    "raceId": "core:race:human",
+    "tier": 0,
+    "parentJobId": null,
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [],
+    "basePrimaryStats": {
+      "str": 22,
+      "dex": 21,
+      "con": 27,
+      "int": 41,
+      "wit": 20,
+      "men": 39
+    },
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8,
+      "maxMp": 5.25,
+      "pAtk": 0.75,
+      "mAtk": 1.25,
+      "pDef": 0.45,
+      "mDef": 0.65
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:warrior",
+    "raceId": "core:race:human",
+    "tier": 1,
+    "parentJobId": "core:job:human_fighter",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 20
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10.5,
+      "maxMp": 3.5,
+      "pAtk": 1.45,
+      "mAtk": 0.55,
+      "pDef": 0.62,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:knight",
+    "raceId": "core:race:human",
+    "tier": 1,
+    "parentJobId": "core:job:human_fighter",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 20
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 11.5,
+      "maxMp": 3.6,
+      "pAtk": 1.2,
+      "mAtk": 0.55,
+      "pDef": 0.73,
+      "mDef": 0.62
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:rogue",
+    "raceId": "core:race:human",
+    "tier": 1,
+    "parentJobId": "core:job:human_fighter",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 20
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 9.5,
+      "maxMp": 3.6,
+      "pAtk": 1.5,
+      "mAtk": 0.55,
+      "pDef": 0.55,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:wizard",
+    "raceId": "core:race:human",
+    "tier": 1,
+    "parentJobId": "core:job:human_mystic",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 20
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8,
+      "maxMp": 5.5,
+      "pAtk": 0.75,
+      "mAtk": 1.5,
+      "pDef": 0.45,
+      "mDef": 0.65
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:cleric",
+    "raceId": "core:race:human",
+    "tier": 1,
+    "parentJobId": "core:job:human_mystic",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 20
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.5,
+      "maxMp": 5.75,
+      "pAtk": 0.8,
+      "mAtk": 1.2,
+      "pDef": 0.5,
+      "mDef": 0.72
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:gladiator",
+    "raceId": "core:race:human",
+    "tier": 2,
+    "parentJobId": "core:job:warrior",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10.5,
+      "maxMp": 3.5,
+      "pAtk": 1.45,
+      "mAtk": 0.55,
+      "pDef": 0.62,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:warlord",
+    "raceId": "core:race:human",
+    "tier": 2,
+    "parentJobId": "core:job:warrior",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10.5,
+      "maxMp": 3.5,
+      "pAtk": 1.45,
+      "mAtk": 0.55,
+      "pDef": 0.62,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:paladin",
+    "raceId": "core:race:human",
+    "tier": 2,
+    "parentJobId": "core:job:knight",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 11.5,
+      "maxMp": 3.6,
+      "pAtk": 1.2,
+      "mAtk": 0.55,
+      "pDef": 0.73,
+      "mDef": 0.62
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:dark_avenger",
+    "raceId": "core:race:human",
+    "tier": 2,
+    "parentJobId": "core:job:knight",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 11.5,
+      "maxMp": 3.6,
+      "pAtk": 1.2,
+      "mAtk": 0.55,
+      "pDef": 0.73,
+      "mDef": 0.62
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:treasure_hunter",
+    "raceId": "core:race:human",
+    "tier": 2,
+    "parentJobId": "core:job:rogue",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 9.5,
+      "maxMp": 3.6,
+      "pAtk": 1.5,
+      "mAtk": 0.55,
+      "pDef": 0.55,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:hawkeye",
+    "raceId": "core:race:human",
+    "tier": 2,
+    "parentJobId": "core:job:rogue",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 9.5,
+      "maxMp": 3.6,
+      "pAtk": 1.5,
+      "mAtk": 0.55,
+      "pDef": 0.55,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:sorcerer",
+    "raceId": "core:race:human",
+    "tier": 2,
+    "parentJobId": "core:job:wizard",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8,
+      "maxMp": 5.5,
+      "pAtk": 0.75,
+      "mAtk": 1.5,
+      "pDef": 0.45,
+      "mDef": 0.65
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:necromancer",
+    "raceId": "core:race:human",
+    "tier": 2,
+    "parentJobId": "core:job:wizard",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8,
+      "maxMp": 5.5,
+      "pAtk": 0.75,
+      "mAtk": 1.5,
+      "pDef": 0.45,
+      "mDef": 0.65
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:warlock",
+    "raceId": "core:race:human",
+    "tier": 2,
+    "parentJobId": "core:job:wizard",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.75,
+      "maxMp": 5.5,
+      "pAtk": 0.85,
+      "mAtk": 1.3,
+      "pDef": 0.52,
+      "mDef": 0.68
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:bishop",
+    "raceId": "core:race:human",
+    "tier": 2,
+    "parentJobId": "core:job:cleric",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.5,
+      "maxMp": 5.75,
+      "pAtk": 0.8,
+      "mAtk": 1.2,
+      "pDef": 0.5,
+      "mDef": 0.72
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:prophet",
+    "raceId": "core:race:human",
+    "tier": 2,
+    "parentJobId": "core:job:cleric",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.5,
+      "maxMp": 5.75,
+      "pAtk": 0.8,
+      "mAtk": 1.2,
+      "pDef": 0.5,
+      "mDef": 0.72
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:duelist",
+    "raceId": "core:race:human",
+    "tier": 3,
+    "parentJobId": "core:job:gladiator",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10.5,
+      "maxMp": 3.5,
+      "pAtk": 1.45,
+      "mAtk": 0.55,
+      "pDef": 0.62,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:dreadnought",
+    "raceId": "core:race:human",
+    "tier": 3,
+    "parentJobId": "core:job:warlord",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10.5,
+      "maxMp": 3.5,
+      "pAtk": 1.45,
+      "mAtk": 0.55,
+      "pDef": 0.62,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:phoenix_knight",
+    "raceId": "core:race:human",
+    "tier": 3,
+    "parentJobId": "core:job:paladin",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 11.5,
+      "maxMp": 3.6,
+      "pAtk": 1.2,
+      "mAtk": 0.55,
+      "pDef": 0.73,
+      "mDef": 0.62
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:hell_knight",
+    "raceId": "core:race:human",
+    "tier": 3,
+    "parentJobId": "core:job:dark_avenger",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 11.5,
+      "maxMp": 3.6,
+      "pAtk": 1.2,
+      "mAtk": 0.55,
+      "pDef": 0.73,
+      "mDef": 0.62
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:sagittarius",
+    "raceId": "core:race:human",
+    "tier": 3,
+    "parentJobId": "core:job:hawkeye",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 9.5,
+      "maxMp": 3.6,
+      "pAtk": 1.5,
+      "mAtk": 0.55,
+      "pDef": 0.55,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:adventurer",
+    "raceId": "core:race:human",
+    "tier": 3,
+    "parentJobId": "core:job:treasure_hunter",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 9.5,
+      "maxMp": 3.6,
+      "pAtk": 1.5,
+      "mAtk": 0.55,
+      "pDef": 0.55,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:archmage",
+    "raceId": "core:race:human",
+    "tier": 3,
+    "parentJobId": "core:job:sorcerer",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8,
+      "maxMp": 5.5,
+      "pAtk": 0.75,
+      "mAtk": 1.5,
+      "pDef": 0.45,
+      "mDef": 0.65
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:soultaker",
+    "raceId": "core:race:human",
+    "tier": 3,
+    "parentJobId": "core:job:necromancer",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8,
+      "maxMp": 5.5,
+      "pAtk": 0.75,
+      "mAtk": 1.5,
+      "pDef": 0.45,
+      "mDef": 0.65
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:arcana_lord",
+    "raceId": "core:race:human",
+    "tier": 3,
+    "parentJobId": "core:job:warlock",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.75,
+      "maxMp": 5.5,
+      "pAtk": 0.85,
+      "mAtk": 1.3,
+      "pDef": 0.52,
+      "mDef": 0.68
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:cardinal",
+    "raceId": "core:race:human",
+    "tier": 3,
+    "parentJobId": "core:job:bishop",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.5,
+      "maxMp": 5.75,
+      "pAtk": 0.8,
+      "mAtk": 1.2,
+      "pDef": 0.5,
+      "mDef": 0.72
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:hierophant",
+    "raceId": "core:race:human",
+    "tier": 3,
+    "parentJobId": "core:job:prophet",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.5,
+      "maxMp": 5.75,
+      "pAtk": 0.8,
+      "mAtk": 1.2,
+      "pDef": 0.5,
+      "mDef": 0.72
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:elven_fighter",
+    "raceId": "core:race:elf",
+    "tier": 0,
+    "parentJobId": null,
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [],
+    "basePrimaryStats": {
+      "str": 36,
+      "dex": 35,
+      "con": 36,
+      "int": 23,
+      "wit": 14,
+      "men": 26
+    },
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10,
+      "maxMp": 3.5,
+      "pAtk": 1.25,
+      "mAtk": 0.55,
+      "pDef": 0.6,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:elven_mystic",
+    "raceId": "core:race:elf",
+    "tier": 0,
+    "parentJobId": null,
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [],
+    "basePrimaryStats": {
+      "str": 21,
+      "dex": 24,
+      "con": 25,
+      "int": 37,
+      "wit": 23,
+      "men": 40
+    },
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8,
+      "maxMp": 5.25,
+      "pAtk": 0.75,
+      "mAtk": 1.25,
+      "pDef": 0.45,
+      "mDef": 0.65
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:elven_knight",
+    "raceId": "core:race:elf",
+    "tier": 1,
+    "parentJobId": "core:job:elven_fighter",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 20
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 11.5,
+      "maxMp": 3.6,
+      "pAtk": 1.2,
+      "mAtk": 0.55,
+      "pDef": 0.73,
+      "mDef": 0.62
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:elven_scout",
+    "raceId": "core:race:elf",
+    "tier": 1,
+    "parentJobId": "core:job:elven_fighter",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 20
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 9.5,
+      "maxMp": 3.6,
+      "pAtk": 1.5,
+      "mAtk": 0.55,
+      "pDef": 0.55,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:elven_wizard",
+    "raceId": "core:race:elf",
+    "tier": 1,
+    "parentJobId": "core:job:elven_mystic",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 20
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8,
+      "maxMp": 5.5,
+      "pAtk": 0.75,
+      "mAtk": 1.5,
+      "pDef": 0.45,
+      "mDef": 0.65
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:oracle",
+    "raceId": "core:race:elf",
+    "tier": 1,
+    "parentJobId": "core:job:elven_mystic",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 20
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.5,
+      "maxMp": 5.75,
+      "pAtk": 0.8,
+      "mAtk": 1.2,
+      "pDef": 0.5,
+      "mDef": 0.72
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:temple_knight",
+    "raceId": "core:race:elf",
+    "tier": 2,
+    "parentJobId": "core:job:elven_knight",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 11.5,
+      "maxMp": 3.6,
+      "pAtk": 1.2,
+      "mAtk": 0.55,
+      "pDef": 0.73,
+      "mDef": 0.62
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:swordsinger",
+    "raceId": "core:race:elf",
+    "tier": 2,
+    "parentJobId": "core:job:elven_knight",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10.5,
+      "maxMp": 4,
+      "pAtk": 1.3,
+      "mAtk": 0.65,
+      "pDef": 0.65,
+      "mDef": 0.6
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:plains_walker",
+    "raceId": "core:race:elf",
+    "tier": 2,
+    "parentJobId": "core:job:elven_scout",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 9.5,
+      "maxMp": 3.6,
+      "pAtk": 1.5,
+      "mAtk": 0.55,
+      "pDef": 0.55,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:silver_ranger",
+    "raceId": "core:race:elf",
+    "tier": 2,
+    "parentJobId": "core:job:elven_scout",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 9.5,
+      "maxMp": 3.6,
+      "pAtk": 1.5,
+      "mAtk": 0.55,
+      "pDef": 0.55,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:spellsinger",
+    "raceId": "core:race:elf",
+    "tier": 2,
+    "parentJobId": "core:job:elven_wizard",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8,
+      "maxMp": 5.5,
+      "pAtk": 0.75,
+      "mAtk": 1.5,
+      "pDef": 0.45,
+      "mDef": 0.65
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:elemental_summoner",
+    "raceId": "core:race:elf",
+    "tier": 2,
+    "parentJobId": "core:job:elven_wizard",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.75,
+      "maxMp": 5.5,
+      "pAtk": 0.85,
+      "mAtk": 1.3,
+      "pDef": 0.52,
+      "mDef": 0.68
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:elder",
+    "raceId": "core:race:elf",
+    "tier": 2,
+    "parentJobId": "core:job:oracle",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.5,
+      "maxMp": 5.75,
+      "pAtk": 0.8,
+      "mAtk": 1.2,
+      "pDef": 0.5,
+      "mDef": 0.72
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:eva_templar",
+    "raceId": "core:race:elf",
+    "tier": 3,
+    "parentJobId": "core:job:temple_knight",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 11.5,
+      "maxMp": 3.6,
+      "pAtk": 1.2,
+      "mAtk": 0.55,
+      "pDef": 0.73,
+      "mDef": 0.62
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:sword_muse",
+    "raceId": "core:race:elf",
+    "tier": 3,
+    "parentJobId": "core:job:swordsinger",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10.5,
+      "maxMp": 4,
+      "pAtk": 1.3,
+      "mAtk": 0.65,
+      "pDef": 0.65,
+      "mDef": 0.6
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:wind_rider",
+    "raceId": "core:race:elf",
+    "tier": 3,
+    "parentJobId": "core:job:plains_walker",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 9.5,
+      "maxMp": 3.6,
+      "pAtk": 1.5,
+      "mAtk": 0.55,
+      "pDef": 0.55,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:moonlight_sentinel",
+    "raceId": "core:race:elf",
+    "tier": 3,
+    "parentJobId": "core:job:silver_ranger",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 9.5,
+      "maxMp": 3.6,
+      "pAtk": 1.5,
+      "mAtk": 0.55,
+      "pDef": 0.55,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:mystic_muse",
+    "raceId": "core:race:elf",
+    "tier": 3,
+    "parentJobId": "core:job:spellsinger",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8,
+      "maxMp": 5.5,
+      "pAtk": 0.75,
+      "mAtk": 1.5,
+      "pDef": 0.45,
+      "mDef": 0.65
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:elemental_master",
+    "raceId": "core:race:elf",
+    "tier": 3,
+    "parentJobId": "core:job:elemental_summoner",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.75,
+      "maxMp": 5.5,
+      "pAtk": 0.85,
+      "mAtk": 1.3,
+      "pDef": 0.52,
+      "mDef": 0.68
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:eva_saint",
+    "raceId": "core:race:elf",
+    "tier": 3,
+    "parentJobId": "core:job:elder",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.5,
+      "maxMp": 5.75,
+      "pAtk": 0.8,
+      "mAtk": 1.2,
+      "pDef": 0.5,
+      "mDef": 0.72
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:dark_elf_fighter",
+    "raceId": "core:race:dark_elf",
+    "tier": 0,
+    "parentJobId": null,
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [],
+    "basePrimaryStats": {
+      "str": 41,
+      "dex": 34,
+      "con": 32,
+      "int": 25,
+      "wit": 12,
+      "men": 26
+    },
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10,
+      "maxMp": 3.5,
+      "pAtk": 1.25,
+      "mAtk": 0.55,
+      "pDef": 0.6,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:dark_elf_mystic",
+    "raceId": "core:race:dark_elf",
+    "tier": 0,
+    "parentJobId": null,
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [],
+    "basePrimaryStats": {
+      "str": 23,
+      "dex": 23,
+      "con": 24,
+      "int": 44,
+      "wit": 19,
+      "men": 37
+    },
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8,
+      "maxMp": 5.25,
+      "pAtk": 0.75,
+      "mAtk": 1.25,
+      "pDef": 0.45,
+      "mDef": 0.65
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:palus_knight",
+    "raceId": "core:race:dark_elf",
+    "tier": 1,
+    "parentJobId": "core:job:dark_elf_fighter",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 20
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 11.5,
+      "maxMp": 3.6,
+      "pAtk": 1.2,
+      "mAtk": 0.55,
+      "pDef": 0.73,
+      "mDef": 0.62
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:assassin",
+    "raceId": "core:race:dark_elf",
+    "tier": 1,
+    "parentJobId": "core:job:dark_elf_fighter",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 20
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 9.5,
+      "maxMp": 3.6,
+      "pAtk": 1.5,
+      "mAtk": 0.55,
+      "pDef": 0.55,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:dark_wizard",
+    "raceId": "core:race:dark_elf",
+    "tier": 1,
+    "parentJobId": "core:job:dark_elf_mystic",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 20
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8,
+      "maxMp": 5.5,
+      "pAtk": 0.75,
+      "mAtk": 1.5,
+      "pDef": 0.45,
+      "mDef": 0.65
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:shillien_oracle",
+    "raceId": "core:race:dark_elf",
+    "tier": 1,
+    "parentJobId": "core:job:dark_elf_mystic",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 20
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.5,
+      "maxMp": 5.75,
+      "pAtk": 0.8,
+      "mAtk": 1.2,
+      "pDef": 0.5,
+      "mDef": 0.72
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:shillien_knight",
+    "raceId": "core:race:dark_elf",
+    "tier": 2,
+    "parentJobId": "core:job:palus_knight",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 11.5,
+      "maxMp": 3.6,
+      "pAtk": 1.2,
+      "mAtk": 0.55,
+      "pDef": 0.73,
+      "mDef": 0.62
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:bladedancer",
+    "raceId": "core:race:dark_elf",
+    "tier": 2,
+    "parentJobId": "core:job:palus_knight",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10.5,
+      "maxMp": 4,
+      "pAtk": 1.3,
+      "mAtk": 0.65,
+      "pDef": 0.65,
+      "mDef": 0.6
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:abyss_walker",
+    "raceId": "core:race:dark_elf",
+    "tier": 2,
+    "parentJobId": "core:job:assassin",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 9.5,
+      "maxMp": 3.6,
+      "pAtk": 1.5,
+      "mAtk": 0.55,
+      "pDef": 0.55,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:phantom_ranger",
+    "raceId": "core:race:dark_elf",
+    "tier": 2,
+    "parentJobId": "core:job:assassin",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 9.5,
+      "maxMp": 3.6,
+      "pAtk": 1.5,
+      "mAtk": 0.55,
+      "pDef": 0.55,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:spellhowler",
+    "raceId": "core:race:dark_elf",
+    "tier": 2,
+    "parentJobId": "core:job:dark_wizard",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8,
+      "maxMp": 5.5,
+      "pAtk": 0.75,
+      "mAtk": 1.5,
+      "pDef": 0.45,
+      "mDef": 0.65
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:phantom_summoner",
+    "raceId": "core:race:dark_elf",
+    "tier": 2,
+    "parentJobId": "core:job:dark_wizard",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.75,
+      "maxMp": 5.5,
+      "pAtk": 0.85,
+      "mAtk": 1.3,
+      "pDef": 0.52,
+      "mDef": 0.68
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:shillien_elder",
+    "raceId": "core:race:dark_elf",
+    "tier": 2,
+    "parentJobId": "core:job:shillien_oracle",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.5,
+      "maxMp": 5.75,
+      "pAtk": 0.8,
+      "mAtk": 1.2,
+      "pDef": 0.5,
+      "mDef": 0.72
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:shillien_templar",
+    "raceId": "core:race:dark_elf",
+    "tier": 3,
+    "parentJobId": "core:job:shillien_knight",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 11.5,
+      "maxMp": 3.6,
+      "pAtk": 1.2,
+      "mAtk": 0.55,
+      "pDef": 0.73,
+      "mDef": 0.62
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:spectral_dancer",
+    "raceId": "core:race:dark_elf",
+    "tier": 3,
+    "parentJobId": "core:job:bladedancer",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10.5,
+      "maxMp": 4,
+      "pAtk": 1.3,
+      "mAtk": 0.65,
+      "pDef": 0.65,
+      "mDef": 0.6
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:ghost_hunter",
+    "raceId": "core:race:dark_elf",
+    "tier": 3,
+    "parentJobId": "core:job:abyss_walker",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 9.5,
+      "maxMp": 3.6,
+      "pAtk": 1.5,
+      "mAtk": 0.55,
+      "pDef": 0.55,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:ghost_sentinel",
+    "raceId": "core:race:dark_elf",
+    "tier": 3,
+    "parentJobId": "core:job:phantom_ranger",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 9.5,
+      "maxMp": 3.6,
+      "pAtk": 1.5,
+      "mAtk": 0.55,
+      "pDef": 0.55,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:storm_screamer",
+    "raceId": "core:race:dark_elf",
+    "tier": 3,
+    "parentJobId": "core:job:spellhowler",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8,
+      "maxMp": 5.5,
+      "pAtk": 0.75,
+      "mAtk": 1.5,
+      "pDef": 0.45,
+      "mDef": 0.65
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:spectral_master",
+    "raceId": "core:race:dark_elf",
+    "tier": 3,
+    "parentJobId": "core:job:phantom_summoner",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.75,
+      "maxMp": 5.5,
+      "pAtk": 0.85,
+      "mAtk": 1.3,
+      "pDef": 0.52,
+      "mDef": 0.68
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:shillien_saint",
+    "raceId": "core:race:dark_elf",
+    "tier": 3,
+    "parentJobId": "core:job:shillien_elder",
+    "archetype": "mystic",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 8.5,
+      "maxMp": 5.75,
+      "pAtk": 0.8,
+      "mAtk": 1.2,
+      "pDef": 0.5,
+      "mDef": 0.72
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:dwarven_fighter",
+    "raceId": "core:race:dwarf",
+    "tier": 0,
+    "parentJobId": null,
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [],
+    "basePrimaryStats": {
+      "str": 39,
+      "dex": 29,
+      "con": 45,
+      "int": 20,
+      "wit": 10,
+      "men": 27
+    },
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10,
+      "maxMp": 3.5,
+      "pAtk": 1.25,
+      "mAtk": 0.55,
+      "pDef": 0.6,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:scavenger",
+    "raceId": "core:race:dwarf",
+    "tier": 1,
+    "parentJobId": "core:job:dwarven_fighter",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 20
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10.5,
+      "maxMp": 3.5,
+      "pAtk": 1.45,
+      "mAtk": 0.55,
+      "pDef": 0.62,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:artisan",
+    "raceId": "core:race:dwarf",
+    "tier": 1,
+    "parentJobId": "core:job:dwarven_fighter",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 20
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10.5,
+      "maxMp": 3.5,
+      "pAtk": 1.45,
+      "mAtk": 0.55,
+      "pDef": 0.62,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:bounty_hunter",
+    "raceId": "core:race:dwarf",
+    "tier": 2,
+    "parentJobId": "core:job:scavenger",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10.5,
+      "maxMp": 3.5,
+      "pAtk": 1.45,
+      "mAtk": 0.55,
+      "pDef": 0.62,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:warsmith",
+    "raceId": "core:race:dwarf",
+    "tier": 2,
+    "parentJobId": "core:job:artisan",
+    "archetype": "fighter",
+    "canBeSubclass": false,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 40
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10.5,
+      "maxMp": 3.5,
+      "pAtk": 1.45,
+      "mAtk": 0.55,
+      "pDef": 0.62,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:fortune_seeker",
+    "raceId": "core:race:dwarf",
+    "tier": 3,
+    "parentJobId": "core:job:bounty_hunter",
+    "archetype": "fighter",
+    "canBeSubclass": true,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10.5,
+      "maxMp": 3.5,
+      "pAtk": 1.45,
+      "mAtk": 0.55,
+      "pDef": 0.62,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  },
+  {
+    "id": "core:job:maestro",
+    "raceId": "core:race:dwarf",
+    "tier": 3,
+    "parentJobId": "core:job:warsmith",
+    "archetype": "fighter",
+    "canBeSubclass": false,
+    "unlockConditions": [
+      {
+        "type": "CHARACTER_LEVEL",
+        "minLevel": 76
+      }
+    ],
+    "baseStatGrowthPerLevel": {
+      "maxHp": 10.5,
+      "maxMp": 3.5,
+      "pAtk": 1.45,
+      "mAtk": 0.55,
+      "pDef": 0.62,
+      "mDef": 0.55
+    },
+    "passiveModifiers": [],
+    "learnableSkills": []
+  }
+]

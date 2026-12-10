@@ -1,9 +1,382 @@
 {
-  "entities": {},
+  "entities": {
+    "core:cert:master_attack": {
+      "name": "副职-攻击专家",
+      "desc": "增加物理攻击力。"
+    },
+    "core:cert:master_casting": {
+      "name": "副职-施法专家",
+      "desc": "加快施法速度。"
+    },
+    "core:cert:master_critical": {
+      "name": "副职-致命专家",
+      "desc": "增加物理暴击率。"
+    },
+    "core:cert:master_defense": {
+      "name": "副职-物理防御专家",
+      "desc": "增加物理防御力。"
+    },
+    "core:cert:master_magic_attack": {
+      "name": "副职-魔力专家",
+      "desc": "增加魔法攻击力。"
+    },
+    "core:cert:master_magic_defense": {
+      "name": "副职-魔法防御专家",
+      "desc": "增加魔法防御力。"
+    },
+    "core:cert:novice_attack": {
+      "name": "副职-攻击新手",
+      "desc": "增加物理攻击力。"
+    },
+    "core:cert:novice_defense": {
+      "name": "副职-防御新手",
+      "desc": "增加物理防御力。"
+    },
+    "core:cert:novice_magic_attack": {
+      "name": "副职-魔力新手",
+      "desc": "增加魔法攻击力。"
+    },
+    "core:cert:novice_magic_defense": {
+      "name": "副职-魔法防御新手",
+      "desc": "提升魔法防御力。"
+    },
+    "core:job:abyss_walker": {
+      "name": "深渊行者",
+      "desc": "擅长从背后突袭。使用匕首，并装备轻甲。"
+    },
+    "core:job:adventurer": {
+      "name": "冒险英豪",
+      "desc": "擅长从背后突袭。使用匕首，并装备轻甲。"
+    },
+    "core:job:arcana_lord": {
+      "name": "秘仪召主",
+      "desc": "驱使召唤兽作战。专攻魔法武器、法袍和符印。召唤猫来进行战斗。"
+    },
+    "core:job:archmage": {
+      "name": "大魔导士",
+      "desc": "擅长攻击魔法。专攻魔法武器、法袍和符印，可施展强力攻击魔法。"
+    },
+    "core:job:artisan": {
+      "name": "工匠",
+      "desc": "擅长近战。专攻钝器、刀剑和枪类武器，并装备重甲或轻甲。擅长利用材料制作物品。"
+    },
+    "core:job:assassin": {
+      "name": "暗杀者",
+      "desc": "擅长背后突袭和远程攻击。使用匕首和弓类，并装备轻甲。"
+    },
+    "core:job:bishop": {
+      "name": "主教",
+      "desc": "擅长支援队友。专攻魔法武器和法袍。利用治疗魔法可恢复队友的生命值。"
+    },
+    "core:job:bladedancer": {
+      "name": "剑刃舞者",
+      "desc": "擅长支援队友。使用双刀和重甲。通过跳舞，可以提升队员的能力。"
+    },
+    "core:job:bounty_hunter": {
+      "name": "赏金猎人",
+      "desc": "擅长近战。专攻钝器、刀剑和枪类武器，并装备重甲或轻甲。擅长搜集材料。"
+    },
+    "core:job:cardinal": {
+      "name": "枢机主教",
+      "desc": "擅长支援队友。专攻魔法武器、法袍和符印。利用治疗魔法可恢复队友的生命值。"
+    },
+    "core:job:cleric": {
+      "name": "牧师",
+      "desc": "擅长支援队友。专攻魔法武器和法袍。利用强化魔法可提升队员的能力。"
+    },
+    "core:job:dark_avenger": {
+      "name": "暗骑士",
+      "desc": "担任前排防御。使用长剑和钝器，并装备重甲和盾牌。用挑衅吸引敌人的攻击。"
+    },
+    "core:job:dark_elf_fighter": {
+      "name": "黑暗战士",
+      "desc": "擅长近战。可转职为多种近战或远程职业。"
+    },
+    "core:job:dark_elf_mystic": {
+      "name": "黑暗法师",
+      "desc": "擅长攻击魔法。可转职为攻击或辅助型法师。"
+    },
+    "core:job:dark_wizard": {
+      "name": "黑暗巫师",
+      "desc": "擅长攻击魔法。专攻魔法武器和法袍，可施展强力攻击魔法。"
+    },
+    "core:job:dreadnought": {
+      "name": "猛将",
+      "desc": "擅长近战。使用长枪，并装备重甲。擅长于使用长枪的范围攻击。"
+    },
+    "core:job:duelist": {
+      "name": "决斗者",
+      "desc": "擅长近战。使用双刀，并装备重甲或轻甲，其特征是运用斗力来进行攻击。"
+    },
+    "core:job:dwarven_fighter": {
+      "name": "矮人战士",
+      "desc": "擅长近战。可以转职为收集者和工匠。"
+    },
+    "core:job:elder": {
+      "name": "长老",
+      "desc": "擅长支援队友。专攻魔法武器和法袍。利用治疗魔法可恢复队友的生命值。"
+    },
+    "core:job:elemental_master": {
+      "name": "元素支配者",
+      "desc": "驱使召唤兽作战。专攻魔法武器、法袍和符印。召唤独角兽来进行战斗。"
+    },
+    "core:job:elemental_summoner": {
+      "name": "元素使",
+      "desc": "驱使召唤兽作战。专攻魔法武器和法袍。召唤独角兽来进行战斗。"
+    },
+    "core:job:elven_fighter": {
+      "name": "精灵战士",
+      "desc": "擅长近战。可转职为多种近战或远程职业。"
+    },
+    "core:job:elven_knight": {
+      "name": "精灵骑士",
+      "desc": "担任前排防御。使用长剑和钝器，并装备重甲和盾牌。用挑衅吸引敌人的攻击。"
+    },
+    "core:job:elven_mystic": {
+      "name": "精灵法师",
+      "desc": "擅长攻击魔法。可转职为攻击或辅助型法师。"
+    },
+    "core:job:elven_scout": {
+      "name": "精灵巡守",
+      "desc": "擅长背后突袭和远程攻击。使用匕首和弓类，并装备轻甲。"
+    },
+    "core:job:elven_wizard": {
+      "name": "精灵巫师",
+      "desc": "擅长攻击魔法。专攻魔法武器和法袍，可施展强力攻击魔法。"
+    },
+    "core:job:eva_saint": {
+      "name": "伊娃圣者",
+      "desc": "擅长支援队友。专攻魔法武器、法袍和符印。利用治疗魔法可恢复队友的生命值。"
+    },
+    "core:job:eva_templar": {
+      "name": "伊娃神殿骑士",
+      "desc": "担任前排防御。使用长剑和钝器，并装备重甲和盾牌。用挑衅吸引敌人的攻击。"
+    },
+    "core:job:fortune_seeker": {
+      "name": "财富猎人",
+      "desc": "擅长近战。专攻钝器、刀剑和枪类武器，并装备重甲或轻甲。擅长搜集材料。"
+    },
+    "core:job:ghost_hunter": {
+      "name": "魅影猎者",
+      "desc": "擅长从背后突袭。使用匕首，并装备轻甲。"
+    },
+    "core:job:ghost_sentinel": {
+      "name": "幽冥箭灵",
+      "desc": "擅长远程攻击。使用弓类，并装备轻甲。"
+    },
+    "core:job:gladiator": {
+      "name": "剑斗士",
+      "desc": "擅长近战。使用双刀，并装备重甲或轻甲，其特征是运用斗力来进行攻击。"
+    },
+    "core:job:hawkeye": {
+      "name": "鹰眼",
+      "desc": "擅长远程攻击。使用弓类，并装备轻甲。"
+    },
+    "core:job:hell_knight": {
+      "name": "炼狱骑士",
+      "desc": "担任前排防御。使用长剑和钝器，并装备重甲和盾牌。用挑衅吸引敌人的攻击。"
+    },
+    "core:job:hierophant": {
+      "name": "昭圣者",
+      "desc": "擅长支援队友。专攻魔法武器、法袍和符印。利用强化魔法可提升队员的能力。"
+    },
+    "core:job:human_fighter": {
+      "name": "人类战士",
+      "desc": "擅长近战。可转职为多种近战或远程职业。"
+    },
+    "core:job:human_mystic": {
+      "name": "人类法师",
+      "desc": "擅长攻击魔法。可转职为攻击或辅助型法师。"
+    },
+    "core:job:knight": {
+      "name": "骑士",
+      "desc": "担任前排防御。使用长剑和钝器，并装备重甲和盾牌。用挑衅吸引敌人的攻击。"
+    },
+    "core:job:maestro": {
+      "name": "巨匠",
+      "desc": "擅长近战。专攻钝器、刀剑和枪类武器，并装备重甲或轻甲。擅长利用材料制作物品。"
+    },
+    "core:job:moonlight_sentinel": {
+      "name": "月光箭灵",
+      "desc": "擅长远程攻击。使用弓类，并装备轻甲。"
+    },
+    "core:job:mystic_muse": {
+      "name": "伊娃秘术诗人",
+      "desc": "擅长攻击魔法。专攻魔法武器、法袍和符印，可施展强力攻击魔法。"
+    },
+    "core:job:necromancer": {
+      "name": "死灵法师",
+      "desc": "擅长攻击魔法。专攻魔法武器和法袍，可施展强力攻击魔法。"
+    },
+    "core:job:oracle": {
+      "name": "神使",
+      "desc": "擅长支援队友。专攻魔法武器和法袍。利用治疗魔法可恢复队友的生命值。"
+    },
+    "core:job:paladin": {
+      "name": "圣骑士",
+      "desc": "担任前排防御。使用长剑和钝器，并装备重甲和盾牌。用挑衅吸引敌人的攻击。"
+    },
+    "core:job:palus_knight": {
+      "name": "沼泽骑士",
+      "desc": "担任前排防御。使用长剑和钝器，并装备重甲和盾牌。用挑衅吸引敌人的攻击。"
+    },
+    "core:job:phantom_ranger": {
+      "name": "暗影游侠",
+      "desc": "擅长远程攻击。使用弓类，并装备轻甲。"
+    },
+    "core:job:phantom_summoner": {
+      "name": "暗影召唤士",
+      "desc": "驱使召唤兽作战。专攻魔法武器和法袍。召唤幽灵来进行战斗。"
+    },
+    "core:job:phoenix_knight": {
+      "name": "圣凰骑士",
+      "desc": "担任前排防御。使用长剑和钝器，并装备重甲和盾牌。用挑衅吸引敌人的攻击。"
+    },
+    "core:job:plains_walker": {
+      "name": "大地行者",
+      "desc": "擅长从背后突袭。使用匕首，并装备轻甲。"
+    },
+    "core:job:prophet": {
+      "name": "先知",
+      "desc": "擅长支援队友。使用单手钝器和法袍。利用强化魔法可提升队员的能力。"
+    },
+    "core:job:rogue": {
+      "name": "盗贼",
+      "desc": "擅长背后突袭和远程攻击。使用匕首和弓类，并装备轻甲。"
+    },
+    "core:job:sagittarius": {
+      "name": "人马",
+      "desc": "擅长远程攻击。使用弓类，并装备轻甲。"
+    },
+    "core:job:scavenger": {
+      "name": "收集者",
+      "desc": "擅长近战。专攻钝器、刀剑和枪类武器，并装备重甲或轻甲。擅长搜集材料。"
+    },
+    "core:job:shillien_elder": {
+      "name": "席琳长老",
+      "desc": "擅长支援队友。使用单手钝器和法袍。利用治疗魔法可恢复队友的生命值。"
+    },
+    "core:job:shillien_knight": {
+      "name": "席琳骑士",
+      "desc": "担任前排防御。使用长剑和钝器，并装备重甲和盾牌。用挑衅吸引敌人的攻击。"
+    },
+    "core:job:shillien_oracle": {
+      "name": "席琳神使",
+      "desc": "擅长支援队友。专攻魔法武器和法袍。利用治疗魔法可恢复队友的生命值。"
+    },
+    "core:job:shillien_saint": {
+      "name": "席琳圣者",
+      "desc": "擅长支援队友。专攻魔法武器、法袍和符印。利用治疗魔法可恢复队友的生命值。"
+    },
+    "core:job:shillien_templar": {
+      "name": "席琳冥殿骑士",
+      "desc": "担任前排防御。使用长剑和钝器，并装备重甲和盾牌。用挑衅吸引敌人的攻击。"
+    },
+    "core:job:silver_ranger": {
+      "name": "银月游侠",
+      "desc": "擅长远程攻击。使用弓类，并装备轻甲。"
+    },
+    "core:job:sorcerer": {
+      "name": "术士",
+      "desc": "擅长攻击魔法。专攻魔法武器和法袍，可施展强力攻击魔法。"
+    },
+    "core:job:soultaker": {
+      "name": "魂狩术士",
+      "desc": "擅长攻击魔法。专攻魔法武器、法袍和符印，可施展强力攻击魔法。"
+    },
+    "core:job:spectral_dancer": {
+      "name": "幽冥舞者",
+      "desc": "擅长支援队友。使用双刀和重甲。通过跳舞，可以提升队员的能力。"
+    },
+    "core:job:spectral_master": {
+      "name": "暗影支配者",
+      "desc": "驱使召唤兽作战。专攻魔法武器、法袍和符印。召唤幽灵来进行战斗。"
+    },
+    "core:job:spellhowler": {
+      "name": "狂咒术士",
+      "desc": "擅长攻击魔法。专攻魔法武器和法袍，可施展强力攻击魔法。"
+    },
+    "core:job:spellsinger": {
+      "name": "咒术诗人",
+      "desc": "擅长攻击魔法。专攻魔法武器和法袍，可施展强力攻击魔法。"
+    },
+    "core:job:storm_screamer": {
+      "name": "暴风狂啸者",
+      "desc": "擅长攻击魔法。专攻魔法武器、法袍和符印，可施展强力攻击魔法。"
+    },
+    "core:job:sword_muse": {
+      "name": "伊娃吟游诗人",
+      "desc": "擅长支援队友。使用长剑、钝器和重甲。通过唱歌，可以提升队员的能力。"
+    },
+    "core:job:swordsinger": {
+      "name": "剑术诗人",
+      "desc": "擅长支援队友。使用长剑、钝器和重甲。通过唱歌，可以提升队员的能力。"
+    },
+    "core:job:temple_knight": {
+      "name": "圣殿骑士",
+      "desc": "担任前排防御。使用长剑和钝器，并装备重甲和盾牌。用挑衅吸引敌人的攻击。"
+    },
+    "core:job:treasure_hunter": {
+      "name": "宝藏猎人",
+      "desc": "擅长从背后突袭。使用匕首，并装备轻甲。"
+    },
+    "core:job:warlock": {
+      "name": "法魔",
+      "desc": "驱使召唤兽作战。专攻魔法武器和法袍。召唤猫来进行战斗。"
+    },
+    "core:job:warlord": {
+      "name": "佣兵",
+      "desc": "擅长近战。使用长枪，并装备重甲。擅长于使用长枪的范围攻击。"
+    },
+    "core:job:warrior": {
+      "name": "斗士",
+      "desc": "擅长近战。专攻近身武器、重甲和轻甲。"
+    },
+    "core:job:warsmith": {
+      "name": "战争工匠",
+      "desc": "擅长近战。专攻钝器、刀剑和枪类武器，并装备重甲或轻甲。擅长利用材料制作物品。"
+    },
+    "core:job:wind_rider": {
+      "name": "疾风浪人",
+      "desc": "擅长从背后突袭。使用匕首，并装备轻甲。"
+    },
+    "core:job:wizard": {
+      "name": "巫师",
+      "desc": "擅长攻击魔法。专攻魔法武器和法袍，可施展强力攻击魔法。"
+    },
+    "core:race:dark_elf": {
+      "name": "黑暗精灵",
+      "desc": "战士力量出众，法师以强力魔法见长，也可修习召唤或治疗。"
+    },
+    "core:race:dwarf": {
+      "name": "矮人",
+      "desc": "体格强健，从战士起步，擅长搜集材料或打造装备。"
+    },
+    "core:race:elf": {
+      "name": "精灵",
+      "desc": "战士以敏捷见长，法师擅长快速施法，可走上元素魔法或治疗之路。"
+    },
+    "core:race:human": {
+      "name": "人类",
+      "desc": "适应力强，可从战士或法师起步，选择多种战斗专精。"
+    }
+  },
   "skills": {
-    "core:skill:mining": { "name": "采矿", "desc": "开采矿石与原晶，为锻造提供原料。" },
-    "core:skill:smithing": { "name": "锻造", "desc": "打造装备、结晶以及灵魂弹与魔灵弹。" },
-    "core:skill:herbalism": { "name": "采药", "desc": "采集各地草药与元素精华。" },
-    "core:skill:alchemy": { "name": "炼金", "desc": "调配生命/魔力药水、解异常药剂与增益药水。" }
+    "core:skill:mining": {
+      "name": "采矿",
+      "desc": "开采矿石与原晶，为锻造提供原料。"
+    },
+    "core:skill:smithing": {
+      "name": "锻造",
+      "desc": "打造装备、结晶以及灵魂弹与魔灵弹。"
+    },
+    "core:skill:herbalism": {
+      "name": "采药",
+      "desc": "采集各地草药与元素精华。"
+    },
+    "core:skill:alchemy": {
+      "name": "炼金",
+      "desc": "调配生命/魔力药水、解异常药剂与增益药水。"
+    }
   }
 }

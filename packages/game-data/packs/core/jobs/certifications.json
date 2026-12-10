@@ -1,1 +1,146 @@
-[]
+[
+  {
+    "id": "core:cert:novice_attack",
+    "allowedSubclassLevels": [
+      65,
+      70
+    ],
+    "maxLevel": 6,
+    "modifiersPerLevel": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:cert:novice_defense",
+    "allowedSubclassLevels": [
+      65,
+      70
+    ],
+    "maxLevel": 6,
+    "modifiersPerLevel": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:cert:novice_magic_attack",
+    "allowedSubclassLevels": [
+      65,
+      70
+    ],
+    "maxLevel": 6,
+    "modifiersPerLevel": [
+      {
+        "stat": "mAtk",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:cert:novice_magic_defense",
+    "allowedSubclassLevels": [
+      65,
+      70
+    ],
+    "maxLevel": 6,
+    "modifiersPerLevel": [
+      {
+        "stat": "mDef",
+        "op": "flat",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "core:cert:master_attack",
+    "allowedSubclassLevels": [
+      75
+    ],
+    "maxLevel": 3,
+    "modifiersPerLevel": [
+      {
+        "stat": "pAtk",
+        "op": "flat",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "core:cert:master_defense",
+    "allowedSubclassLevels": [
+      75
+    ],
+    "maxLevel": 3,
+    "modifiersPerLevel": [
+      {
+        "stat": "pDef",
+        "op": "flat",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "core:cert:master_magic_attack",
+    "allowedSubclassLevels": [
+      75
+    ],
+    "maxLevel": 3,
+    "modifiersPerLevel": [
+      {
+        "stat": "mAtk",
+        "op": "flat",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "core:cert:master_magic_defense",
+    "allowedSubclassLevels": [
+      75
+    ],
+    "maxLevel": 3,
+    "modifiersPerLevel": [
+      {
+        "stat": "mDef",
+        "op": "flat",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "core:cert:master_casting",
+    "allowedSubclassLevels": [
+      75
+    ],
+    "maxLevel": 3,
+    "modifiersPerLevel": [
+      {
+        "stat": "castSpd",
+        "op": "flat",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "id": "core:cert:master_critical",
+    "allowedSubclassLevels": [
+      75
+    ],
+    "maxLevel": 3,
+    "modifiersPerLevel": [
+      {
+        "stat": "pCritRate",
+        "op": "flat",
+        "value": 0.02
+      }
+    ]
+  }
+]

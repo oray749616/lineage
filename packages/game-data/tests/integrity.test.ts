@@ -3,6 +3,7 @@ import {
   ArmorSetSchema, CombatSkillSchema, ItemSchema, JobSchema, QuestSchema, ShopSchema, StatusEffectSchema, SubclassCertificationSchema,
   createGameDataRegistry, loadCoreGameData, validateGameDataIntegrity,
 } from '../src';
+import type { ModifierStat } from '../src';
 
 const ore = 'test:item:ore';
 const axe = 'test:item:axe';
@@ -69,11 +70,76 @@ function withEntry<T>(map: ReadonlyMap<string, T>, id: string, value: T): Map<st
 }
 
 describe('core pack and integrity validation', () => {
-  it('loads all empty core collections without mock entities', () => {
-    const core = loadCoreGameData();
-    expect(Object.keys(core.registry)).toHaveLength(14);
-    expect(Object.values(core.registry).every((group) => group.size === 0)).toBe(true);
-    expect(validateGameDataIntegrity(core.registry, core.locales)).toEqual({ valid: true, errors: [] });
+  it('loads the complete Step 3A core pack without later-step entities', () => {
+    const { registry, locales } = loadCoreGameData();
+    const { races, jobs, subclassCertifications, ...laterCollections } = registry;
+    expect(races.size).toBe(4);
+    expect(jobs.size).toBe(76);
+    expect(subclassCertifications.size).toBe(10);
+    expect(Object.keys(laterCollections)).toHaveLength(11);
+    for (const collection of Object.values(laterCollections)) expect(collection.size).toBe(0);
+
+    const distribution = {
+      human: [2, 5, 11, 11],
+      elf: [2, 4, 7, 7],
+      dark_elf: [2, 4, 7, 7],
+      dwarf: [1, 2, 2, 2],
+    };
+    for (const [slug, expectedCounts] of Object.entries(distribution)) {
+      const id = `core:race:${slug}`;
+      const definition = races.get(id)!;
+      const raceJobs = [...jobs.values()].filter((job) => job.raceId === id);
+      expect([0, 1, 2, 3].map((tier) => raceJobs.filter((job) => job.tier === tier).length)).toEqual(expectedCounts);
+      expect([...definition.starterJobIds].sort()).toEqual(raceJobs.filter((job) => job.tier === 0).map((job) => job.id).sort());
+      expect(definition.racialModifiers).toEqual([]);
+    }
+    for (const job of jobs.values()) {
+      expect(job.id).toMatch(/^core:job:[a-z][a-z_]+$/);
+      expect(job.canBeSubclass).toBe(!['core:job:warsmith', 'core:job:maestro'].includes(job.id));
+      expect(job.learnableSkills).toEqual([]);
+      expect(job.passiveModifiers).toEqual([]);
+      if (job.tier === 0) {
+        expect(job.parentJobId).toBeNull();
+        expect(job.basePrimaryStats).toBeDefined();
+        expect(job.unlockConditions).toEqual([]);
+      } else {
+        expect(job.basePrimaryStats).toBeUndefined();
+        expect(jobs.get(job.parentJobId!)).toMatchObject({
+          raceId: job.raceId, tier: job.tier - 1, archetype: job.archetype,
+        });
+        expect(job.unlockConditions).toEqual([{ type: 'CHARACTER_LEVEL', minLevel: [0, 20, 40, 76][job.tier]! }]);
+      }
+    }
+
+    const noviceStats: ModifierStat[] = [];
+    const masterStats: ModifierStat[] = [];
+    for (const cert of subclassCertifications.values()) {
+      const novice = cert.allowedSubclassLevels.includes(65);
+      expect(cert.allowedSubclassLevels).toEqual(novice ? [65, 70] : [75]);
+      expect(cert.maxLevel).toBe(novice ? 6 : 3);
+      expect(cert.modifiersPerLevel).toHaveLength(1);
+      const modifier = cert.modifiersPerLevel[0]!;
+      expect(modifier).toMatchObject({ op: 'flat' });
+      expect(modifier.value).toBeGreaterThan(0);
+      if (modifier.stat === 'pCritRate') {
+        expect(modifier.value).toBeGreaterThanOrEqual(0.02);
+        expect(modifier.value).toBeLessThanOrEqual(0.03);
+      }
+      (novice ? noviceStats : masterStats).push(modifier.stat);
+    }
+    expect(noviceStats.sort()).toEqual(['mAtk', 'mDef', 'pAtk', 'pDef']);
+    expect(masterStats.sort()).toEqual(['castSpd', 'mAtk', 'mDef', 'pAtk', 'pCritRate', 'pDef']);
+
+    const entityIds = [...races.keys(), ...jobs.keys(), ...subclassCertifications.keys()];
+    expect(Object.keys(locales.entities).sort()).toEqual(entityIds.sort());
+    expect(Object.keys(locales.skills)).toHaveLength(4);
+    for (const { name, desc } of Object.values(locales.entities)) {
+      for (const value of [name, desc]) {
+        expect(value).toMatch(/\p{Script=Han}/u);
+        expect(value).not.toMatch(/\p{Script=Cyrillic}/u);
+      }
+    }
+    expect(validateGameDataIntegrity(registry, locales)).toEqual({ valid: true, errors: [] });
   });
 
   it('reports missing recipe ingredients, monster zones and race starters', () => {

@@ -1,1 +1,33 @@
-[]
+[
+  {
+    "id": "core:race:human",
+    "starterJobIds": [
+      "core:job:human_fighter",
+      "core:job:human_mystic"
+    ],
+    "racialModifiers": []
+  },
+  {
+    "id": "core:race:elf",
+    "starterJobIds": [
+      "core:job:elven_fighter",
+      "core:job:elven_mystic"
+    ],
+    "racialModifiers": []
+  },
+  {
+    "id": "core:race:dark_elf",
+    "starterJobIds": [
+      "core:job:dark_elf_fighter",
+      "core:job:dark_elf_mystic"
+    ],
+    "racialModifiers": []
+  },
+  {
+    "id": "core:race:dwarf",
+    "starterJobIds": [
+      "core:job:dwarven_fighter"
+    ],
+    "racialModifiers": []
+  }
+]
