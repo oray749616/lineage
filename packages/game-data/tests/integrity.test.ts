@@ -1,207 +1,178 @@
 import { describe, expect, it } from 'bun:test';
-import { createGameDataRegistry, loadCoreGameData, validateGameDataIntegrity } from '../src';
+import {
+  ArmorSetSchema, CombatSkillSchema, ItemSchema, JobSchema, QuestSchema, ShopSchema, StatusEffectSchema, SubclassCertificationSchema,
+  createGameDataRegistry, loadCoreGameData, validateGameDataIntegrity,
+} from '../src';
+
+const ore = 'test:item:ore';
+const axe = 'test:item:axe';
+const potion = 'test:item:potion';
+const zone = 'test:zone:forest';
+const action = 'test:action:mine';
+const recipe = 'test:recipe:smelt';
+const attack = 'test:cskill:attack';
+const passive = 'test:cskill:passive';
+const monster = 'test:monster:slime';
+const race = 'test:race:human';
+const novice = 'test:job:novice';
+const warrior = 'test:job:warrior';
+const primary = { str: 40, dex: 30, con: 43, int: 21, wit: 20, men: 20 };
+const growth = { maxHp: 2, maxMp: 1, pAtk: 1, mAtk: 1, pDef: 0, mDef: 0 };
+const modifier = { stat: 'pAtk', op: 'flat', value: 1 } as const;
+const strike = { type: 'DEAL_DAMAGE', damageType: 'physical', scalingStat: 'pAtk' } as const;
+const text = { name: '测试', desc: '测试说明。' };
 
 function createSampleFixture() {
   return createGameDataRegistry({
-    manifest: { namespace: 'test', version: '0.1.0' },
+    manifest: { namespace: 'test', version: '0.2.0' },
     items: [
-      { id: 'test:item:log', category: 'material', sellPrice: 1 },
-      { id: 'test:item:ore', category: 'material', sellPrice: 2 },
-      { id: 'test:item:bar', category: 'material', sellPrice: 7 },
-      {
-        id: 'test:item:axe',
-        category: 'weapon',
-        sellPrice: 15,
-        equipSlot: 'weapon',
-        modifiers: [{ stat: 'woodcuttingIntervalMs', op: 'addPct', value: -0.1 }],
-      },
+      { id: ore, category: 'material', sellPrice: 2 },
+      { id: axe, category: 'weapon', sellPrice: 10, equipSlot: 'weapon', grade: 'NG', weaponType: 'blunt', modifiers: [modifier] },
+      { id: potion, category: 'consumable', sellPrice: 4, consumableEffect: { healHp: 20 } },
     ],
-    zones: [{ id: 'test:zone:forest', recommendedLevel: 1 }],
-    gatheringActions: [
-      {
-        id: 'test:action:chop',
-        skillId: 'core:skill:woodcutting',
-        requiredLevel: 1,
-        baseIntervalMs: 3000,
-        xpReward: 10,
-        outputItemId: 'test:item:log',
-        outputQty: 1,
-      },
-    ],
-    craftingRecipes: [
-      {
-        id: 'test:recipe:smelt',
-        skillId: 'core:skill:smithing',
-        requiredLevel: 1,
-        baseIntervalMs: 2000,
-        xpReward: 15,
-        inputs: [
-          { itemId: 'test:item:log', qty: 1 },
-          { itemId: 'test:item:ore', qty: 1 },
-        ],
-        outputItemId: 'test:item:bar',
-        outputQty: 1,
-      },
-    ],
+    zones: [{ id: zone, recommendedLevel: 1 }],
+    gatheringActions: [{ id: action, skillId: 'core:skill:mining', requiredLevel: 1, baseIntervalMs: 3000, xpReward: 10, outputItemId: ore, outputQty: 1, zoneId: zone }],
+    craftingRecipes: [{ id: recipe, skillId: 'core:skill:smithing', requiredLevel: 1, baseIntervalMs: 2000, xpReward: 15, inputs: [{ itemId: ore, qty: 1 }], outputItemId: axe, outputQty: 1 }],
     combatSkills: [
-      {
-        id: 'test:cskill:basic',
-        cooldownMs: 0,
-        effects: [{ type: 'DEAL_DAMAGE', damageType: 'physical', scalingStat: 'attackPower', ratio: 1 }],
-      },
-      {
-        id: 'test:cskill:strike',
-        cooldownMs: 6000,
-        effects: [{ type: 'DEAL_DAMAGE', damageType: 'physical', scalingStat: 'attackPower', ratio: 1.5 }],
-      },
+      { id: attack, kind: 'active', levels: [{ level: 1, effects: [strike] }] },
+      { id: passive, kind: 'passive', levels: [{ level: 1, passiveModifiers: [modifier] }] },
     ],
-    monsters: [
-      {
-        id: 'test:monster:slime',
-        zoneId: 'test:zone:forest',
-        combatLevel: 1,
-        stats: { maxHp: 50, attackIntervalMs: 2400, attackPower: 5, defense: 1 },
-        skills: [{ skillId: 'test:cskill:basic', weight: 1 }],
-        dropTableId: 'test:drop:slime',
-        xpReward: 20,
-        goldRange: [1, 3],
-      },
-    ],
-    dropTables: [
-      {
-        id: 'test:drop:slime',
-        rolls: 1,
-        entries: [
-          { itemId: 'test:item:ore', weight: 80, minQty: 1, maxQty: 1 },
-          { itemId: null, weight: 20, minQty: 1, maxQty: 1 },
-        ],
-      },
-    ],
+    monsters: [{
+      id: monster, zoneId: zone, combatLevel: 1, primaryStats: primary,
+      stats: { maxHp: 50, maxMp: 5, pAtk: 5, mAtk: 3, pDef: 1, mDef: 1, atkSpd: 300, castSpd: 333 },
+      skills: [{ skillId: attack, weight: 1 }], dropTableId: 'test:drop:slime', xpReward: 20, spReward: 2, goldRange: [1, 3],
+    }],
+    dropTables: [{ id: 'test:drop:slime', rolls: 1, entries: [{ itemId: ore, weight: 1, minQty: 1, maxQty: 1 }] }],
+    races: [{ id: race, starterJobIds: [novice], racialModifiers: [] }],
     jobs: [
-      {
-        id: 'test:job:novice',
-        tier: 1,
-        unlockConditions: [],
-        baseStatGrowthPerLevel: { maxHp: 2, attackPower: 0.5, defense: 0.25 },
-        passiveModifiers: [],
-        unlockedSkillIds: ['test:cskill:basic'],
-      },
-      {
-        id: 'test:job:warrior',
-        tier: 2,
-        unlockConditions: [{ type: 'JOB_LEVEL', jobId: 'test:job:novice', minLevel: 5 }],
-        baseStatGrowthPerLevel: { maxHp: 4, attackPower: 1, defense: 0.5 },
-        passiveModifiers: [{ stat: 'maxHp', op: 'addPct', value: 0.1 }],
-        unlockedSkillIds: ['test:cskill:basic', 'test:cskill:strike'],
-      },
+      { id: novice, raceId: race, tier: 0, parentJobId: null, basePrimaryStats: primary, archetype: 'fighter', baseStatGrowthPerLevel: growth, unlockConditions: [], passiveModifiers: [], learnableSkills: [{ skillId: attack, skillLevel: 1, requiredLevel: 1, spCost: 0, autoLearn: true }] },
+      { id: warrior, raceId: race, tier: 1, parentJobId: novice, archetype: 'fighter', baseStatGrowthPerLevel: growth, unlockConditions: [], passiveModifiers: [], learnableSkills: [] },
     ],
+    armorSets: [], statuses: [], subclassCertifications: [], quests: [], shops: [],
     locales: {
-      entities: {
-        'test:item:log': { name: '测试原木', desc: '测试材料。' },
-        'test:item:ore': { name: '测试矿石', desc: '测试材料。' },
-        'test:item:bar': { name: '测试金属锭', desc: '测试成品。' },
-        'test:item:axe': { name: '测试斧', desc: '测试武器。' },
-        'test:zone:forest': { name: '测试林地', desc: '测试区域。' },
-        'test:action:chop': { name: '测试采集', desc: '测试动作。' },
-        'test:recipe:smelt': { name: '测试熔炼', desc: '测试配方。' },
-        'test:cskill:basic': { name: '普攻', desc: '基础攻击。' },
-        'test:cskill:strike': { name: '重击', desc: '强化攻击。' },
-        'test:monster:slime': { name: '测试怪', desc: '测试怪物。' },
-        'test:job:novice': { name: '见习', desc: '初始职业。' },
-        'test:job:warrior': { name: '战士', desc: '进阶职业。' },
-      },
-      skills: {
-        'core:skill:woodcutting': { name: '伐木', desc: '采集木材。' },
-        'core:skill:smithing': { name: '锻造', desc: '锻造物品。' },
-        'core:skill:combat': { name: '战斗', desc: '战斗技能。' },
-      },
+      entities: Object.fromEntries([ore, axe, potion, zone, action, recipe, attack, passive, monster, race, novice, warrior].map((id) => [id, text])),
+      skills: { 'core:skill:mining': text, 'core:skill:smithing': text, 'core:skill:herbalism': text, 'core:skill:alchemy': text },
     },
   });
 }
 
+const questId = 'test:quest:trial';
+const rawQuest = { id: questId, category: 'class_transfer', objectives: [{ type: 'KILL_MONSTER', monsterId: monster, qty: 1 }], rewards: {} };
+const setId = 'test:set:test';
+const shopId = 'test:shop:test';
+const certId = 'test:cert:test';
+const statusId = 'test:status:burn';
+
+function withEntry<T>(map: ReadonlyMap<string, T>, id: string, value: T): Map<string, T> {
+  return new Map(map).set(id, value);
+}
+
 describe('core pack and integrity validation', () => {
-  it('loads the clean empty core pack with zero mock entities', () => {
+  it('loads all empty core collections without mock entities', () => {
     const core = loadCoreGameData();
-    expect(core.registry.items.size).toBe(0);
-    expect(core.registry.monsters.size).toBe(0);
-    expect(core.registry.jobs.size).toBe(0);
+    expect(Object.keys(core.registry)).toHaveLength(14);
+    expect(Object.values(core.registry).every((group) => group.size === 0)).toBe(true);
     expect(validateGameDataIntegrity(core.registry, core.locales)).toEqual({ valid: true, errors: [] });
   });
 
-  it('reports a missing recipe ingredient', () => {
+  it('reports missing recipe ingredients, monster zones and race starters', () => {
     const { registry, locales } = createSampleFixture();
     const items = new Map(registry.items);
-    items.delete('test:item:ore');
-    const result = validateGameDataIntegrity({ ...registry, items }, locales);
-    expect(result.valid).toBe(false);
-    expect(result.errors).toContain('test:recipe:smelt: missing input itemId test:item:ore');
-  });
-
-  it('reports a missing monster zone', () => {
-    const { registry, locales } = createSampleFixture();
-    const result = validateGameDataIntegrity({ ...registry, zones: new Map() }, locales);
-    expect(result.errors).toContain('test:monster:slime: missing zoneId test:zone:forest');
-  });
-
-  it('detects cyclic job prerequisites', () => {
-    const { registry, locales } = createSampleFixture();
-    const jobs = new Map(registry.jobs);
-    const novice = jobs.get('test:job:novice')!;
-    jobs.set(novice.id, { ...novice, unlockConditions: [{ type: 'JOB_LEVEL', jobId: 'test:job:warrior', minLevel: 5 }] });
-    expect(validateGameDataIntegrity({ ...registry, jobs }, locales).errors).toEqual(['Job unlock cycle includes test:job:novice']);
-  });
-
-  it('rejects missing localized descriptions', () => {
-    const { registry, locales } = createSampleFixture();
-    const entities = { ...locales.entities };
-    delete entities['test:monster:slime'];
-    expect(validateGameDataIntegrity(registry, { ...locales, entities }).errors).toContain('test:monster:slime: missing entity locale');
-  });
-
-  it('unconditionally rejects effects, handlers, and scopes that have no engine implementation', () => {
-    const { registry, locales } = createSampleFixture();
-    const skills = new Map(registry.combatSkills);
-    const skill = skills.get('test:cskill:strike')!;
-    const statusId = 'test:status:burn';
-    const customHandler = 'test:handler:burn';
-    skills.set(skill.id, {
-      ...skill,
-      customHandler,
-      effects: [...skill.effects, { type: 'APPLY_STATUS', statusId, chance: 0.3, durationMs: 4000 }],
-    });
-    const items = new Map(registry.items);
-    const axe = items.get('test:item:axe')!;
-    const scope = 'test:action:chop';
-    items.set(axe.id, { ...axe, modifiers: [{ stat: 'woodcuttingIntervalMs', op: 'addPct', value: -0.1, scope }] });
-    const modified = { ...registry, combatSkills: skills, items };
-    const result = validateGameDataIntegrity(modified, locales);
-    expect(result.valid).toBe(false);
+    items.delete(ore);
+    const result = validateGameDataIntegrity({ ...registry, items, zones: new Map(), jobs: new Map() }, locales);
     expect(result.errors).toEqual(expect.arrayContaining([
-      `${skill.id}: unsupported APPLY_STATUS ${statusId}`,
-      `${skill.id}: unsupported customHandler ${customHandler}`,
-      `${axe.id}: unsupported modifier.scope ${scope}`,
+      `${recipe}: missing input itemId ${ore}`, `${monster}: missing zoneId ${zone}`, `${race}: missing starterJobId ${novice}`,
     ]));
   });
 
-  it('rejects food items without a positive healAmount when loading a pack', () => {
-    expect(() => createGameDataRegistry({
-      manifest: { namespace: 'test', version: '0.1.0' },
-      items: [{ id: 'test:item:stale_bread', category: 'food', sellPrice: 1 }],
-      zones: [],
-      gatheringActions: [],
-      craftingRecipes: [],
-      combatSkills: [],
-      monsters: [],
-      dropTables: [],
-      jobs: [],
-      locales: {
-        entities: { 'test:item:stale_bread': { name: '干面包', desc: '缺少治疗量的食物。' } },
-        skills: {
-          'core:skill:woodcutting': { name: '伐木', desc: '采集木材。' },
-          'core:skill:smithing': { name: '锻造', desc: '锻造物品。' },
-          'core:skill:combat': { name: '战斗', desc: '战斗技能。' },
-        },
-      },
-    })).toThrow('Food items must specify a positive healAmount.');
+  it('checks references in reserved armor sets, quests and shops before rejecting them', () => {
+    const { registry, locales } = createSampleFixture();
+    const missing = 'test:item:missing';
+    const set = ArmorSetSchema.parse({ id: setId, grade: 'NG', requiredItemIds: [axe, missing], setModifiers: [modifier] });
+    const quest = QuestSchema.parse({ ...rawQuest, objectives: [{ type: 'KILL_MONSTER', monsterId: 'test:monster:missing', qty: 1 }] });
+    const shop = ShopSchema.parse({ id: shopId, category: 'general', listings: [{ itemId: missing, buyPrice: 1 }] });
+    const cert = SubclassCertificationSchema.parse({ id: certId, requiredSubclassLevel: 65, maxLevel: 1, modifiersPerLevel: [modifier] });
+    const result = validateGameDataIntegrity({ ...registry, armorSets: new Map([[setId, set]]), quests: new Map([[questId, quest]]), shops: new Map([[shopId, shop]]), subclassCertifications: new Map([[certId, cert]]) }, locales);
+    expect(result.errors).toEqual(expect.arrayContaining([
+      `${setId}: missing requiredItemId ${missing}`, `${questId}: missing objective monsterId test:monster:missing`, `${shopId}: missing listing itemId ${missing}`,
+      `${setId}: unsupported armorSet`, `${questId}: unsupported quest`, `${shopId}: unsupported shop`, `${certId}: unsupported subclassCertification`,
+    ]));
+  });
+
+  it('checks parent race/tier and detects a cycle spanning parent and job unlock links', () => {
+    const { registry, locales } = createSampleFixture();
+    const root = registry.jobs.get(novice)!;
+    const child = registry.jobs.get(warrior)!;
+    const jobs = new Map(registry.jobs);
+    jobs.set(novice, { ...root, unlockConditions: [{ type: 'JOB_LEVEL', jobId: warrior, minLevel: 1 }] });
+    jobs.set(warrior, { ...child, tier: 2, raceId: 'test:race:other' });
+    const errors = validateGameDataIntegrity({ ...registry, jobs }, locales).errors;
+    expect(errors).toEqual(expect.arrayContaining([
+      `${warrior}: parentJobId race mismatch ${novice}`, `${warrior}: parentJobId tier mismatch ${novice}`, `Job unlock cycle includes ${novice}`,
+    ]));
+  });
+
+  it('detects cycles between prerequisites of quests', () => {
+    const { registry, locales } = createSampleFixture();
+    const other = 'test:quest:other';
+    const quests = new Map([
+      [questId, QuestSchema.parse({ ...rawQuest, prerequisiteQuestIds: [other] })],
+      [other, QuestSchema.parse({ ...rawQuest, id: other, prerequisiteQuestIds: [questId] })],
+    ]);
+    expect(validateGameDataIntegrity({ ...registry, quests }, locales).errors).toContain(`Quest prerequisite cycle includes ${questId}`);
+  });
+
+  it('rejects missing entity and skill localized descriptions', () => {
+    const { registry, locales } = createSampleFixture();
+    const entities = { ...locales.entities, [race]: { ...text, desc: ' ' } };
+    const skills = { ...locales.skills };
+    delete skills['core:skill:herbalism'];
+    expect(validateGameDataIntegrity(registry, { entities, skills }).errors).toEqual(expect.arrayContaining([
+      `${race}: missing entity locale`, 'core:skill:herbalism: missing skill locale',
+    ]));
+  });
+
+  it('rejects unsupported skill effects, handlers, costs and modifier conditions', () => {
+    const { registry, locales } = createSampleFixture();
+    const toggle = 'test:cskill:toggle';
+    const combatSkills = withEntry(registry.combatSkills, attack, CombatSkillSchema.parse({
+      id: attack, kind: 'active', customHandler: 'test:handler:burn', requiredWeaponTypes: ['sword'], levels: [{
+        level: 1, mpCost: 1, hpCost: 1, castTimeMs: 100, effects: [{ ...strike, ignoreShield: true }, { type: 'APPLY_STATUS', target: 'enemy', statusId, chance: 0.5, durationMs: 100 }, { type: 'CLEANSE' }, { type: 'RESTORE_MP', flat: 10 }],
+      }],
+    }));
+    combatSkills.set(toggle, CombatSkillSchema.parse({ id: toggle, kind: 'toggle', levels: [{ level: 1, toggleStatusId: statusId }] }));
+    const items = withEntry(registry.items, axe, { ...registry.items.get(axe)!, modifiers: [{ ...modifier, scope: action, condition: { type: 'SHIELD_EQUIPPED' } }, { stat: 'hpRegen', op: 'flat', value: 1 }] });
+    const statuses = new Map([[statusId, StatusEffectSchema.parse({ id: statusId, category: 'debuff', stackGroup: 'burn', stackOrder: 1 })]]);
+    const jobs = withEntry(registry.jobs, warrior, { ...registry.jobs.get(warrior)!, learnableSkills: [{ skillId: passive, skillLevel: 1, requiredLevel: 1, spCost: 10, goldCost: 0, autoLearn: false }] });
+    expect(validateGameDataIntegrity({ ...registry, combatSkills, items, statuses, jobs }, locales).errors).toEqual(expect.arrayContaining([
+      `${attack}: unsupported ignoreShield`, `${attack}: unsupported APPLY_STATUS ${statusId}`,
+      `${attack}: unsupported customHandler test:handler:burn`, `${attack}: unsupported CLEANSE`, `${attack}: unsupported RESTORE_MP`,
+      `${attack}: unsupported mpCost`, `${attack}: unsupported hpCost`, `${attack}: unsupported castTimeMs`, `${attack}: unsupported requiredWeaponTypes`,
+      `${toggle}: unsupported skill kind toggle`, `${axe}: unsupported modifier.scope ${action}`, `${axe}: unsupported modifier.condition SHIELD_EQUIPPED`,
+      `${axe}: unsupported modifier.stat hpRegen`, `${statusId}: unsupported status`, `${warrior}: unsupported manual learnable skill ${passive}@1`,
+    ]));
+  });
+
+  it('rejects unsupported potion effects, shots and crafting charges', () => {
+    const { registry, locales } = createSampleFixture();
+    const shot = 'test:item:shot';
+    const items = withEntry(registry.items, potion, ItemSchema.parse({ id: potion, category: 'consumable', sellPrice: 1, consumableEffect: { restoreMp: 1, cleanseDebuffs: 1, applyStatusId: statusId, statusDurationMs: 100, cooldownMs: 100 } }));
+    items.set(shot, ItemSchema.parse({ id: shot, category: 'soulshot', sellPrice: 1, grade: 'NG', shotPower: { damageMult: 2 } }));
+    const craftingRecipes = withEntry(registry.craftingRecipes, recipe, { ...registry.craftingRecipes.get(recipe)!, goldCost: 1 });
+    expect(validateGameDataIntegrity({ ...registry, items, craftingRecipes }, locales).errors).toEqual(expect.arrayContaining([
+      `${potion}: unsupported consumable restoreMp`, `${potion}: unsupported consumable cleanseDebuffs`, `${potion}: unsupported consumable cooldownMs`,
+      `${potion}: missing applyStatusId ${statusId}`, `${potion}: unsupported consumable applyStatusId ${statusId}`,
+      `${shot}: unsupported shot category soulshot`, `${recipe}: unsupported crafting goldCost`,
+    ]));
+  });
+
+  it('enforces equipment, consumable, starter, skill level and quest schema invariants', () => {
+    expect(() => ItemSchema.parse({ id: potion, category: 'consumable', sellPrice: 1, consumableEffect: {} })).toThrow('at least one effect');
+    expect(() => ItemSchema.parse({ id: axe, category: 'weapon', sellPrice: 1, equipSlot: 'weapon' })).toThrow(/weaponType[\s\S]*grade/);
+    expect(() => ItemSchema.parse({ id: axe, category: 'weapon', sellPrice: 1, equipSlot: 'weapon', grade: 'NG', weaponType: 'two_hand_sword' })).toThrow('both weapon and shield');
+    const { registry } = createSampleFixture();
+    expect(() => JobSchema.parse({ ...registry.jobs.get(novice), basePrimaryStats: undefined })).toThrow('require basePrimaryStats');
+    expect(() => CombatSkillSchema.parse({ id: attack, kind: 'active', levels: [{ level: 2, effects: [strike] }] })).toThrow('contiguous');
+    expect(() => QuestSchema.parse({ ...rawQuest, repeatable: true })).toThrow('Only bounty quests can repeat');
   });
 });

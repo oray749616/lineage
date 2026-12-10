@@ -1,8 +1,10 @@
-import type { SkillId } from '@lineage/game-data';
-import type { EmitEvent, EngineState } from '../contracts';
+import type { GameDataRegistry, SkillId } from '@lineage/game-data';
+import type { ClassSlotState, EmitEvent, EngineState } from '../contracts';
 
+/** 角色与生活技能统一等级上限。 */
 export const MAX_LEVEL = 99;
 
+/** 发放生活技能经验并在跨级时派发 SKILL_LEVEL_UP 事件。 */
 export function awardSkillXp(state: EngineState, skillId: SkillId, amount: number, emit: EmitEvent): void {
   const before = state.skills[skillId];
   const after = before + amount;
@@ -13,15 +15,46 @@ export function awardSkillXp(state: EngineState, skillId: SkillId, amount: numbe
   if (level > levelForXp(before)) emit({ type: 'SKILL_LEVEL_UP', skillId, level });
 }
 
-export function awardJobXp(state: EngineState, jobId: string, amount: number, emit: EmitEvent): void {
-  const before = state.jobs[jobId] ?? 0;
+/** 发放当前职业槽位的角色经验并在跨级时派发 CLASS_LEVEL_UP 事件，返回是否升级。 */
+export function awardClassXp(slot: ClassSlotState, slotIndex: number, amount: number, emit: EmitEvent): boolean {
+  const before = slot.xp;
   const after = before + amount;
-  if (!Number.isFinite(after)) throw new RangeError('Job XP overflow');
-  state.jobs[jobId] = after;
-  emit({ type: 'JOB_XP_GAINED', jobId, amount });
+  if (!Number.isFinite(after)) throw new RangeError('Class XP overflow');
+  slot.xp = after;
+  emit({ type: 'CLASS_XP_GAINED', slotIndex, jobId: slot.jobId, amount });
   const level = levelForXp(after);
-  if (level > levelForXp(before)) emit({ type: 'JOB_LEVEL_UP', jobId, level });
+  if (level > levelForXp(before)) {
+    emit({ type: 'CLASS_LEVEL_UP', slotIndex, jobId: slot.jobId, level });
+    return true;
+  }
+  return false;
 }
+
+/**
+ * 扫描职业晋升链上所有已满足等级条件的 autoLearn 技能并自动习得；
+ * 返回是否新学到被动技能（供调用方标记 ModifierPipeline 脏缓存）。
+ */
+export function autoLearnForSlot(
+  slot: ClassSlotState,
+  slotIndex: number,
+  registry: GameDataRegistry,
+  emit?: EmitEvent,
+): boolean {
+  const level = levelForXp(slot.xp);
+  let learnedPassive = false;
+  for (const jobId of slot.jobHistory) {
+    const job = registry.jobs.get(jobId);
+    if (!job) continue;
+    for (const row of job.learnableSkills) {
+      if (!row.autoLearn || level < row.requiredLevel || (slot.learnedSkills[row.skillId] ?? 0) >= row.skillLevel) continue;
+      slot.learnedSkills[row.skillId] = row.skillLevel;
+      emit?.({ type: 'SKILL_LEARNED', slotIndex, skillId: row.skillId, level: row.skillLevel });
+      if (registry.combatSkills.get(row.skillId)?.kind === 'passive') learnedPassive = true;
+    }
+  }
+  return learnedPassive;
+}
+// 预计算 Lv 1..MAX_LEVEL 的累计经验阈值表（Lv 1 对应 0 XP）。
 const thresholds = [0];
 let points = 0;
 for (let level = 1; level < MAX_LEVEL; level++) {
@@ -29,11 +62,13 @@ for (let level = 1; level < MAX_LEVEL; level++) {
   thresholds.push(Math.floor(points / 4));
 }
 
+/** 返回达到指定等级所需的累计总经验值。 */
 export function xpForLevel(level: number): number {
   if (!Number.isInteger(level) || level < 1 || level > MAX_LEVEL) throw new RangeError('Invalid level');
   return thresholds[level - 1]!;
 }
 
+/** 通过二分查找将累计经验值换算为当前等级（1..MAX_LEVEL）。 */
 export function levelForXp(xp: number): number {
   let low = 1;
   let high = MAX_LEVEL;

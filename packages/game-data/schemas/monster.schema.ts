@@ -1,22 +1,29 @@
 import { z } from 'zod';
-import { NamespacedIdSchema } from './common.schema';
+import { NamespacedIdSchema, PrimaryStatsSchema } from './common.schema';
 
-const gold = z.number().int().safe().nonnegative();
-
+/** 怪物静态定义：包含六维基础属性、物魔战斗数值、技能权重表、掉落表与 EXP/SP/金币奖励。 */
+const counter = z.number().int().safe().nonnegative();
+const stat = z.number().finite().nonnegative();
 export const MonsterSchema = z.object({
   id: NamespacedIdSchema,
   zoneId: NamespacedIdSchema,
-  combatLevel: z.number().int().safe().positive(),
+  combatLevel: counter.min(1),
+  isBoss: z.boolean().default(false),
+  primaryStats: PrimaryStatsSchema,
   stats: z.object({
-    maxHp: z.number().int().safe().positive(),
-    attackIntervalMs: z.number().int().safe().min(400),
-    attackPower: z.number().finite().min(1),
-    defense: z.number().finite().nonnegative(),
+    maxHp: counter.min(1), maxMp: counter, pAtk: stat.min(1), mAtk: stat, pDef: stat, mDef: stat,
+    atkSpd: stat.min(50), castSpd: stat.min(50), pCritRate: z.number().min(0).max(1).default(0.04),
+    accuracy: stat.default(0), evasion: stat.default(0),
   }).strict(),
-  skills: z.array(z.object({ skillId: NamespacedIdSchema, weight: z.number().finite().positive() }).strict()).nonempty(),
+  skills: z.array(z.object({
+    skillId: NamespacedIdSchema,
+    skillLevel: z.number().int().min(1).max(99).default(1),
+    weight: z.number().finite().positive(),
+  }).strict()).nonempty(),
   dropTableId: NamespacedIdSchema,
   xpReward: z.number().finite().positive(),
-  goldRange: z.tuple([gold, gold]),
+  spReward: counter,
+  goldRange: z.tuple([counter, counter]),
 }).strict();
 
 export type Monster = z.infer<typeof MonsterSchema>;

@@ -101,13 +101,14 @@ flowchart TD
    - 动态存档只保存实体 ID、进度与续跑状态；平衡性数值调整无需迁移老存档。
 2. **三段式命名与声明式目录**：
    - 统一采用 `namespace:type:slug`（如 `core:item:...`、`core:monster:...`、`core:job:...`），按领域拆分为独立 JSON 文件，文案分离至 `locales/zh-CN.json`。
+   - v2 数据包定义种族及转职树、分级战斗技能、采矿/采药与锻造/炼金规则；预留状态、套装、副职认证、任务和商店的结构与引用。
    - 后期实体数量上百后，可引入 `CSV / 表格 -> JSON` 单向同步脚本调优平坦数值曲线，嵌套结构继续在 JSON 中维护。
 3. **统一 `ModifierPipeline`（脏标记 + 固定槽位顺序）**：
    - 所有跨系统加成汇总为统一公式：
      $$\text{FinalValue} = \text{clamp}\Big((\text{Base} + \sum \text{Flat}) \times (1 + \sum \text{AddPct}) \times \prod \text{Mult},\ \text{Min},\ \text{Max}\Big)$$
-   - 仅在装备/职业变更时标记脏重算，Tick 内 `O(1)` 读取；装备修饰符按 `EquipmentSlotSchema.options` 固定顺序遍历，保证不同 JSON 键序下浮点乘区结果完全一致。
+   - 种族、当前职业、已学被动与装备统一汇总；装备/职业变更时标记修饰符缓存为脏。12 个装备位置按 `EquipmentSlotSchema.options` 固定顺序遍历，避免 JSON 键序改变浮点乘区结果。双手武器、连体甲等仅存主槽，附占槽位参与冲突检查。
 4. **Fail-Closed 完整性校验**：
-   - 加载期自动检查 Zod Schema（含食物正 `healAmount`）、重复 ID、跨表外键、文案完备性、职业转职 DAG，并无条件拒绝引擎尚未实现的特性（`APPLY_STATUS`、`customHandler`、`modifier.scope`）。
+   - 加载时检查正值药水效果、跨表引用、重复 ID、文案与职业/任务 DAG。Step 1 只开放已接入运行时的效果；`APPLY_STATUS`、`customHandler`、`modifier.scope`、条件精通等未实现特性仍会拒绝，相关命令返回 `NOT_IMPLEMENTED`。
 
 ### 4.3 战斗视口解耦（M2）
 
@@ -130,7 +131,7 @@ sequenceDiagram
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "gameVersion": "0.1.0",
   "revision": 42,
   "updatedAt": 1765267396000,
@@ -146,6 +147,7 @@ sequenceDiagram
 }
 ```
 
+- **v1 → v2 迁移**：先验证原档校验和，再从注册表恢复当前职业的种族与转职历史。旧伐木 XP 转为采矿 XP；主职 XP 取旧当前职业 XP 与战斗 XP 的较高值，其他独立职业 XP 不作为副职继承。若当前职业等必要 ID 无法解析，拒绝读档，不静默替换。
 - **共享 Schema 与规范化校验和**：`GameEngine.fromState`、`serializeSave`、`deserializeSave` 共用 `EngineStateSchema`；校验和基于递归键排序后的规范化 JSON（FNV-1a 64-bit），不受 Go/Postgres `JSONB` 键序重排影响。
 - **原子容量安全**：制造、采集、击杀掉落和穿脱装备均先验证安全整数容量，超限时干净停止（`CAPACITY_LIMIT`）且保持可存档、不丢失原料、不记入部分奖励。
 - **云端乐观锁与快照（M3）**：`PUT /api/v1/saves/{slotId}` 携带 `expectedRevision`，冲突返回 `409 Conflict` 与云端 `summary` 弹窗二选一；每次覆盖前在同事务将旧档写入 `save_snapshots`（每槽位滚动保留最近 5 份）。

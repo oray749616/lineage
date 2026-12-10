@@ -1,8 +1,9 @@
 {
   "entities": {},
   "skills": {
-    "core:skill:woodcutting": { "name": "伐木", "desc": "采集不同种类的木材。" },
-    "core:skill:smithing": { "name": "锻造", "desc": "熔炼材料并制造装备。" },
-    "core:skill:combat": { "name": "战斗", "desc": "通过击败怪物积累经验。" }
+    "core:skill:mining": { "name": "采矿", "desc": "开采矿石与原晶，为锻造提供原料。" },
+    "core:skill:smithing": { "name": "锻造", "desc": "打造装备、结晶以及灵魂弹与魔灵弹。" },
+    "core:skill:herbalism": { "name": "采药", "desc": "采集各地草药与元素精华。" },
+    "core:skill:alchemy": { "name": "炼金", "desc": "调配生命/魔力药水、解异常药剂与增益药水。" }
   }
 }

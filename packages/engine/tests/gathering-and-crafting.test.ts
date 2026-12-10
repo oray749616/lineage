@@ -20,9 +20,9 @@ describe('gathering and crafting', () => {
     expect(engine.dispatch(normal).ok).toBe(true);
     expect(engine.step(2999)).toEqual([]);
     expect(engine.step(1)).toContainEqual({ type: 'ITEM_ADDED', itemId: log, quantity: 1 });
-    expect(engine.exportState().skills['core:skill:woodcutting']).toBe(10);
+    expect(engine.exportState().skills['core:skill:mining']).toBe(10);
     const batches = Math.ceil(xpForLevel(5) / 10) - 1;
-    expect(engine.step(batches * 3000)).toContainEqual({ type: 'SKILL_LEVEL_UP', skillId: 'core:skill:woodcutting', level: 5 });
+    expect(engine.step(batches * 3000)).toContainEqual({ type: 'SKILL_LEVEL_UP', skillId: 'core:skill:mining', level: 5 });
     expect(engine.dispatch(oak).ok).toBe(true);
     engine.step(4500);
     expect(engine.exportState().bank['test:item:oak_log']).toBe(1);
@@ -42,6 +42,22 @@ describe('gathering and crafting', () => {
     expect(engine.step(1)).toContainEqual({ type: 'ITEM_ADDED', itemId: log, quantity: 1 });
     expect(engine.dispatch({ type: 'UNEQUIP_SLOT', slot: 'weapon' }).ok).toBe(true);
     expect(engine.getUiSnapshot().actionProgress?.intervalMs).toBe(3000);
+  });
+
+  it('routes herbalism and alchemy through their own interval modifiers and skill XP', () => {
+    const state = new GameEngine(registry).exportState();
+    state.bank[axe] = 1;
+    const engine = GameEngine.fromState(state, registry);
+    expect(engine.dispatch({ type: 'EQUIP_ITEM', slot: 'weapon', itemId: axe }).ok).toBe(true);
+    expect(engine.dispatch({ type: 'START_GATHERING', actionId: 'test:action:herbs' }).ok).toBe(true);
+    expect(engine.getUiSnapshot().actionProgress?.intervalMs).toBe(800);
+    engine.step(800);
+    expect(engine.getUiSnapshot().skills['core:skill:herbalism'].xp).toBe(5);
+    expect(engine.dispatch({ type: 'START_CRAFTING', recipeId: 'test:recipe:brew' }).ok).toBe(true);
+    expect(engine.getUiSnapshot().actionProgress?.intervalMs).toBe(900);
+    engine.step(900);
+    expect(engine.getUiSnapshot().skills['core:skill:alchemy'].xp).toBe(8);
+    expect(engine.getInventorySnapshot().bank).toEqual({ 'test:item:hp_potion': 1 });
   });
 
   it('makes exactly two bars with exact inputs and stops before a third', () => {
