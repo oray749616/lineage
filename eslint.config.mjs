@@ -7,7 +7,7 @@ const subpaths = (dependencies) => dependencies.map((name) => `${name}/*`);
 const nodeDependencies = builtinModules.filter((name) => !name.startsWith('node:'));
 
 export default [
-  { ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**'] },
+  { ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**', '.agents/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

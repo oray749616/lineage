@@ -24,6 +24,7 @@
 
 ## 前端 React 与战斗视口约定
 
+- 所有视觉与交互设计遵循 [DESIGN.md](./DESIGN.md)。
 - 禁止不带 selector 的 `useGameStore()`；必须使用原始值 selector 或 `useShallow`，把高频数值订阅下沉到独立叶子组件。
 - 禁止在 React `useEffect` 中启动游戏主循环或游戏计时器；主循环由独立于组件生命周期的 Web Worker 单例驱动。
 - 高频进度条统一复用 `<SmoothProgressBar />`（CSS `transform: scaleX(...)` 与过渡，按需用 `ref`），禁止整页随进度重渲染。
