@@ -608,6 +608,7 @@ export class GameEngine {
         monsterStatuses: encounter?.monsterStatuses.map((status) => ({ ...status })) ?? [],
         respawnRemainingMs: encounter?.respawnRemainingMs ?? 0,
         playerActionMs: encounter?.playerActionMs ?? 0,
+        monsterActionMs: encounter?.monsterActionMs ?? 0, monsterActionIntervalMs: monsterStats?.attackIntervalMs ?? 0,
         playerActionIntervalMs: encounter ? getPlayerActionIntervalMs(state, this.registry, derivedStats, this.modifiers) : derivedStats.attackIntervalMs,
       },
     };

@@ -466,6 +466,7 @@ it('core Battle Roar heals from the new max HP after applying its buff', () => {
   expect(engine.dispatch(start).ok).toBe(true);
   const heal = Math.round(buffedMaxHp * 0.1);
   expect(engine.step(1000)).toEqual([
+    { type: 'COMBAT_ACTION', actor: 'player', skillId: roar },
     { type: 'STATUS_APPLIED', target: 'player', statusId: 'core:status:battle_roar', durationMs: 45000, stacks: 1 },
     { type: 'COMBAT_HEAL', target: 'player', source: 'skill', skillId: roar, amount: heal },
   ]);

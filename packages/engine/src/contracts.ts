@@ -77,6 +77,7 @@ export type GameEvent =
   | { type: 'CERTIFICATION_CLAIMED'; subclassSlotIndex: number; tier: CertificationTier; certificationId: string }
   | { type: 'ITEM_ADDED' | 'ITEM_REMOVED'; itemId: string; quantity: number }
   | { type: 'GOLD_CHANGED'; amount: number }
+  | { type: 'COMBAT_ACTION'; actor: CombatSide; skillId: string }
   | { type: 'COMBAT_ATTACK'; attacker: CombatSide; skillId: string; damageType: DamageType; damage: number; isCrit: boolean; isMiss: boolean; shotUsed: string | null }
   | ({ type: 'COMBAT_HEAL' | 'COMBAT_MP_RESTORED'; target: CombatSide; amount: number } & RecoverySource)
   | { type: 'STATUS_APPLIED'; target: CombatSide; statusId: string; durationMs: number; stacks: number }
@@ -225,6 +226,7 @@ export interface UiSnapshot {
     monsterHp: number; monsterMaxHp: number; monsterMp: number; monsterMaxMp: number;
     monsterStatuses: readonly Readonly<ActiveStatusInstance>[]; respawnRemainingMs: number;
     playerActionMs: number; playerActionIntervalMs: number;
+    monsterActionMs: number; monsterActionIntervalMs: number;
   }>;
 }
 

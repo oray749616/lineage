@@ -13,6 +13,19 @@ const food = 'test:item:hp_potion';
 const sword = 'test:item:bronze_sword';
 
 describe('combat and jobs', () => {
+  it('projects the enemy attack timer for the active encounter only', () => {
+    const engine = new GameEngine(registry, { seed: 1 });
+    const idle = { monsterActionMs: 0, monsterActionIntervalMs: 0 };
+    expect(engine.getUiSnapshot().combat).toMatchObject(idle);
+    expect(engine.dispatch({ type: 'START_COMBAT', monsterId: goblin }).ok).toBe(true);
+    engine.step(TICK_MS);
+    const combat = engine.getUiSnapshot().combat;
+    expect(combat.monsterActionMs).toBe(TICK_MS);
+    expect(combat.monsterActionIntervalMs).toBeGreaterThan(TICK_MS);
+    engine.dispatch({ type: 'STOP_ACTION' });
+    expect(engine.getUiSnapshot().combat).toMatchObject(idle);
+  });
+
   it('kills a goblin, grants rewards, and respawns after the delay', () => {
     const state = new GameEngine(registry, { seed: 1 }).exportState();
     state.bank = { [sword]: 1, [food]: 30 };

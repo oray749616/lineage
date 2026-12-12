@@ -155,6 +155,7 @@ it('heals using the max HP and healing modifier applied earlier by the same skil
     only(engine, skill.rally);
     expect(engine.dispatch(start()).ok).toBe(true);
     expect(engine.step(100)).toEqual([
+      { type: 'COMBAT_ACTION', actor: 'player', skillId: skill.rally },
       { type: 'STATUS_APPLIED', target: 'player', statusId: status.rally, durationMs: 10_000, stacks: 1 },
       { type: 'COMBAT_HEAL', target: 'player', source: 'skill', skillId: skill.rally, amount },
     ]);

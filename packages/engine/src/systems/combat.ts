@@ -291,6 +291,7 @@ function applySkill(
   const skill = choice?.skill;
   if (skill?.customHandler !== undefined) throw new Error(`Unsupported combat handler: ${skill.customHandler}`);
   const skillId = skill?.id ?? '';
+  emit({ type: 'COMBAT_ACTION', actor: side, skillId });
   const level = choice?.level;
   const encounter = state.combat.encounter!;
   const isPlayer = side === 'player';
