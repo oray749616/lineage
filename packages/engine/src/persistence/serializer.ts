@@ -4,10 +4,11 @@ import { CURRENT_SCHEMA_VERSION } from '../contracts';
 import type { EngineState, SaveEnvelope, SaveMetadata } from '../contracts';
 import { GameEngine } from '../core/engine';
 import { autoLearnForSlot } from '../core/xp';
-import { CounterSchema, V1EngineStateSchema, V2ToV3EngineStateSchema, parseEngineState } from './schema';
+import { CounterSchema, V1EngineStateSchema, V2ToV3EngineStateSchema, V3EngineStateSchema, parseEngineState } from './schema';
 
 const MetadataSchema = z.object({
   schemaVersion: CounterSchema.min(1),
+  contentVersion: z.string().min(1).optional(),
   gameVersion: z.string().min(1),
   revision: CounterSchema,
   updatedAt: CounterSchema,
@@ -24,7 +25,27 @@ type MigrationFn = (payload: unknown, registry: GameDataRegistry) => unknown;
 const migrations: Partial<Record<number, MigrationFn>> = {
   1: migrateV1ToV2,
   2: (payload) => V2ToV3EngineStateSchema.parse(payload),
+  3: migrateV3ToV4,
 };
+
+/** 仅使用发布时固定的下标，避免新版目标排序改变旧档的含义。 */
+function migrateV3ToV4(payload: unknown, registry: GameDataRegistry): EngineState {
+  const state = V3EngineStateSchema.parse(payload);
+  const active: EngineState['quests']['active'] = {};
+  for (const [id, entry] of Object.entries(state.quests.active)) {
+    const quest = registry.quests.get(id);
+    if (!quest || entry.questId !== id || entry.progress.length !== quest.objectives.length) {
+      throw new Error(`Invalid legacy quest: ${id}`);
+    }
+    const progress: Record<string, number> = {};
+    for (const objective of quest.objectives) {
+      if (objective.legacyIndex === undefined) throw new Error(`Missing legacy objective index: ${id}`);
+      progress[objective.id] = entry.progress[objective.legacyIndex]!;
+    }
+    active[id] = { questId: id, progress };
+  }
+  return { ...state, quests: { ...state.quests, active } };
+}
 
 /**
  * v1 → v2 存档迁移：
@@ -135,6 +156,7 @@ export function serializeSave(engine: GameEngine, metadata: SaveMetadata): SaveE
     : activity?.kind === 'crafting' ? activity.recipeId : activity?.kind === 'combat' ? activity.monsterId : null;
   const envelope: SaveEnvelope = {
     schemaVersion: CURRENT_SCHEMA_VERSION,
+    contentVersion: engine.contentVersion,
     gameVersion: metadata.gameVersion,
     revision: metadata.revision,
     updatedAt: metadata.updatedAt,
@@ -154,6 +176,7 @@ export function serializeSave(engine: GameEngine, metadata: SaveMetadata): SaveE
 export function deserializeSave(input: unknown, registry: GameDataRegistry): GameEngine {
   const envelope = MetadataSchema.parse(input);
   if (envelope.schemaVersion > CURRENT_SCHEMA_VERSION) throw new Error(`Unsupported save version: ${envelope.schemaVersion}`);
+  if (envelope.schemaVersion >= 4 && !envelope.contentVersion) throw new Error('Missing content version');
   if (computeChecksum(canonicalizeJson(envelope.payload)) !== envelope.checksum) throw new Error('Save checksum mismatch');
   let payload: unknown = envelope.payload;
   for (let version = envelope.schemaVersion; version < CURRENT_SCHEMA_VERSION; version++) {

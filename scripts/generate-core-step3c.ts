@@ -83,12 +83,13 @@ const pack = {
 };
 const { registry } = createGameDataRegistry(pack);
 verifyEconomy(registry);
-const visibleIds = new Set(Object.entries(registry).filter(([key]) => key !== 'dropTables').flatMap(([, rows]) => [...rows.keys()]));
+const { manifest, ...collections } = registry;
+const visibleIds = new Set(Object.entries(collections).filter(([key]) => key !== 'dropTables').flatMap(([, rows]) => [...rows.keys()]));
 for (const key of Object.keys(data.text)) if (!visibleIds.has(key)) throw new Error(`孤立文案：${key}`);
 for (const [id, row] of Object.entries({ ...data.text, ...locale.skills })) {
   if (![row.name, row.desc].every((s) => /\p{Script=Han}/u.test(s) && !/\p{Script=Cyrillic}/u.test(s))) throw new Error(`无效中文：${id}`);
 }
-for (const group of Object.values(registry)) if (!group.size) throw new Error('核心集合不能为空');
+for (const group of Object.values(collections)) if (!group.size) throw new Error('核心集合不能为空');
 for (const [file, content] of Object.entries({
   'items/items.json': pack.items, 'zones/zones.json': pack.zones, 'monsters/monsters.json': pack.monsters,
   'drop-tables/drop_tables.json': pack.dropTables, 'armor-sets/armor_sets.json': pack.armorSets,
@@ -96,4 +97,4 @@ for (const [file, content] of Object.entries({
   'quests/quests.json': pack.quests, 'shops/shops.json': pack.shops, 'jobs/jobs.json': pack.jobs,
   [skillFile]: pack.combatSkills, [statusFile]: pack.statuses, 'locales/zh-CN.json': pack.locales,
 })) writeFileSync(resolve(core, file), JSON.stringify(content, null, 2) + '\n');
-console.log(`已核对 ${data.sources.length} 个源怪物；14 个集合与经济校验通过。`);
+console.log(`${manifest.namespace} ${manifest.version} 已核对 ${data.sources.length} 个源怪物；14 个集合与经济校验通过。`);

@@ -148,7 +148,8 @@ function checkRestoredReferences(state: EngineState, registry: GameDataRegistry)
   statuses(state.combat.encounter?.monsterStatuses ?? [], false);
   for (const [id, quest] of Object.entries(state.quests.active)) {
     const def = registry.quests.get(id);
-    requireRef(Boolean(def && id === quest.questId && quest.progress.length === def.objectives.length), 'quests.active', id);
+    requireRef(Boolean(def && id === quest.questId && Object.keys(quest.progress).length === def.objectives.length
+      && def.objectives.every((obj) => Object.hasOwn(quest.progress, obj.id))), 'quests.active', id);
   }
   for (const id of Object.keys(state.quests.completed)) requireRef(registry.quests.has(id), 'quests.completed', id);
   for (const id of Object.keys(state.combat.playerCooldowns)) requireRef(playerSource(id), 'playerCooldowns', id);
@@ -167,6 +168,8 @@ function checkRestoredReferences(state: EngineState, registry: GameDataRegistry)
  * 宿主按固定步长调用 step() 或离线调用 fastForward()，所有状态修改均通过 dispatch() 执行。
  */
 export class GameEngine {
+  get contentVersion(): string { return this.registry.manifest.version; }
+
   private state: EngineState;
   private rng: DeterministicRng;
   private readonly modifiers = new ModifierPipeline();
@@ -651,7 +654,7 @@ export class GameEngine {
     const active = Object.fromEntries(
       Object.entries(this.state.quests.active).map(([id, entry]) => [
         id,
-        Object.freeze({ questId: entry.questId, progress: Object.freeze([...entry.progress]) }),
+        Object.freeze({ questId: entry.questId, progress: Object.freeze(this.registry.quests.get(id)!.objectives.map((obj) => entry.progress[obj.id]!)) }),
       ]),
     );
     return Object.freeze({

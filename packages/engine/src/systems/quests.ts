@@ -13,8 +13,10 @@ function collected(state: EngineState, objective: Extract<QuestObjective, { type
 /** 读档时按当前配置修正进度，不发事件。 */
 export function normalizeQuestProgress(state: EngineState, registry: GameDataRegistry): void {
   for (const quest of Object.values(state.quests.active)) {
-    quest.progress = registry.quests.get(quest.questId)!.objectives.map((objective, index) =>
-      objective.type === 'COLLECT_ITEM' ? collected(state, objective) : Math.min(quest.progress[index]!, objective.qty));
+    for (const objective of registry.quests.get(quest.questId)!.objectives) {
+      quest.progress[objective.id] = objective.type === 'COLLECT_ITEM'
+        ? collected(state, objective) : Math.min(quest.progress[objective.id]!, objective.qty);
+    }
   }
 }
 
@@ -26,10 +28,10 @@ function updateProgress(
   for (const questId of Object.keys(state.quests.active).sort()) {
     const active = state.quests.active[questId]!;
     registry.quests.get(questId)!.objectives.forEach((objective, objectiveIndex) => {
-      const previous = active.progress[objectiveIndex]!;
+      const previous = active.progress[objective.id]!;
       const progress = next(objective, previous);
       if (progress === previous) return;
-      active.progress[objectiveIndex] = progress;
+      active.progress[objective.id] = progress;
       emit({ type: 'QUEST_PROGRESSED', questId, objectiveIndex, progress, target: objective.qty });
     });
   }
@@ -67,7 +69,10 @@ export function acceptQuest(state: EngineState, questId: string, registry: GameD
     || (quest.allowedJobIds && !quest.allowedJobIds.includes(slot.jobId))
     || quest.prerequisiteQuestIds.some((id) => !state.quests.completed[id])) return 'QUEST_LOCKED';
   state.quests.active[questId] = {
-    questId, progress: quest.objectives.map((objective) => objective.type === 'COLLECT_ITEM' ? collected(state, objective) : 0),
+    questId,
+    progress: Object.fromEntries(quest.objectives.map((objective) => [
+      objective.id, objective.type === 'COLLECT_ITEM' ? collected(state, objective) : 0,
+    ])),
   };
   emit({ type: 'QUEST_ACCEPTED', questId });
   return null;
@@ -88,7 +93,7 @@ export function turnInQuest(
   if (!quest) return 'UNKNOWN_QUEST';
   const active = state.quests.active[questId];
   if (!active) return 'QUEST_NOT_ACTIVE';
-  if (quest.objectives.some((obj, i) => (obj.type === 'COLLECT_ITEM' ? collected(state, obj) : active.progress[i]!) < obj.qty)) {
+  if (quest.objectives.some((obj) => (obj.type === 'COLLECT_ITEM' ? collected(state, obj) : active.progress[obj.id]!) < obj.qty)) {
     return 'QUEST_INCOMPLETE';
   }
   const consumptions = quest.objectives.flatMap((obj) => obj.type === 'COLLECT_ITEM' && obj.consumeOnTurnIn ? [obj] : []);

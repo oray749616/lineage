@@ -13,10 +13,11 @@ import { StatusEffectSchema, type StatusEffect } from '../schemas/status.schema'
 import { QuestSchema, type Quest } from '../schemas/quest.schema';
 import { ShopSchema, type Shop } from '../schemas/shop.schema';
 import { LocalePackSchema, type LocalePack } from '../schemas/locale.schema';
-import { PackManifestSchema } from '../schemas/manifest.schema';
+import { PackManifestSchema, type PackManifest } from '../schemas/manifest.schema';
 
 /** 静态游戏数据只读注册表，由引擎在无头模拟期间按 ID O(1) 查询。 */
 export interface GameDataRegistry {
+  readonly manifest: Readonly<PackManifest>;
   readonly items: ReadonlyMap<string, Item>;
   readonly zones: ReadonlyMap<string, Zone>;
   readonly gatheringActions: ReadonlyMap<string, GatheringAction>;
@@ -73,6 +74,7 @@ export function createGameDataRegistry(
     }));
   }
   const registry: GameDataRegistry = {
+    manifest: Object.freeze(manifest),
     items: index('item', ItemSchema.array().parse(pack.items)),
     zones: index('zone', ZoneSchema.array().parse(pack.zones)),
     gatheringActions: index('action', GatheringActionSchema.array().parse(pack.gatheringActions)),
@@ -291,7 +293,7 @@ export function validateGameDataIntegrity(registry: GameDataRegistry, locales: L
   // 文案完备性检查：除内部掉落表外，所有可见实体及 4 个生活技能均须具备非空名称与描述。
   const hasText = (entry?: { name: string; desc: string }) => Boolean(entry?.name.trim() && entry.desc.trim());
   for (const [name, group] of Object.entries(registry)) {
-    if (name === 'dropTables') continue;
+    if (name === 'manifest' || name === 'dropTables') continue;
     for (const id of group.keys()) if (!hasText(locales.entities[id])) errors.push(`${id}: missing entity locale`);
   }
   for (const id of SkillIdSchema.options) if (!hasText(locales.skills[id])) errors.push(`${id}: missing skill locale`);

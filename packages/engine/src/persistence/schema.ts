@@ -69,7 +69,7 @@ const statuses = z.array(z.object({
   tickAccumulatorMs: CounterSchema, sourceSkillId: NamespacedIdSchema,
 }).strict());
 /** v2 与 v3 状态结构相同，仅经验单位与取值范围不同。 */
-const engineStateSchema = (xp: z.ZodType<number>) => z.object({
+const engineStateSchema = <P extends z.ZodTypeAny>(xp: z.ZodType<number>, progress: P) => z.object({
   ...shared,
   raceId: NamespacedIdSchema,
   skills: z.object({ 'core:skill:mining': xp, 'core:skill:smithing': xp, 'core:skill:herbalism': xp, 'core:skill:alchemy': xp }).strict(),
@@ -88,16 +88,18 @@ const engineStateSchema = (xp: z.ZodType<number>) => z.object({
     }).strict().refine(validRespawn, respawnIssue).nullable(),
   }).strict(),
   quests: z.object({
-    active: z.record(NamespacedIdSchema, z.object({ questId: NamespacedIdSchema, progress: z.array(CounterSchema) }).strict()),
+    active: z.record(NamespacedIdSchema, z.object({ questId: NamespacedIdSchema, progress }).strict()),
     completed: z.record(NamespacedIdSchema, CounterSchema.min(1)),
   }).strict(),
 }).strict().refine(validTime, timeIssue).refine((state) => state.activeClassSlotIndex < state.classSlots.length, {
   path: ['activeClassSlotIndex'], message: 'Active class slot does not exist',
 });
 
-export const EngineStateSchema = engineStateSchema(CounterSchema);
+export const EngineStateSchema = engineStateSchema(CounterSchema, z.record(NamespacedIdSchema, CounterSchema));
+export const V3EngineStateSchema = engineStateSchema(CounterSchema, z.array(CounterSchema));
 export const V2ToV3EngineStateSchema = engineStateSchema(
   legacyXp.transform((xp) => Math.floor(xp * XP_PER_LEGACY_POINT)).pipe(CounterSchema),
+  z.array(CounterSchema),
 );
 
 /** 解析并校验未知输入为合法 EngineState，失败时抛出 ZodError。 */

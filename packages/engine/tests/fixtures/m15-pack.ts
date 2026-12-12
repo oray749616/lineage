@@ -104,10 +104,10 @@ export function m15Pack() {
   const gatheringActions = [{ id: activity.gather, skillId: 'core:skill:mining', requiredLevel: 1, baseIntervalMs: 400, xpReward: 20, outputItemId: item.ore, outputQty: 2 }];
   const craftingRecipes = [{ id: activity.craft, skillId: 'core:skill:smithing', requiredLevel: 1, baseIntervalMs: 400, xpReward: 20, goldCost: 3,
     inputs: [{ itemId: item.ore, qty: 1 }], outputItemId: item.bar, outputQty: 2 }];
-  const collect = (itemId: string, qty: number, consumeOnTurnIn = true) => ({ type: 'COLLECT_ITEM', itemId, qty, consumeOnTurnIn });
-  const kill = (qty: number) => ({ type: 'KILL_MONSTER', monsterId: monster.mob, qty });
+  const collect = (itemId: string, qty: number, consumeOnTurnIn = true) => ({ id: itemId.replace(':item:', ':objective:collect_'), type: 'COLLECT_ITEM', itemId, qty, consumeOnTurnIn });
+  const kill = (qty: number) => ({ id: 'm15:objective:kill', type: 'KILL_MONSTER', monsterId: monster.mob, qty });
   const quests = [
-    { id: quest.work, category: 'milestone', objectives: [{ type: 'GATHER_ACTION', actionId: activity.gather, qty: 1 }, { type: 'CRAFT_ITEM', itemId: item.bar, qty: 2 }, collect(item.bar, 2), collect(item.sword, 1, false)], rewards: { xp: 332, gold: 4, sp: 9, items: [{ itemId: item.ore, qty: 2 }] } },
+    { id: quest.work, category: 'milestone', objectives: [{ id: 'm15:objective:gather', type: 'GATHER_ACTION', actionId: activity.gather, qty: 1 }, { id: 'm15:objective:craft', type: 'CRAFT_ITEM', itemId: item.bar, qty: 2 }, collect(item.bar, 2), collect(item.sword, 1, false)], rewards: { xp: 332, gold: 4, sp: 9, items: [{ itemId: item.ore, qty: 2 }] } },
     { id: quest.bounty, category: 'bounty', repeatable: true, objectives: [kill(1), collect(item.ore, 1, false)], rewards: { gold: 1 } },
     { id: quest.locked, category: 'milestone', minLevel: 2, prerequisiteQuestIds: [quest.work], objectives: [kill(1)], rewards: {} },
     { id: quest.capacity, category: 'milestone', objectives: [collect(item.bar, 1)], rewards: { xp: 1, gold: 1, sp: 1, items: [{ itemId: item.ore, qty: 2 }] } },

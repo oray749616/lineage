@@ -62,7 +62,7 @@ function samplePack() {
 const createSampleFixture = () => createGameDataRegistry(samplePack());
 
 const questId = 'test:quest:trial';
-const rawQuest = { id: questId, category: 'class_transfer', objectives: [{ type: 'KILL_MONSTER', monsterId: monster, qty: 1 }], rewards: {} };
+const rawQuest = { id: questId, category: 'class_transfer', objectives: [{ id: 'test:objective:kill', type: 'KILL_MONSTER', monsterId: monster, qty: 1 }], rewards: {} };
 const setId = 'test:set:test';
 const shopId = 'test:shop:test';
 const certId = 'test:cert:test';
@@ -92,8 +92,10 @@ describe('core pack and integrity validation', () => {
     const learned = [...jobs.values()].map((job) => job.learnableSkills);
     expect(learned.flat()).toHaveLength(1437);
     expect(fingerprint(learned)).toBe('27c7560309c87c4d0d76624cbb8ba5cc3a082a0d3ed03b12d34d5b14b2c09a42');
-    expect(Object.keys(registry)).toHaveLength(14);
-    for (const collection of Object.values(registry)) expect(collection.size).toBeGreaterThan(0);
+    const { manifest, ...collections } = registry;
+    expect(manifest.namespace).toBe('core');
+    expect(Object.keys(collections)).toHaveLength(14);
+    for (const collection of Object.values(collections)) expect(collection.size).toBeGreaterThan(0);
 
     const distribution = {
       human: [2, 5, 11, 11],
@@ -185,7 +187,7 @@ describe('core pack and integrity validation', () => {
     expect(noviceStats.sort()).toEqual(['mAtk', 'mDef', 'pAtk', 'pDef']);
     expect(masterStats.sort()).toEqual(['castSpd', 'mAtk', 'mDef', 'pAtk', 'pCritRate', 'pDef']);
 
-    const entityIds = Object.entries(registry).filter(([key]) => key !== 'dropTables').flatMap(([, rows]) => [...rows.keys()]);
+    const entityIds = Object.entries(collections).filter(([key]) => key !== 'dropTables').flatMap(([, rows]) => [...rows.keys()]);
     expect(Object.keys(locales.entities).sort()).toEqual(entityIds.sort());
     expect(Object.keys(locales.skills)).toHaveLength(4);
     for (const { name, desc } of [...Object.values(locales.entities), ...Object.values(locales.skills)]) {
@@ -478,7 +480,7 @@ describe('core pack and integrity validation', () => {
     const { registry, locales } = createSampleFixture();
     const missing = 'test:item:missing';
     const set = ArmorSetSchema.parse({ id: setId, grade: 'NG', requiredItemIds: [axe, missing], setModifiers: [modifier] });
-    const quest = QuestSchema.parse({ ...rawQuest, objectives: [{ type: 'KILL_MONSTER', monsterId: 'test:monster:missing', qty: 1 }] });
+    const quest = QuestSchema.parse({ ...rawQuest, objectives: [{ id: 'test:objective:kill', type: 'KILL_MONSTER', monsterId: 'test:monster:missing', qty: 1 }] });
     const shop = ShopSchema.parse({ id: shopId, category: 'general', listings: [{ itemId: missing, buyPrice: 1 }] });
     const cert = SubclassCertificationSchema.parse(rawCert);
     const result = validateGameDataIntegrity({ ...registry, armorSets: new Map([[setId, set]]), quests: new Map([[questId, quest]]), shops: new Map([[shopId, shop]]), subclassCertifications: new Map([[certId, cert]]) }, locales);
@@ -708,4 +710,15 @@ describe('core pack and integrity validation', () => {
     expect(ItemSchema.safeParse(shot).success).toBe(true);
     expect(() => ItemSchema.parse({ ...shot, equipSlot: 'weapon' })).toThrow('equipSlot is only allowed on equipment');
   });
+});
+
+it('rejects duplicate objective IDs and ambiguous legacy progress mappings', () => {
+  const obj = { ...rawQuest.objectives[0]!, legacyIndex: 0 };
+  const other = { ...obj, id: 'test:objective:second' };
+  expect(() => QuestSchema.parse({ ...rawQuest, objectives: [obj, { ...obj, legacyIndex: 1 }] })).toThrow('duplicate objective ID');
+  expect(() => QuestSchema.parse({ ...rawQuest, objectives: [obj, other] })).toThrow('Invalid legacy objective index');
+  expect(() => QuestSchema.parse({ ...rawQuest, objectives: [obj, { ...other, legacyIndex: undefined }] })).toThrow('Incomplete legacy');
+  for (const quest of loadCoreGameData().registry.quests.values()) {
+    expect(quest.objectives.every((goal) => goal.legacyIndex !== undefined)).toBe(true);
+  }
 });

@@ -821,14 +821,19 @@ function buildQuests(localize: Localize, currentJobs: readonly D.Job[], text: Re
   type Objectives = [Objective, ...Objective[]];
   const quests: Input<typeof D.QuestSchema>[] = [];
   const trialDrops = new Map<string, Set<string>>();
-  const kill = (slug: string, qty: number): Objective => ({ type: 'KILL_MONSTER', monsterId: id('monster', slug), qty });
+  const kill = (slug: string, qty: number, legacyIndex = 0): Objective => ({
+    id: id('objective', `kill_${slug}`), legacyIndex, type: 'KILL_MONSTER', monsterId: id('monster', slug), qty,
+  });
   const collect = (slug: string, qty: number, consumeOnTurnIn = true): Objective => ({
+    id: id('objective', `collect_${slug}`), legacyIndex: 1,
     type: 'COLLECT_ITEM',
     itemId: itemId(slug),
     qty,
     consumeOnTurnIn,
   });
-  const craft = (slug: string): Objective => ({ type: 'CRAFT_ITEM', itemId: itemId(slug), qty: 1 });
+  const craft = (slug: string, legacyIndex: number): Objective => ({
+    id: id('objective', `craft_${slug}`), legacyIndex, type: 'CRAFT_ITEM', itemId: itemId(slug), qty: 1,
+  });
   function drop(mob: string, token: string) {
     const key = id('monster', mob);
     const set = trialDrops.get(key) ?? new Set<string>();
@@ -899,14 +904,14 @@ function buildQuests(localize: Localize, currentJobs: readonly D.Job[], text: Re
       '矿山的第一炉火',
       '在矮人矿山开采铜矿三次，冶炼一块青铜锭。',
       1,
-      [{ type: 'GATHER_ACTION', actionId: id('action', 'mine_copper_ore'), qty: 3 }, craft('bronze_ingot')],
+      [{ id: id('objective', 'mine_copper_ore'), legacyIndex: 0, type: 'GATHER_ACTION', actionId: id('action', 'mine_copper_ore'), qty: 3 }, craft('bronze_ingot', 1)],
     ],
     [
       '03_gludio_armaments',
       '古鲁丁的军备',
       '打造一把短剑并留作随身兵器；已装备的短剑也可向守备队出示。',
       10,
-      [craft('short_sword'), collect('short_sword', 1, false)],
+      [craft('short_sword', 0), collect('short_sword', 1, false)],
     ],
     ['04_gludio_boss', '夺回商路', '击败威胁商队的朗克蜥蜴人战士。', 16, [kill('langk_lizardman_warrior', 1)]],
     ['05_dion_vanguard', '狄恩的先遣队', '在狄恩丘陵击败三名豺狼巡逻兵。', 20, [kill('ol_mahum_patrol', 3)]],
@@ -915,14 +920,14 @@ function buildQuests(localize: Localize, currentJobs: readonly D.Job[], text: Re
       '处刑场的安魂曲',
       '击败食尸鬼五次，再让死亡追踪者安息。',
       30,
-      [kill('ghoul', 5), kill('dead_seeker', 1)],
+      [kill('ghoul', 5), kill('dead_seeker', 1, 1)],
     ],
     [
       '07_cruma_expedition',
       '高塔外的守门者',
       '穿过沼泽击败司塔卡拓女王，再前往塔外挑战破塔。',
       40,
-      [kill('marsh_stakato_queen', 1), kill('porta', 1)],
+      [kill('marsh_stakato_queen', 1), kill('porta', 1, 1)],
     ],
   ];
   let previous: string | undefined;
@@ -968,7 +973,7 @@ function buildQuests(localize: Localize, currentJobs: readonly D.Job[], text: Re
     ),
     category: 'subclass_unlock',
     minLevel: 75,
-    objectives: [kill('porta', 3), collect('quest_mimir_elixir_shard', 3), craft('valor_elixir')],
+    objectives: [kill('porta', 3), collect('quest_mimir_elixir_shard', 3), craft('valor_elixir', 2)],
     rewards: { gold: 750, sp: 75 },
   });
   return { jobs, quests, trialDrops };

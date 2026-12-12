@@ -12,8 +12,8 @@ export const TICK_MS = 100;
 export const MAX_OFFLINE_MS = 24 * 60 * 60 * 1000;
 /** 怪物被击杀后的默认刷新间隔（ms）。 */
 export const MONSTER_RESPAWN_MS = 1000;
-/** 当前存档 Payload Schema 版本号（v3 使用安全整数记录经验）。 */
-export const CURRENT_SCHEMA_VERSION = 3;
+/** 当前存档 Payload Schema 版本号（v4 按目标 ID 持久化任务进度）。 */
+export const CURRENT_SCHEMA_VERSION = 4;
 /** 副职业最大槽位数（主职业固定占槽位 0，副职业占 1..3）。 */
 export const MAX_SUBCLASS_SLOTS = 3;
 /** 解锁副职业所需的主职业等级门槛。 */
@@ -124,8 +124,8 @@ export interface ActiveStatusInstance {
   sourceSkillId: string;
 }
 
-/** 已接取任务的运行时进度（progress 与 quest.objectives 下标一一对应）。 */
-export interface ActiveQuestState { questId: string; progress: number[] }
+/** 已接取任务的运行时进度（目标 ID → 进度，与展示顺序无关）。 */
+export interface ActiveQuestState { questId: string; progress: Record<string, number> }
 
 /** 单次怪物遭遇的实时战斗状态；切离战斗时清空（未完成的刷新倒计时转存 respawnCooldowns）。 */
 export interface EncounterState {
@@ -305,6 +305,7 @@ export interface SaveMetadata { revision: number; updatedAt: number; characterNa
 /** 统一持久化存档信封：带 schemaVersion、乐观锁 revision、规范化校验和与完整状态载荷。 */
 export interface SaveEnvelope {
   schemaVersion: number;
+  contentVersion: string;
   gameVersion: string;
   revision: number;
   updatedAt: number;

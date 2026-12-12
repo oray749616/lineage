@@ -10,11 +10,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_orc_fighter",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:orc_fighter",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_fighter_t1",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_fighter_t1",
         "qty": 2,
@@ -37,11 +41,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_marsh_zombie",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:marsh_zombie",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_mystic_t1",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_mystic_t1",
         "qty": 2,
@@ -64,11 +72,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_skeleton_bowman",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:skeleton_bowman",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_fighter_t1",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_fighter_t1",
         "qty": 2,
@@ -91,11 +103,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_green_dryad",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:green_dryad",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_mystic_t1",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_mystic_t1",
         "qty": 2,
@@ -118,11 +134,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_werewolf",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:werewolf",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_fighter_t1",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_fighter_t1",
         "qty": 2,
@@ -145,11 +165,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_marsh_zombie",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:marsh_zombie",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_mystic_t1",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_mystic_t1",
         "qty": 2,
@@ -172,11 +196,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_dark_stone_golem",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:dark_stone_golem",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_dwarf_craft",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_dwarf_craft",
         "qty": 2,
@@ -199,11 +227,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_marsh_stakato_soldier",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:marsh_stakato_soldier",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_fighter_t2",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_fighter_t2",
         "qty": 2,
@@ -226,11 +258,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_iron_golem",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:iron_golem",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_fighter_t2",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_fighter_t2",
         "qty": 2,
@@ -253,11 +289,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_ghoul",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:ghoul",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_fighter_t2",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_fighter_t2",
         "qty": 2,
@@ -280,11 +320,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_tashaba_lizardman_shaman",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:tashaba_lizardman_shaman",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_mystic_t2",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_mystic_t2",
         "qty": 2,
@@ -307,11 +351,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_marsh_spider",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:marsh_spider",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_mystic_t2",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_mystic_t2",
         "qty": 2,
@@ -334,11 +382,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_marsh_stakato_soldier",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:marsh_stakato_soldier",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_fighter_t2",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_fighter_t2",
         "qty": 2,
@@ -361,11 +413,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_ghoul",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:ghoul",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_fighter_t2",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_fighter_t2",
         "qty": 2,
@@ -388,11 +444,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_marsh_spider",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:marsh_spider",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_mystic_t2",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_mystic_t2",
         "qty": 2,
@@ -415,11 +475,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_marsh_stakato_worker",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:marsh_stakato_worker",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_mystic_t2",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_mystic_t2",
         "qty": 2,
@@ -442,11 +506,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_iron_golem",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:iron_golem",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_fighter_t2",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_fighter_t2",
         "qty": 2,
@@ -469,11 +537,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_ghoul",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:ghoul",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_fighter_t2",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_fighter_t2",
         "qty": 2,
@@ -496,11 +568,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_tashaba_lizardman_shaman",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:tashaba_lizardman_shaman",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_mystic_t2",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_mystic_t2",
         "qty": 2,
@@ -523,11 +599,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_marsh_stakato_worker",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:marsh_stakato_worker",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_mystic_t2",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_mystic_t2",
         "qty": 2,
@@ -550,11 +630,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_marsh_stakato_soldier",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:marsh_stakato_soldier",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_fighter_t2",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_fighter_t2",
         "qty": 2,
@@ -577,11 +661,15 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_iron_golem",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:iron_golem",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mark_fighter_t2",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mark_fighter_t2",
         "qty": 2,
@@ -600,6 +688,8 @@
     "prerequisiteQuestIds": [],
     "objectives": [
       {
+        "id": "core:objective:kill_keltir",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:keltir",
         "qty": 3
@@ -620,11 +710,15 @@
     ],
     "objectives": [
       {
+        "id": "core:objective:mine_copper_ore",
+        "legacyIndex": 0,
         "type": "GATHER_ACTION",
         "actionId": "core:action:mine_copper_ore",
         "qty": 3
       },
       {
+        "id": "core:objective:craft_bronze_ingot",
+        "legacyIndex": 1,
         "type": "CRAFT_ITEM",
         "itemId": "core:item:bronze_ingot",
         "qty": 1
@@ -645,11 +739,15 @@
     ],
     "objectives": [
       {
+        "id": "core:objective:craft_short_sword",
+        "legacyIndex": 0,
         "type": "CRAFT_ITEM",
         "itemId": "core:item:short_sword",
         "qty": 1
       },
       {
+        "id": "core:objective:collect_short_sword",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:short_sword",
         "qty": 1,
@@ -671,6 +769,8 @@
     ],
     "objectives": [
       {
+        "id": "core:objective:kill_langk_lizardman_warrior",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:langk_lizardman_warrior",
         "qty": 1
@@ -691,6 +791,8 @@
     ],
     "objectives": [
       {
+        "id": "core:objective:kill_ol_mahum_patrol",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:ol_mahum_patrol",
         "qty": 3
@@ -711,11 +813,15 @@
     ],
     "objectives": [
       {
+        "id": "core:objective:kill_ghoul",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:ghoul",
         "qty": 5
       },
       {
+        "id": "core:objective:kill_dead_seeker",
+        "legacyIndex": 1,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:dead_seeker",
         "qty": 1
@@ -736,11 +842,15 @@
     ],
     "objectives": [
       {
+        "id": "core:objective:kill_marsh_stakato_queen",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:marsh_stakato_queen",
         "qty": 1
       },
       {
+        "id": "core:objective:kill_porta",
+        "legacyIndex": 1,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:porta",
         "qty": 1
@@ -759,6 +869,8 @@
     "minLevel": 1,
     "objectives": [
       {
+        "id": "core:objective:kill_keltir",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:keltir",
         "qty": 5
@@ -777,6 +889,8 @@
     "minLevel": 10,
     "objectives": [
       {
+        "id": "core:objective:kill_orc_fighter",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:orc_fighter",
         "qty": 5
@@ -795,6 +909,8 @@
     "minLevel": 15,
     "objectives": [
       {
+        "id": "core:objective:kill_giant_poison_spider",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:giant_poison_spider",
         "qty": 5
@@ -813,6 +929,8 @@
     "minLevel": 21,
     "objectives": [
       {
+        "id": "core:objective:kill_ol_mahum_patrol",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:ol_mahum_patrol",
         "qty": 5
@@ -831,6 +949,8 @@
     "minLevel": 28,
     "objectives": [
       {
+        "id": "core:objective:kill_ghoul",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:ghoul",
         "qty": 5
@@ -849,6 +969,8 @@
     "minLevel": 33,
     "objectives": [
       {
+        "id": "core:objective:kill_marsh_stakato_soldier",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:marsh_stakato_soldier",
         "qty": 5
@@ -866,17 +988,23 @@
     "minLevel": 75,
     "objectives": [
       {
+        "id": "core:objective:kill_porta",
+        "legacyIndex": 0,
         "type": "KILL_MONSTER",
         "monsterId": "core:monster:porta",
         "qty": 3
       },
       {
+        "id": "core:objective:collect_quest_mimir_elixir_shard",
+        "legacyIndex": 1,
         "type": "COLLECT_ITEM",
         "itemId": "core:item:quest_mimir_elixir_shard",
         "qty": 3,
         "consumeOnTurnIn": true
       },
       {
+        "id": "core:objective:craft_valor_elixir",
+        "legacyIndex": 2,
         "type": "CRAFT_ITEM",
         "itemId": "core:item:valor_elixir",
         "qty": 1

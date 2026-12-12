@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { CURRENT_SCHEMA_VERSION, computeChecksum, deserializeSave, GameEngine, MAX_OFFLINE_MS, serializeSave, TICK_MS, xpForLevel } from '@lineage/engine';
+import { loadCoreGameData } from '@lineage/game-data';
 import { createTestGameData } from './fixtures/test-pack';
 import { cert, instance, item, job, m15, metadata, monster, quest, scenario, skill, status } from './fixtures/m15-pack';
 
@@ -170,7 +171,7 @@ describe('deterministic offline catch-up', () => {
     expect(after).toEqual(online.exportState());
     expect(after.tickAccumulatorMs).toBe(37.5);
     expect(after.activeActivity).toMatchObject({ kind: 'combat' });
-    expect(after.quests.active[quest.bounty]?.progress).toEqual([1, 1]);
+    expect(loaded.getQuestSnapshot().active[quest.bounty]?.progress).toEqual([1, 1]);
     expect(after.monstersDefeated[monster.mob]).toBeGreaterThan(1000);
     expect(report.itemsConsumed[item.spirit]).toBeGreaterThan(0);
     expect(report.itemsConsumed[item.soul]).toBeGreaterThan(0);
@@ -325,4 +326,27 @@ describe('deterministic offline catch-up', () => {
     } as unknown as GameEngine;
     expect(() => serializeSave(fakeCorruptEngine, metadata)).toThrow();
   });
+});
+
+it('maps legacy objectives by published index and keeps v4 progress attached to IDs after reordering', () => {
+  const { registry } = loadCoreGameData();
+  const id = 'core:quest:milestone_02_life_skills';
+  const quest = registry.quests.get(id)!;
+  const reordered = {
+    ...registry,
+    manifest: { ...registry.manifest, version: '0.4.0' },
+    quests: new Map(registry.quests).set(id, { ...quest, objectives: quest.objectives.toReversed() as typeof quest.objectives }),
+  };
+  const save = serializeSave(new GameEngine(registry), metadata);
+  const payload = { ...save.payload, quests: { active: { [id]: { questId: id, progress: [3, 0] } }, completed: {} } };
+  const legacy = { ...save, schemaVersion: 3, contentVersion: undefined, payload, checksum: computeChecksum(canonical(payload)) };
+  const restored = deserializeSave(legacy, reordered);
+  expect(restored.getQuestSnapshot().active[id]?.progress).toEqual([0, 3]);
+  const current = serializeSave(restored, metadata);
+  expect(current.contentVersion).toBe('0.4.0');
+  expect(current.payload.quests.active[id]?.progress).toEqual({
+    'core:objective:mine_copper_ore': 3, 'core:objective:craft_bronze_ingot': 0,
+  });
+  expect(deserializeSave(current, registry).getQuestSnapshot().active[id]?.progress).toEqual([3, 0]);
+  expect(() => deserializeSave({ ...current, contentVersion: undefined }, registry)).toThrow('Missing content version');
 });

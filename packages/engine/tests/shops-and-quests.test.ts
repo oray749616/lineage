@@ -50,11 +50,11 @@ it('tracks gather, manufacture, collection and kill progress, consumes only turn
   expect(engine.dispatch(accept(quest.job))).toMatchObject({ code: 'QUEST_LOCKED' });
   expect(engine.dispatch(accept(quest.work)).ok).toBe(true);
   expect(engine.dispatch(accept(quest.work))).toMatchObject({ code: 'QUEST_ALREADY_ACTIVE' });
-  expect(engine.exportState().quests.active[quest.work]?.progress).toEqual([0, 0, 0, 1]);
+  expect(engine.getQuestSnapshot().active[quest.work]?.progress).toEqual([0, 0, 0, 1]);
   expect(engine.dispatch(turnIn(quest.work))).toMatchObject({ code: 'QUEST_INCOMPLETE' });
   engine.dispatch(gather); engine.step(400);
   engine.dispatch(craft); engine.fastForward(400);
-  expect(engine.exportState().quests.active[quest.work]?.progress).toEqual([1, 2, 2, 1]);
+  expect(engine.getQuestSnapshot().active[quest.work]?.progress).toEqual([1, 2, 2, 1]);
   const result = engine.dispatch(turnIn(quest.work));
   expect(result.ok).toBe(true);
   expect(result.events).toContainEqual({ type: 'CLASS_LEVEL_UP', slotIndex: 0, jobId: job.main, level: 2 });
@@ -68,10 +68,10 @@ it('tracks gather, manufacture, collection and kill progress, consumes only turn
   engine.dispatch({ type: 'SET_SKILL_BAR', skillIds: [skill.strike] });
   engine.dispatch({ type: 'START_COMBAT', monsterId: monster.mob });
   engine.fastForward(10_000);
-  expect(engine.exportState().quests.active[quest.bounty]?.progress).toEqual([1, 1]);
+  expect(engine.getQuestSnapshot().active[quest.bounty]?.progress).toEqual([1, 1]);
   expect(engine.dispatch(turnIn(quest.bounty)).ok).toBe(true);
   expect(engine.dispatch(accept(quest.bounty)).ok).toBe(true);
-  expect(engine.exportState().quests.active[quest.bounty]?.progress).toEqual([0, 1]);
+  expect(engine.getQuestSnapshot().active[quest.bounty]?.progress).toEqual([0, 1]);
   expect(engine.dispatch({ type: 'ABANDON_QUEST', questId: quest.bounty }).events).toContainEqual({ type: 'QUEST_ABANDONED', questId: quest.bounty });
 });
 
@@ -107,7 +107,7 @@ it('keeps collect progress valid through save and load when required items are e
   engine.dispatch({ type: 'EQUIP_ITEM', itemId: item.sword, slot: 'weapon' });
   const state = engine.exportState();
   expect(GameEngine.fromState(state, m15).exportState()).toEqual(state);
-  expect(state.quests.active[quest.work]?.progress[3]).toBe(1);
+  expect(state.quests.active[quest.work]?.progress[m15.quests.get(quest.work)!.objectives[3]!.id]).toBe(1);
   const questSnapshot = engine.getQuestSnapshot();
   expect(Object.isFrozen(questSnapshot)).toBe(true);
   expect(Object.isFrozen(questSnapshot.active[quest.work]?.progress)).toBe(true);
@@ -118,20 +118,21 @@ it('loads lowered quest targets, clamping recorded objectives and recomputing co
   const original = QuestSchema.parse({
     ...m15.quests.get(quest.work),
     objectives: [
-      { type: 'KILL_MONSTER', monsterId: monster.mob, qty: 10 },
-      { type: 'GATHER_ACTION', actionId: activity.gather, qty: 10 },
-      { type: 'CRAFT_ITEM', itemId: item.bar, qty: 10 },
-      { type: 'COLLECT_ITEM', itemId: item.bar, qty: 10 },
-      { type: 'COLLECT_ITEM', itemId: item.sword, qty: 2 },
+      { id: 'm15:objective:kill', legacyIndex: 0, type: 'KILL_MONSTER', monsterId: monster.mob, qty: 10 },
+      { id: 'm15:objective:gather', legacyIndex: 1, type: 'GATHER_ACTION', actionId: activity.gather, qty: 10 },
+      { id: 'm15:objective:craft', legacyIndex: 2, type: 'CRAFT_ITEM', itemId: item.bar, qty: 10 },
+      { id: 'm15:objective:bar', legacyIndex: 3, type: 'COLLECT_ITEM', itemId: item.bar, qty: 10 },
+      { id: 'm15:objective:sword', legacyIndex: 4, type: 'COLLECT_ITEM', itemId: item.sword, qty: 2 },
     ],
   });
   const oldRegistry = { ...m15, quests: new Map(m15.quests).set(quest.work, original) };
   const state = new GameEngine(oldRegistry).exportState();
   state.bank[item.bar] = 2;
   state.equipment.weapon = item.sword;
-  state.quests.active[quest.work] = { questId: quest.work, progress: [9, 8, 7, 2, 0] };
+  const progress = Object.fromEntries(original.objectives.map((obj, index) => [obj.id, [9, 8, 7, 2, 0][index]!]));
+  state.quests.active[quest.work] = { questId: quest.work, progress };
   const saved = serializeSave(GameEngine.fromState(state, oldRegistry), metadata);
-  expect(saved.payload.quests.active[quest.work]?.progress).toEqual([9, 8, 7, 2, 0]);
+  expect(saved.payload.quests.active[quest.work]?.progress).toEqual(progress);
 
   const lowered = QuestSchema.parse({ ...original, objectives: original.objectives.map((objective) =>
     objective.type === 'COLLECT_ITEM' && objective.itemId === item.sword
@@ -143,7 +144,7 @@ it('loads lowered quest targets, clamping recorded objectives and recomputing co
   expect(restored.step(0)).toEqual([]);
 
   const invalid = restored.exportState();
-  invalid.quests.active[quest.work]!.progress.pop();
+  delete invalid.quests.active[quest.work]!.progress['m15:objective:sword'];
   expect(() => GameEngine.fromState(invalid, registry)).toThrow('Invalid save reference quests.active');
 });
 
