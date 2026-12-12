@@ -1,8 +1,8 @@
 import { deserializeSave, GameEngine, MAX_OFFLINE_MS, serializeSave, TICK_MS } from '@lineage/engine';
-import type { CombatSide, GameCommand, GameEvent, OfflineSummary, SaveEnvelope } from '@lineage/engine';
+import type { CombatSide, GameCommand, GameEvent, OfflineSummary, SaveEnvelope, UiSnapshot } from '@lineage/engine';
 import type { GameDataRegistry } from '@lineage/game-data';
 import { BACKGROUND_FAST_FORWARD_THRESHOLD_MS, GAME_VERSION, OFFLINE_SUMMARY_THRESHOLD_MS, SNAPSHOT_PUSH_INTERVAL_MS } from './protocol';
-import type { AttackBeat, WorkerMessage, WorkerRequest, WorkerSnapshotBundle } from './protocol';
+import type { AttackBeat, FullSnapshotBundle, WorkerMessage, WorkerRequest, WorkerSnapshotBundle } from './protocol';
 
 interface HostOptions {
   registry: GameDataRegistry;
@@ -38,7 +38,7 @@ function advanceBeat(previous: AttackBeat | null, elapsedMs: number, intervalMs:
 
 class Session {
   lastPush: number;
-  private bankVersion = -1;
+  private previousUi?: UiSnapshot;
   private meterTarget: string | null = null;
   private beats: Record<CombatSide, AttackBeat | null> = { player: null, monster: null };
   pending: GameEvent[] = [];
@@ -62,7 +62,7 @@ class Session {
     }
   }
 
-  snapshot(full: true): Required<WorkerSnapshotBundle>;
+  snapshot(full: true): FullSnapshotBundle;
   snapshot(full?: false): WorkerSnapshotBundle;
   snapshot(full = false): WorkerSnapshotBundle {
     const ui = this.engine.getUiSnapshot();
@@ -73,12 +73,20 @@ class Session {
       this.beats.player = advanceBeat(this.beats.player, combat.playerActionMs, combat.playerActionIntervalMs, ui.tick);
       this.beats.monster = advanceBeat(this.beats.monster, combat.monsterActionMs, combat.monsterActionIntervalMs, ui.tick);
     }
-    const bundle = { ui, attackBeats: { ...this.beats },
-      ...(full || ui.bankVersion !== this.bankVersion ? { inventory: this.engine.getInventorySnapshot() } : {}),
+    const { primaryStats, derivedStats, skills, ...frequent } = ui;
+    const previous = this.previousUi;
+    const bundle = {
+      ui: full ? ui : {
+        ...frequent,
+        ...(previous?.primaryStats !== primaryStats ? { primaryStats, derivedStats } : {}),
+        ...(previous?.skills !== skills ? { skills } : {}),
+      },
+      attackBeats: { ...this.beats },
+      ...(full || ui.bankVersion !== previous?.bankVersion ? { inventory: this.engine.getInventorySnapshot() } : {}),
       ...(full || this.characterDirty ? { character: this.engine.getCharacterSnapshot() } : {}),
       ...(full || this.questsDirty ? { quests: this.engine.getQuestSnapshot() } : {}),
     };
-    this.bankVersion = ui.bankVersion;
+    this.previousUi = ui;
     this.characterDirty = this.questsDirty = false;
     return bundle;
   }

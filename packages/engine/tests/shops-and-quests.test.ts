@@ -215,3 +215,20 @@ it('only offers soulshots usable with the equipped weapon and a full charge', ()
   expect(engine.dispatch({ type: 'SELL_ITEM', itemId: item.soul, quantity: 1 }).ok).toBe(true);
   expect(engine.getInventorySnapshot().usableSoulshotIds).toEqual([]);
 });
+
+it('rebuilds the active objective index on acceptance, abandonment and turn-in', () => {
+  const engine = scenario(s => { s.gold = 20; });
+  expect(engine.dispatch(buy()).ok).toBe(true);
+  engine.dispatch(accept(quest.bounty));
+  const sell = { type: 'SELL_ITEM', itemId: item.ore, quantity: 2 } as const;
+  expect(engine.dispatch(sell).events).toContainEqual({
+    type: 'QUEST_PROGRESSED', questId: quest.bounty, objectiveIndex: 1, progress: 0, target: 1,
+  });
+  engine.dispatch({ type: 'ABANDON_QUEST', questId: quest.bounty });
+  expect(engine.dispatch(buy()).events.some(event => event.type === 'QUEST_PROGRESSED')).toBe(false);
+  expect(engine.dispatch(accept(quest.capacity)).ok).toBe(true);
+  expect(engine.dispatch(craft).ok).toBe(true);
+  engine.step(400);
+  expect(engine.dispatch(turnIn(quest.capacity)).ok).toBe(true);
+  expect(engine.dispatch(buy()).events.some(event => event.type === 'QUEST_PROGRESSED')).toBe(false);
+});

@@ -7,7 +7,10 @@ export const GAME_VERSION = '0.1.0';
 export type SaveReason = 'autosave' | 'manual' | 'visibility' | 'init' | 'offline';
 export interface AttackBeat { elapsedMs: number; fraction: number; cycleTick: number }
 export type AttackBeats = Readonly<Record<CombatSide, AttackBeat | null>>;
-export interface WorkerSnapshotBundle { ui: UiSnapshot; attackBeats: AttackBeats; inventory?: InventorySnapshot; character?: CharacterSnapshot; quests?: QuestSnapshot }
+type LowFrequencyFields = 'primaryStats' | 'derivedStats' | 'skills';
+export type UiUpdate = Omit<UiSnapshot, LowFrequencyFields> & Partial<Pick<UiSnapshot, LowFrequencyFields>>;
+export interface WorkerSnapshotBundle { ui: UiUpdate; attackBeats: AttackBeats; inventory?: InventorySnapshot; character?: CharacterSnapshot; quests?: QuestSnapshot }
+export type FullSnapshotBundle = Required<WorkerSnapshotBundle> & { ui: UiSnapshot };
 export type WorkerRequest =
   | { type: 'NEW_GAME'; requestId: string; characterName: string; raceId: string; starterJobId: string; seed?: number; nowMs: number }
   | { type: 'LOAD_SAVE'; requestId: string; envelope: SaveEnvelope; nowMs: number; maxOfflineMs?: number; restoreRevision?: number }
@@ -18,7 +21,7 @@ export type WorkerRequest =
   | { type: 'RESET_SESSION'; requestId: string };
 export type WorkerMessage =
   | { type: 'READY'; gameVersion: string }
-  | ({ type: 'SESSION_LOADED'; requestId: string; characterName: string; revision: number; offlineSummary: OfflineSummary | null } & Required<WorkerSnapshotBundle>)
+  | ({ type: 'SESSION_LOADED'; requestId: string; characterName: string; revision: number; offlineSummary: OfflineSummary | null } & FullSnapshotBundle)
   | { type: 'SESSION_ERROR'; requestId: string; code: string; message: string }
   | ({ type: 'TICK_UPDATE'; events: GameEvent[] } & WorkerSnapshotBundle)
   | ({ type: 'COMMAND_RESULT'; requestId: string; result: CommandResult } & WorkerSnapshotBundle)

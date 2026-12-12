@@ -9,20 +9,34 @@ import { getPlayerActionIntervalMs } from '../systems/combat/targeting';
 import { craftingInterval } from '../systems/crafting';
 import { gatheringInterval } from '../systems/gathering';
 
+const statViews = new WeakMap<CombatStats, Pick<UiSnapshot, 'primaryStats' | 'derivedStats'>>();
+
+function projectStats(stats: CombatStats) {
+  const previous = statViews.get(stats);
+  if (previous) return previous;
+  const { primaryStats, ...derivedStats } = stats;
+  const view = { primaryStats: Object.freeze({ ...primaryStats }), derivedStats: Object.freeze(derivedStats) };
+  statViews.set(stats, view);
+  return view;
+}
+
 /** 生成供 UI 渲染的只读状态快照。 */
 export function projectUi(
   state: EngineState, registry: GameDataRegistry, modifiers: ModifierPipeline, stats: CombatStats,
+  previousSkills?: UiSnapshot['skills'],
 ): UiSnapshot {
-  const { primaryStats, ...derivedStats } = stats;
+  const { primaryStats, derivedStats } = projectStats(stats);
   const slot = activeClass(state);
   const activity = state.activeActivity;
   const encounter = state.combat.encounter;
   const monsterId = activity?.kind === 'combat' ? activity.monsterId : null;
   const monsterStats = monsterId !== null && encounter
     ? effectiveMonsterStats(registry.monsters.get(monsterId)!, encounter, registry).stats : undefined;
-  const skills = Object.fromEntries(SkillIdSchema.options.map(id => [
-    id, { level: levelForXp(state.skills[id]), xp: state.skills[id] },
-  ])) as UiSnapshot['skills'];
+  const skills = previousSkills && SkillIdSchema.options.every(id => previousSkills[id].xp === state.skills[id])
+    ? previousSkills
+    : Object.freeze(Object.fromEntries(SkillIdSchema.options.map(id => [
+      id, Object.freeze({ level: levelForXp(state.skills[id]), xp: state.skills[id] }),
+    ]))) as UiSnapshot['skills'];
   let actionProgress: UiSnapshot['actionProgress'] = null;
   if (activity?.kind === 'gathering') {
     actionProgress = { progressMs: activity.progressMs, intervalMs: gatheringInterval(registry.gatheringActions.get(activity.actionId)!, modifiers) };
@@ -32,7 +46,7 @@ export function projectUi(
   return {
     tick: state.tick, raceId: state.raceId, gold: state.gold, bankVersion: state.bankVersion,
     activeClassSlotIndex: state.activeClassSlotIndex, activeJobId: slot.jobId,
-    characterLevel: levelForXp(slot.xp), classXp: slot.xp, sp: slot.sp, primaryStats: { ...primaryStats }, derivedStats,
+    characterLevel: levelForXp(slot.xp), classXp: slot.xp, sp: slot.sp, primaryStats, derivedStats,
     skills, actionProgress, activeActivity: activity ? { ...activity } : null,
     activeQuestCount: Object.keys(state.quests.active).length,
     combat: {

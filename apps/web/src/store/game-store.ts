@@ -30,7 +30,20 @@ export const gameStoreActions = {
   finishOffline: (offlineSummary: OfflineSummary) => store.setState({ phase: 'playing', offlineSummary }),
   applyBundle(bundle: WorkerSnapshotBundle, events: readonly GameEvent[] = []) {
     const { ui, attackBeats, character, inventory, quests } = bundle;
-    store.setState(s => ({ ui, attackBeats, ...(character && { character }), ...(inventory && { inventory }), ...(quests && { quests }), ...(events.length > 0 ? { recentEvents: [...s.recentEvents, ...events].slice(-50) } : {}) }));
+    store.setState(s => {
+      const primaryStats = ui.primaryStats ?? s.ui?.primaryStats;
+      const derivedStats = ui.derivedStats ?? s.ui?.derivedStats;
+      const skills = ui.skills ?? s.ui?.skills;
+      if (!primaryStats || !derivedStats || !skills) throw new Error('Missing initial snapshot');
+      return {
+        ui: { ...ui, primaryStats, derivedStats, skills },
+        attackBeats,
+        ...(character && { character }),
+        ...(inventory && { inventory }),
+        ...(quests && { quests }),
+        ...(events.length > 0 ? { recentEvents: [...s.recentEvents, ...events].slice(-50) } : {}),
+      };
+    });
   },
   loaded(m: Extract<WorkerMessage, {type: 'SESSION_LOADED'}>) {
     this.applyBundle(m);

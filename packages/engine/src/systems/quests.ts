@@ -20,42 +20,73 @@ export function normalizeQuestProgress(state: EngineState, registry: GameDataReg
   }
 }
 
-/** 按任务 ID 固定遍历顺序，避免存档键序影响进度事件。 */
+interface TrackedObjective {
+  questId: string;
+  objectiveIndex: number;
+  objective: QuestObjective;
+}
+
+const objectiveIndices = new WeakMap<EngineState['quests']['active'], Map<string, TrackedObjective[]>>();
+
+/** 只在接取、放弃或交付后重建，保持任务 ID 和目标下标的事件顺序。 */
+function trackedObjectives(state: EngineState, registry: GameDataRegistry) {
+  const { active } = state.quests;
+  const cached = objectiveIndices.get(active);
+  if (cached) return cached;
+  const index = new Map<string, TrackedObjective[]>();
+  function add(key: string, entry: TrackedObjective) {
+    const entries = index.get(key);
+    if (entries) entries.push(entry);
+    else index.set(key, [entry]);
+  }
+  for (const questId of Object.keys(active).sort()) {
+    registry.quests.get(questId)!.objectives.forEach((objective, objectiveIndex) => {
+      const target = 'itemId' in objective ? objective.itemId
+        : 'monsterId' in objective ? objective.monsterId : objective.actionId;
+      const entry = { questId, objectiveIndex, objective };
+      add(`${objective.type}/${target}`, entry);
+      if (objective.type === 'COLLECT_ITEM') add('COLLECT_ITEM', entry);
+    });
+  }
+  objectiveIndices.set(active, index);
+  return index;
+}
+
 function updateProgress(
   state: EngineState, registry: GameDataRegistry, emit: EmitEvent,
-  next: (objective: QuestObjective, progress: number) => number,
+  type: QuestObjective['type'], target?: string, amount = 1,
 ): void {
-  for (const questId of Object.keys(state.quests.active).sort()) {
+  const index = trackedObjectives(state, registry);
+  if (!index.size) return;
+  const entries = index.get(target === undefined ? type : `${type}/${target}`);
+  if (!entries) return;
+  for (const { questId, objectiveIndex, objective } of entries) {
     const active = state.quests.active[questId]!;
-    registry.quests.get(questId)!.objectives.forEach((objective, objectiveIndex) => {
-      const previous = active.progress[objective.id]!;
-      const progress = next(objective, previous);
-      if (progress === previous) return;
-      active.progress[objective.id] = progress;
-      emit({ type: 'QUEST_PROGRESSED', questId, objectiveIndex, progress, target: objective.qty });
-    });
+    const previous = active.progress[objective.id]!;
+    const progress = objective.type === 'COLLECT_ITEM'
+      ? collected(state, objective)
+      : previous + Math.min(amount, objective.qty - previous);
+    if (progress === previous) continue;
+    active.progress[objective.id] = progress;
+    emit({ type: 'QUEST_PROGRESSED', questId, objectiveIndex, progress, target: objective.qty });
   }
 }
 
 /** 收集目标反映当前持有量，出售或消耗物品也会更新进度。 */
 export function syncCollectQuests(state: EngineState, registry: GameDataRegistry, emit: EmitEvent, itemId?: string): void {
-  updateProgress(state, registry, emit, (objective, progress) =>
-    objective.type === 'COLLECT_ITEM' && (itemId === undefined || itemId === objective.itemId) ? collected(state, objective) : progress);
+  updateProgress(state, registry, emit, 'COLLECT_ITEM', itemId);
 }
 
 export function recordQuestKill(state: EngineState, monsterId: string, registry: GameDataRegistry, emit: EmitEvent): void {
-  updateProgress(state, registry, emit, (objective, progress) =>
-    objective.type === 'KILL_MONSTER' && objective.monsterId === monsterId && progress < objective.qty ? progress + 1 : progress);
+  updateProgress(state, registry, emit, 'KILL_MONSTER', monsterId);
 }
 
 export function recordQuestGather(state: EngineState, actionId: string, registry: GameDataRegistry, emit: EmitEvent): void {
-  updateProgress(state, registry, emit, (objective, progress) =>
-    objective.type === 'GATHER_ACTION' && objective.actionId === actionId && progress < objective.qty ? progress + 1 : progress);
+  updateProgress(state, registry, emit, 'GATHER_ACTION', actionId);
 }
 
 export function recordQuestCraft(state: EngineState, itemId: string, qty: number, registry: GameDataRegistry, emit: EmitEvent): void {
-  updateProgress(state, registry, emit, (objective, progress) =>
-    objective.type === 'CRAFT_ITEM' && objective.itemId === itemId ? progress + Math.min(qty, objective.qty - progress) : progress);
+  updateProgress(state, registry, emit, 'CRAFT_ITEM', itemId, qty);
 }
 
 export function prepareAcceptQuest(state: EngineState, questId: string, registry: GameDataRegistry): ActionPlan {
@@ -75,6 +106,7 @@ export function prepareAcceptQuest(state: EngineState, questId: string, registry
         objective.id, objective.type === 'COLLECT_ITEM' ? collected(state, objective) : 0,
       ])),
     };
+    objectiveIndices.delete(state.quests.active);
     emit({ type: 'QUEST_ACCEPTED', questId });
   };
 }
@@ -82,6 +114,7 @@ export function prepareAcceptQuest(state: EngineState, questId: string, registry
 export function abandonQuest(state: EngineState, questId: string, emit: EmitEvent): string | null {
   if (!Object.hasOwn(state.quests.active, questId)) return 'QUEST_NOT_ACTIVE';
   delete state.quests.active[questId];
+  objectiveIndices.delete(state.quests.active);
   emit({ type: 'QUEST_ABANDONED', questId });
   return null;
 }
@@ -110,6 +143,7 @@ export function prepareTurnInQuest(
   return (emit) => {
     for (const { itemId, qty } of consumptions) removeItem(state, itemId, qty, emit);
     delete state.quests.active[questId];
+    objectiveIndices.delete(state.quests.active);
     state.quests.completed[questId] = completed;
     for (const { itemId, qty } of rewards.items) addItem(state, itemId, qty, emit);
     if (consumptions.length || rewards.items.length) syncCollectQuests(state, registry, emit);

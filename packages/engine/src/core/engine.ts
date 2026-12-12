@@ -56,6 +56,7 @@ export class GameEngine {
   private state: EngineState;
   private rng: DeterministicRng;
   private readonly modifiers = new ModifierPipeline();
+  private previousSkills?: UiSnapshot['skills'];
   private cachedStats?: ReturnType<typeof combatStats>;
   private readonly combatPlayerStats = () => this.clampPlayerResources();
   private readonly combatPDefWithoutShield = () => this.computePDefWithoutShield();
@@ -311,7 +312,9 @@ export class GameEngine {
   }
 
   getUiSnapshot(): UiSnapshot {
-    return projectUi(this.state, this.registry, this.modifiers, this.playerStats());
+    const ui = projectUi(this.state, this.registry, this.modifiers, this.playerStats(), this.previousSkills);
+    this.previousSkills = ui.skills;
+    return ui;
   }
 
   getInventorySnapshot(): InventorySnapshot { return projectInventory(this.state, this.registry); }

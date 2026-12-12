@@ -57,7 +57,7 @@ export function combatStats(state: EngineState, registry: GameDataRegistry, modi
 }
 
 /** 怪物以静态战斗值为基线；没有状态时不创建属性桶。 */
-export function effectiveMonsterStats(monster: Monster, encounter: EncounterState, registry: GameDataRegistry) {
+function resolveMonsterStats(monster: Monster, encounter: EncounterState, registry: GameDataRegistry) {
   const modifiers = encounter.monsterStatuses.length ? new ModifierPipeline() : undefined;
   modifiers?.rebuild(collectStatusModifiers(encounter.monsterStatuses, registry));
   const primary = resolvePrimary(monster.primaryStats, modifiers);
@@ -70,4 +70,31 @@ export function effectiveMonsterStats(monster: Monster, encounter: EncounterStat
 /** 将攻速数值（atkSpd）反比换算为攻击间隔毫秒数（最低 400ms）。 */
 function attackInterval(speed: number): number {
   return Math.max(400, Math.round((BASE_ATTACK_INTERVAL_MS * BASE_ATK_SPD) / speed));
+}
+
+type MonsterStats = ReturnType<typeof resolveMonsterStats>;
+const baseStats = new WeakMap<Monster, MonsterStats>();
+const statusStats = new WeakMap<EncounterState, {
+  stats: MonsterStats;
+  sources: { statusId: string; stacks: number }[];
+}>();
+
+/** 单场遭遇的怪物和注册表固定，只有状态 ID 与层数影响属性。 */
+export function effectiveMonsterStats(monster: Monster, encounter: EncounterState, registry: GameDataRegistry): MonsterStats {
+  const statuses = encounter.monsterStatuses;
+  if (statuses.length === 0) {
+    const cached = baseStats.get(monster);
+    if (cached) return cached;
+    const stats = resolveMonsterStats(monster, encounter, registry);
+    baseStats.set(monster, stats);
+    return stats;
+  }
+  const cached = statusStats.get(encounter);
+  if (cached && cached.sources.length === statuses.length && cached.sources.every((source, index) =>
+    source.statusId === statuses[index]!.statusId && source.stacks === statuses[index]!.stacks)) {
+    return cached.stats;
+  }
+  const stats = resolveMonsterStats(monster, encounter, registry);
+  statusStats.set(encounter, { stats, sources: statuses.map(({ statusId, stacks }) => ({ statusId, stacks })) });
+  return stats;
 }

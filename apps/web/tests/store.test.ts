@@ -26,3 +26,18 @@ test('boot, create, recover, dismiss summary and clear all stale projections', (
   store.reset('character_creation'); expect(store.read().loadError).toBeNull();
   expect(store.read().inventory).toBeNull(); expect(store.read().recentEvents).toHaveLength(0);
 });
+
+test('applies tick deltas without losing unchanged character attributes or skills', () => {
+  const ui = new GameEngine(getCoreGameData().registry).getUiSnapshot();
+  const attackBeats = { player: null, monster: null };
+  store.reset('playing');
+  store.applyBundle({ ui, attackBeats });
+  const { primaryStats, derivedStats, skills, ...frequent } = ui;
+  store.applyBundle({ ui: { ...frequent, tick: 1 }, attackBeats });
+  expect(store.read().ui?.tick).toBe(1);
+  expect(store.read().ui?.primaryStats).toBe(primaryStats);
+  expect(store.read().ui?.derivedStats).toBe(derivedStats);
+  expect(store.read().ui?.skills).toBe(skills);
+  store.applyBundle({ ui: { ...frequent, derivedStats: { ...derivedStats, pAtk: 101 } }, attackBeats });
+  expect(store.read().ui?.derivedStats.pAtk).toBe(101);
+});
