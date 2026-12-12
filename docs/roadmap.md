@@ -44,19 +44,23 @@
 
 ---
 
-## M2 · 可玩 Web 客户端（规划中）
+## M2 · 可玩 Web 客户端（进行中：Step 1 已完成）
 
 **目标**：交付可在 PC 与移动端浏览器流畅游玩的单机 Web 版（含后台挂机、离线结算报告、本地多槽位存档与战斗动画视口）。
 
-- [ ] **前端壳子与 Worker 宿主（`apps/web`）**：
-  - Vite + React 19 + Tailwind CSS + shadcn/ui + Zustand（严格原子 selector）
+- [x] **Step 1 · 前端壳子与 Worker 宿主（`apps/web`）**：
+  - Vite + React 19 + Tailwind CSS + HeroUI v3 + Phosphor Icons + Zustand（严格原子 selector）
   - 独立 Web Worker 宿主驱动 `GameEngine` 单例，节流推送 `UiSnapshot` 并按 `bankVersion` 同步 `InventorySnapshot`
   - 通用 `<SmoothProgressBar />`、离线结算进度条与结构化收益汇总弹窗
   - `i18next` 接入 `locales/zh-CN.json`
-- [ ] **本地持久化与存档导入导出**：
-  - `StorageAdapter` 抽象 + `IndexedDB` 多槽位存储与本地滚动备份
+  - 四族建角、响应式只读总览、`StorageAdapter` 单槽位本地自动存档与坏档保护（暂用 localStorage）
+- [ ] **Step 2 · 核心玩法面板（进行中）**
+  - 战斗、角色与技能、背包与装备、采集、制造、商店和任务页面已接入正式数据与部分引擎命令。
+  - 待完善交互并在 PC 和移动端验收各玩法流程，长列表与拖拽按需引入。
+- [ ] **Step 3 · 本地持久化与存档导入导出**：
+  - `IndexedDB` 多槽位存储、兼容单槽位旧档与本地滚动备份
   - Base64 + Gzip 存档码导出/导入与坏档恢复提示
-- [ ] **独立战斗视口（`packages/battle-renderer`）**：
+- [ ] **Step 4 · 独立战斗视口（`packages/battle-renderer`）**：
   - 基于 PixiJS v8（或原生 Canvas 2D）的纯事件驱动战斗动画（攻击动作、受击闪白、伤害/治疗飘字、轻量粒子）
   - DOM/CSS 叠层血条与攻击条，切离战斗页自动休眠零 GPU 占用
 

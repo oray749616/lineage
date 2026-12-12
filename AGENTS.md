@@ -8,7 +8,7 @@
 | --- | --- |
 | `packages/game-data` | 声明式 JSON 数据包、Zod Schema、静态注册表工厂和独立语言包。不依赖引擎、UI 或 Bun/Node 运行时。 |
 | `packages/engine` | 依赖 `game-data` 的纯 TypeScript（ES2023）无头模拟引擎、存档编解码与测试。不依赖任何平台层。 |
-| `apps/web` | React 19、Vite、Tailwind、shadcn/ui、Zustand；Web Worker 宿主、IndexedDB 和只读 UI 投影。只从各包公开入口导入。 |
+| `apps/web` | React 19、Vite、Tailwind、HeroUI v3、Phosphor Icons、Zustand；Web Worker 宿主、IndexedDB 和只读 UI 投影。只从各包公开入口导入。 |
 | `packages/battle-renderer` | PixiJS v8 / Canvas 2D 战斗表现，仅单向消费事件，不持有权威战斗状态。 |
 | `backend/` | Go、`chi`、`sqlc`、`pgx`、PostgreSQL。认证与乐观锁云存档，不复制游戏规则，不引入 GORM。 |
 

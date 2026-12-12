@@ -21,7 +21,7 @@
 ```mermaid
 flowchart TD
     subgraph Client["前端 SPA (Vite + React 19 + TypeScript)"]
-        UI["DOM 仪表盘 UI\n(React 19 + Tailwind + shadcn/ui + Zustand)"]
+        UI["DOM 仪表盘 UI\n(React 19 + Tailwind + HeroUI v3 + Zustand)"]
         BattleView["战斗渲染视口\n(packages/battle-renderer: PixiJS v8 / Canvas 2D)\n仅单向消费 CombatEvent"]
         I18n["i18n 渲染层\n(i18next + 语言包)"]
 
@@ -60,8 +60,8 @@ flowchart TD
 | 层级 | 选型 | 理由 |
 | --- | --- | --- |
 | **运行时与包管理** | `Bun` Workspace + `bun test` + `TypeScript` (strict) | 原生高速包管理与测试运行器，零额外构建适配层，源码与测试分离 `tsconfig` |
-| **前端构建与 UI（M2）** | `Vite` + `React 19` + `Tailwind CSS` + `shadcn/ui` | 纯静态产物兼容 Web / Tauri / Capacitor；AI 代码生成一次通过率最高 |
-| **复杂列表与交互（M2）** | `@tanstack/react-virtual` + `@dnd-kit` + `lucide-react` | 支撑数百格仓库虚拟滚动、拖拽整理与统一图标体系 |
+| **前端构建与 UI（M2）** | `Vite` + `React 19` + `Tailwind CSS` + `HeroUI v3` | 纯静态产物兼容 Web / Tauri / Capacitor；AI 代码生成一次通过率最高 |
+| **复杂列表与交互（M2）** | `@tanstack/react-virtual` + `@dnd-kit` + `@phosphor-icons/react` | 支撑数百格仓库虚拟滚动、拖拽整理与统一图标体系 |
 | **UI 状态桥接（M2）** | `Zustand`（严格原子 selector） | 避免 Context 整树重渲染，与 `UiSnapshot` / `InventorySnapshot` 投影天然契合 |
 | **战斗视口渲染（M2）** | `PixiJS v8`（或原生 `Canvas 2D`） | 原生类封装隔离 React 生命周期，仅做挥砍、闪白、飘字与粒子表现 |
 | **静态配置校验** | `Zod` | 开发与测试期验证全部实体结构、外键引用、食物字段与未实现特性拦截 |
