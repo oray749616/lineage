@@ -10,6 +10,16 @@ export function craftingInterval(recipe: CraftingRecipe, modifiers: ModifierPipe
   return Math.round(modifiers.computeStat(CRAFTING_INTERVAL_STAT[recipe.skillId], recipe.baseIntervalMs, { min: 400, max: Number.MAX_SAFE_INTEGER }));
 }
 
+export function craftingBlocker(state: EngineState, recipe: CraftingRecipe) {
+  if (!hasAllInputs(state, recipe.inputs)) return 'OUT_OF_MATERIALS';
+  if (state.gold < recipe.goldCost) return 'INSUFFICIENT_GOLD';
+  if (!Number.isSafeInteger(state.skills[recipe.skillId] + recipe.xpReward)
+    || !canAddItems(state, [{ itemId: recipe.outputItemId, qty: recipe.outputQty }], recipe.inputs.length, recipe.inputs)) {
+    return 'CAPACITY_LIMIT';
+  }
+  return null;
+}
+
 /** 每轮先联合校验原料、金币、产出容量，再提交本次制造与任务进度。 */
 export function tickCrafting(
   state: EngineState,
@@ -19,23 +29,17 @@ export function tickCrafting(
   modifiers: ModifierPipeline,
   emit: EmitEvent,
 ): void {
-  const stop = (reason: 'OUT_OF_MATERIALS' | 'CAPACITY_LIMIT') => {
+  const ready = () => {
+    const reason = craftingBlocker(state, recipe);
+    if (!reason) return true;
     state.activeActivity = null;
-    emit({ type: 'ACTION_STOPPED', reason });
+    emit({ type: 'ACTION_STOPPED', reason: reason === 'INSUFFICIENT_GOLD' ? 'OUT_OF_MATERIALS' : reason });
+    return false;
   };
-  const canPay = () => state.gold >= recipe.goldCost && hasAllInputs(state, recipe.inputs);
-  const hasCapacity = () => Number.isSafeInteger(state.skills[recipe.skillId] + recipe.xpReward) && canAddItems(
-    state,
-    [{ itemId: recipe.outputItemId, qty: recipe.outputQty }],
-    recipe.inputs.length,
-    recipe.inputs,
-  );
-  if (!canPay()) { stop('OUT_OF_MATERIALS'); return; }
-  if (!hasCapacity()) { stop('CAPACITY_LIMIT'); return; }
+  if (!ready()) return;
   const interval = craftingInterval(recipe, modifiers);
   activity.progressMs += TICK_MS;
   while (activity.progressMs >= interval) {
-    if (!hasCapacity()) { stop('CAPACITY_LIMIT'); return; }
     activity.progressMs -= interval;
     for (const { itemId, qty } of recipe.inputs) removeItem(state, itemId, qty, emit);
     if (recipe.goldCost) {
@@ -46,7 +50,6 @@ export function tickCrafting(
     awardSkillXp(state, recipe.skillId, recipe.xpReward, emit);
     recordQuestCraft(state, recipe.outputItemId, recipe.outputQty, registry, emit);
     syncCollectQuests(state, registry, emit);
-    if (!canPay()) { stop('OUT_OF_MATERIALS'); return; }
-    if (!hasCapacity()) { stop('CAPACITY_LIMIT'); return; }
+    if (!ready()) return;
   }
 }

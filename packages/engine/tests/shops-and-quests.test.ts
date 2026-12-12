@@ -174,3 +174,44 @@ it('reconciles active toggle statuses when a quest level-up auto-learns a higher
   expect(engine.getUiSnapshot().combat.playerStatuses).toEqual([]);
   expect(engine.exportState().classSlots[0]!.activeToggles).toEqual([]);
 });
+
+it('previews actions without changing state and rechecks the same conditions on dispatch', () => {
+  const engine = scenario(s => {
+    s.gold = 3;
+    s.bank[item.sword] = 1;
+    s.classSlots[0]!.sp = 1;
+  });
+  const before = engine.exportState();
+  const equip = { type: 'EQUIP_ITEM', itemId: item.sword, slot: 'weapon' } as const;
+  const learn = { type: 'LEARN_SKILL', skillId: skill.mastery } as const;
+  const promote = { type: 'PROMOTE_JOB', targetJobId: job.promoted } as const;
+  expect(engine.getActionAvailability(learn)).toEqual({ available: false, reason: 'INSUFFICIENT_SP', missingSp: 3 });
+  expect(engine.getActionAvailability(buy(item.bar))).toMatchObject({
+    available: false, reason: 'ITEM_LOCKED', missingConditions: [{ type: 'QUEST_COMPLETED', questId: quest.work }],
+  });
+  for (const command of [buy(), accept(quest.work), equip, promote, gather]) {
+    expect(engine.getActionAvailability(command)).toEqual({ available: true });
+  }
+  expect(engine.exportState()).toEqual(before);
+  for (const command of [learn, buy(item.bar), craft, accept(quest.locked), turnIn(quest.work)]) {
+    const preview = engine.getActionAvailability(command);
+    if (preview.available) throw new Error('Expected unavailable action');
+    expect(engine.dispatch(command)).toEqual({ ok: false, code: preview.reason, events: [] });
+  }
+  expect(engine.exportState()).toEqual(before);
+  expect(engine.dispatch(buy()).ok).toBe(true);
+  expect(engine.dispatch(buy())).toMatchObject({ code: 'INSUFFICIENT_GOLD' });
+  expect(engine.getActionAvailability(craft)).toEqual({ available: false, reason: 'INSUFFICIENT_GOLD' });
+  expect(engine.dispatch(equip).ok).toBe(true);
+  expect(engine.getActionAvailability(equip)).toEqual({ available: false, reason: 'ITEM_NOT_OWNED' });
+});
+
+it('only offers soulshots usable with the equipped weapon and a full charge', () => {
+  const engine = scenario(s => { s.bank = { [item.sword]: 1, [item.soul]: 2, [item.wrong]: 2, [item.red]: 1 }; });
+  expect(engine.getInventorySnapshot().usableSoulshotIds).toEqual([]);
+  expect(engine.getInventorySnapshot().hpPotionIds).toEqual([item.red]);
+  expect(engine.dispatch({ type: 'EQUIP_ITEM', itemId: item.sword, slot: 'weapon' }).ok).toBe(true);
+  expect(engine.getInventorySnapshot().usableSoulshotIds).toEqual([item.soul]);
+  expect(engine.dispatch({ type: 'SELL_ITEM', itemId: item.soul, quantity: 1 }).ok).toBe(true);
+  expect(engine.getInventorySnapshot().usableSoulshotIds).toEqual([]);
+});

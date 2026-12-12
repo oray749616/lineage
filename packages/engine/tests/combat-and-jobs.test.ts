@@ -139,7 +139,7 @@ describe('combat and jobs', () => {
     const equip = { type: 'EQUIP_ITEM', itemId: greatsword, slot: 'weapon' } as const;
     const engine = GameEngine.fromState(state, registry);
     expect(engine.dispatch(equip).ok).toBe(true);
-    expect(engine.getInventorySnapshot()).toEqual({ bankVersion: 3, bank: { [sword]: 1, [shield]: 1 }, equipment: { weapon: greatsword } });
+    expect(engine.getInventorySnapshot()).toEqual({ bankVersion: 3, usableSoulshotIds: [], hpPotionIds: [], bank: { [sword]: 1, [shield]: 1 }, equipment: { weapon: greatsword } });
     const badState = engine.exportState();
     badState.equipment.shield = shield;
     expect(() => GameEngine.fromState(badState, registry)).toThrow('overlapping equipment');

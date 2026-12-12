@@ -1,4 +1,4 @@
-import type { DamageType, EquipmentSlot, PrimaryStats, SkillId } from '@lineage/game-data';
+import type { DamageType, EquipmentSlot, PrimaryStats, SkillId, UnlockCondition } from '@lineage/game-data';
 
 /**
  * 模拟引擎公开 CQRS 契约：
@@ -54,7 +54,24 @@ export type GameCommand =
   | { type: 'TOGGLE_SKILL'; skillId: string; enabled: boolean }
   | { type: 'SELL_ITEM'; itemId: string; quantity: number }
   | { type: 'BUY_ITEM'; shopId: string; itemId: string; quantity: number }
-  | { type: 'ACCEPT_QUEST' | 'ABANDON_QUEST' | 'TURN_IN_QUEST'; questId: string };
+  | { type: 'ABANDON_QUEST'; questId: string }
+  | { type: 'ACCEPT_QUEST' | 'TURN_IN_QUEST'; questId: string };
+
+export type PreviewCommand = Extract<GameCommand, { type:
+  | 'START_GATHERING' | 'START_CRAFTING' | 'EQUIP_ITEM' | 'UNEQUIP_SLOT'
+  | 'LEARN_SKILL' | 'PROMOTE_JOB' | 'BUY_ITEM' | 'ACCEPT_QUEST' | 'TURN_IN_QUEST'
+}>;
+
+export interface ActionBlock {
+  readonly reason: string;
+  readonly requiredLevel?: number;
+  readonly missingSp?: number;
+  readonly missingConditions?: readonly Readonly<UnlockCondition>[];
+}
+export type ActionAvailability = { readonly available: true } | ({ readonly available: false } & ActionBlock);
+
+// 预检只生成失败原因或待执行的写入。闭包限引擎内部同步使用，绝不进入投影。
+export type ActionPlan = ActionBlock | ((emit: EmitEvent) => void);
 
 export type CommandResult = { ok: true; events: GameEvent[] } | { ok: false; code: string; events: [] };
 export type StopReason = 'PLAYER_REQUEST' | 'OUT_OF_MATERIALS' | 'PLAYER_DEFEATED' | 'CAPACITY_LIMIT';
@@ -234,6 +251,8 @@ export interface UiSnapshot {
 export interface InventorySnapshot {
   readonly bankVersion: number;
   readonly bank: Readonly<Record<string, number>>;
+  readonly usableSoulshotIds: readonly string[];
+  readonly hpPotionIds: readonly string[];
   readonly equipment: Readonly<Partial<Record<EquipmentSlot, string>>>;
 }
 

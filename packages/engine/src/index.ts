@@ -9,7 +9,7 @@ export {
   BASE_CAST_SPD, REGEN_INTERVAL_MS,
 } from './contracts';
 export type {
-  ActiveActivity, ActiveQuestState, ActiveStatusInstance, CertificationTier, CertificationTierKey,
+  ActionAvailability, ActionBlock, PreviewCommand, ActiveActivity, ActiveQuestState, ActiveStatusInstance, CertificationTier, CertificationTierKey,
   CharacterSnapshot, ClassSlotSnapshot, ClassSlotState, CombatPreferencesSnapshot, CombatSide, CommandResult,
   DerivedCombatStats, EncounterState, EngineState, GameCommand, GameEvent,
   InventorySnapshot, OfflineSummary, QuestSnapshot, RngState, SaveEnvelope, SaveMetadata, SaveSummary, StopReason, UiSnapshot,

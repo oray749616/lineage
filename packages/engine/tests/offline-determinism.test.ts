@@ -99,6 +99,7 @@ describe('deterministic offline catch-up', () => {
     const migrated = deserializeSave({ ...legacySave, payload: overlapPayload, checksum: computeChecksum(canonical(overlapPayload)) }, registry);
     expect(migrated.getInventorySnapshot()).toEqual({
       bankVersion: 2,
+      usableSoulshotIds: [], hpPotionIds: [food],
       bank: { [food]: 2, 'test:item:hp_shield': 1 },
       equipment: { weapon: 'test:item:greatsword' },
     });

@@ -1,5 +1,5 @@
 import type { GameDataRegistry, QuestObjective } from '@lineage/game-data';
-import type { EmitEvent, EngineState } from '../contracts';
+import type { ActionPlan, EmitEvent, EngineState } from '../contracts';
 import { autoLearnForSlot, awardClassXp, levelForXp } from '../core/xp';
 import type { ModifierPipeline } from '../modifiers/pipeline';
 import { addItem, canAddItems, getItemQty, getOwnedItemQty, hasAllInputs, removeItem } from './bank';
@@ -58,24 +58,25 @@ export function recordQuestCraft(state: EngineState, itemId: string, qty: number
     objective.type === 'CRAFT_ITEM' && objective.itemId === itemId ? progress + Math.min(qty, objective.qty - progress) : progress);
 }
 
-export function acceptQuest(state: EngineState, questId: string, registry: GameDataRegistry, emit: EmitEvent): string | null {
+export function prepareAcceptQuest(state: EngineState, questId: string, registry: GameDataRegistry): ActionPlan {
   const quest = registry.quests.get(questId);
-  if (!quest) return 'UNKNOWN_QUEST';
-  if (state.quests.active[questId]) return 'QUEST_ALREADY_ACTIVE';
-  if (!quest.repeatable && state.quests.completed[questId]) return 'QUEST_ALREADY_COMPLETED';
+  if (!quest) return { reason: 'UNKNOWN_QUEST' };
+  if (state.quests.active[questId]) return { reason: 'QUEST_ALREADY_ACTIVE' };
+  if (!quest.repeatable && state.quests.completed[questId]) return { reason: 'QUEST_ALREADY_COMPLETED' };
   const slot = state.classSlots[state.activeClassSlotIndex]!;
-  if (levelForXp(slot.xp) < quest.minLevel) return 'LEVEL_REQUIRED';
+  if (levelForXp(slot.xp) < quest.minLevel) return { reason: 'LEVEL_REQUIRED', requiredLevel: quest.minLevel };
   if ((quest.allowedRaceIds && !quest.allowedRaceIds.includes(state.raceId))
     || (quest.allowedJobIds && !quest.allowedJobIds.includes(slot.jobId))
-    || quest.prerequisiteQuestIds.some((id) => !state.quests.completed[id])) return 'QUEST_LOCKED';
-  state.quests.active[questId] = {
-    questId,
-    progress: Object.fromEntries(quest.objectives.map((objective) => [
-      objective.id, objective.type === 'COLLECT_ITEM' ? collected(state, objective) : 0,
-    ])),
+    || quest.prerequisiteQuestIds.some((id) => !state.quests.completed[id])) return { reason: 'QUEST_LOCKED' };
+  return (emit) => {
+    state.quests.active[questId] = {
+      questId,
+      progress: Object.fromEntries(quest.objectives.map((objective) => [
+        objective.id, objective.type === 'COLLECT_ITEM' ? collected(state, objective) : 0,
+      ])),
+    };
+    emit({ type: 'QUEST_ACCEPTED', questId });
   };
-  emit({ type: 'QUEST_ACCEPTED', questId });
-  return null;
 }
 
 export function abandonQuest(state: EngineState, questId: string, emit: EmitEvent): string | null {
@@ -86,44 +87,45 @@ export function abandonQuest(state: EngineState, questId: string, emit: EmitEven
 }
 
 /** 先用实际库存验证所有目标与联合扣减；失败不改变任务或发放任何奖励。 */
-export function turnInQuest(
-  state: EngineState, questId: string, registry: GameDataRegistry, modifiers: ModifierPipeline, emit: EmitEvent,
-): string | null {
+export function prepareTurnInQuest(
+  state: EngineState, questId: string, registry: GameDataRegistry, modifiers: ModifierPipeline,
+): ActionPlan {
   const quest = registry.quests.get(questId);
-  if (!quest) return 'UNKNOWN_QUEST';
+  if (!quest) return { reason: 'UNKNOWN_QUEST' };
   const active = state.quests.active[questId];
-  if (!active) return 'QUEST_NOT_ACTIVE';
+  if (!active) return { reason: 'QUEST_NOT_ACTIVE' };
   if (quest.objectives.some((obj) => (obj.type === 'COLLECT_ITEM' ? collected(state, obj) : active.progress[obj.id]!) < obj.qty)) {
-    return 'QUEST_INCOMPLETE';
+    return { reason: 'QUEST_INCOMPLETE' };
   }
   const consumptions = quest.objectives.flatMap((obj) => obj.type === 'COLLECT_ITEM' && obj.consumeOnTurnIn ? [obj] : []);
-  if (!hasAllInputs(state, consumptions)) return 'QUEST_INCOMPLETE';
+  if (!hasAllInputs(state, consumptions)) return { reason: 'QUEST_INCOMPLETE' };
   const { rewards } = quest;
   const slotIndex = state.activeClassSlotIndex;
   const slot = state.classSlots[slotIndex]!;
   const completed = (state.quests.completed[questId] ?? 0) + 1;
   if (!Number.isSafeInteger(completed) || !Number.isSafeInteger(state.gold + rewards.gold)
     || !Number.isSafeInteger(slot.sp + rewards.sp) || !Number.isSafeInteger(slot.xp + rewards.xp)
-    || !canAddItems(state, rewards.items, consumptions.length, consumptions)) return 'CAPACITY_LIMIT';
+    || !canAddItems(state, rewards.items, consumptions.length, consumptions)) return { reason: 'CAPACITY_LIMIT' };
 
-  for (const { itemId, qty } of consumptions) removeItem(state, itemId, qty, emit);
-  delete state.quests.active[questId];
-  state.quests.completed[questId] = completed;
-  for (const { itemId, qty } of rewards.items) addItem(state, itemId, qty, emit);
-  if (consumptions.length || rewards.items.length) syncCollectQuests(state, registry, emit);
-  if (rewards.gold) {
-    state.gold += rewards.gold;
-    emit({ type: 'GOLD_CHANGED', amount: rewards.gold });
-  }
-  if (rewards.sp) {
-    slot.sp += rewards.sp;
-    emit({ type: 'SP_CHANGED', slotIndex, amount: rewards.sp });
-  }
-  if (rewards.xp && awardClassXp(slot, slotIndex, rewards.xp, emit)) {
-    autoLearnForSlot(slot, slotIndex, registry, emit);
-    reconcileActiveToggles(state, registry, modifiers, emit);
-    modifiers.markDirty();
-  }
-  emit({ type: 'QUEST_COMPLETED', questId });
-  return null;
+  return (emit) => {
+    for (const { itemId, qty } of consumptions) removeItem(state, itemId, qty, emit);
+    delete state.quests.active[questId];
+    state.quests.completed[questId] = completed;
+    for (const { itemId, qty } of rewards.items) addItem(state, itemId, qty, emit);
+    if (consumptions.length || rewards.items.length) syncCollectQuests(state, registry, emit);
+    if (rewards.gold) {
+      state.gold += rewards.gold;
+      emit({ type: 'GOLD_CHANGED', amount: rewards.gold });
+    }
+    if (rewards.sp) {
+      slot.sp += rewards.sp;
+      emit({ type: 'SP_CHANGED', slotIndex, amount: rewards.sp });
+    }
+    if (rewards.xp && awardClassXp(slot, slotIndex, rewards.xp, emit)) {
+      autoLearnForSlot(slot, slotIndex, registry, emit);
+      reconcileActiveToggles(state, registry, modifiers, emit);
+      modifiers.markDirty();
+    }
+    emit({ type: 'QUEST_COMPLETED', questId });
+  };
 }
