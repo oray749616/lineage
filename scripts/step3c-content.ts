@@ -268,6 +268,10 @@ function buildEquipment(localize: Localize) {
   return { items, armorSets, statuses };
 }
 
+function huntingXp(level: number, multiplier: number): number {
+  return Math.max(1, Math.round((0.96 + 0.032 * level + 0.00312 * level ** 2) * multiplier));
+}
+
 function buildWorld(localize: Localize, trialDrops: ReadonlyMap<string, ReadonlySet<string>>) {
   type Effect = Input<typeof D.CombatSkillEffectSchema>;
   type Rank = Omit<Input<typeof D.CombatSkillLevelSchema>, 'level'>;
@@ -486,7 +490,6 @@ function buildWorld(localize: Localize, trialDrops: ReadonlyMap<string, Readonly
       const scale = (base: number, boss: number, archetype = 1) => Math.round(base * (isBoss ? boss : 1) * archetype);
       const atk = 3.5 + 1.4 * L + 0.012 * L ** 2,
         defense = 3 + 1.15 * L + 0.01 * L ** 2;
-      const roundQuarter = (value: number) => Math.max(0.25, Math.round(value * 4) / 4);
       const gold = Math.max(1, scale(0.75 + 0.4 * L + 0.02 * L ** 2, 2.2)),
         stat = Math.round(14 + 0.48 * (L - 1));
       const dropTableId = id('drop', slug);
@@ -515,7 +518,7 @@ function buildWorld(localize: Localize, trialDrops: ReadonlyMap<string, Readonly
         },
         skills: [{ skillId: skill('strike'), skillLevel: 1, weight: 65 }, ...extra],
         dropTableId,
-        xpReward: roundQuarter((0.24 + 0.008 * L + 0.00078 * L ** 2) * (isBoss ? 2.1 : 1)),
+        xpReward: huntingXp(L, isBoss ? 2.1 : 1),
         spReward: Math.max(1, scale(0.6 + 0.04 * L, 2)),
         goldRange: [gold, Math.max(gold + 1, Math.round(gold * 1.55))],
       });
@@ -550,17 +553,17 @@ function buildEconomy(localize: Localize, items: readonly Input<typeof D.ItemSch
   const shops: Input<typeof D.ShopSchema>[] = [];
   const byId = new Map(items.map((item) => [item.id, item]));
   for (const [slug, output, zone, level, interval, xp, qty] of [
-    ['mine_copper_ore', 'copper_ore', 'dwarven_mines', 1, 2600, 18, 1],
-    ['mine_iron_ore', 'iron_ore', 'gludio_territory', 10, 3000, 34, 1],
-    ['mine_soul_shard', 'soul_crystal_shard', 'ruins_of_agony', 15, 3200, 48, 1],
-    ['mine_silver_ore', 'silver_ore', 'dion_hills', 20, 3400, 68, 1],
-    ['mine_oriharukon_ore', 'oriharukon_ore', 'cruma_tower_outskirts', 30, 3800, 110, 1],
-    ['mine_tower_vein', 'oriharukon_ore', 'cruma_tower_outskirts', 40, 4300, 175, 2],
-    ['gather_healing_herb', 'healing_herb', 'elven_forest', 1, 2500, 18, 1],
-    ['gather_mana_leaf', 'mana_leaf', 'dark_forest', 5, 2800, 26, 1],
-    ['gather_silver_sage', 'silver_sage', 'dion_hills', 20, 3300, 68, 1],
-    ['gather_moonlight_lotus', 'moonlight_lotus', 'cruma_marshlands', 30, 3700, 110, 1],
-    ['gather_lotus_essence', 'lotus_essence', 'cruma_marshlands', 40, 4200, 175, 1],
+    ['mine_copper_ore', 'copper_ore', 'dwarven_mines', 1, 2600, 72, 1],
+    ['mine_iron_ore', 'iron_ore', 'gludio_territory', 10, 3000, 136, 1],
+    ['mine_soul_shard', 'soul_crystal_shard', 'ruins_of_agony', 15, 3200, 192, 1],
+    ['mine_silver_ore', 'silver_ore', 'dion_hills', 20, 3400, 272, 1],
+    ['mine_oriharukon_ore', 'oriharukon_ore', 'cruma_tower_outskirts', 30, 3800, 440, 1],
+    ['mine_tower_vein', 'oriharukon_ore', 'cruma_tower_outskirts', 40, 4300, 700, 2],
+    ['gather_healing_herb', 'healing_herb', 'elven_forest', 1, 2500, 72, 1],
+    ['gather_mana_leaf', 'mana_leaf', 'dark_forest', 5, 2800, 104, 1],
+    ['gather_silver_sage', 'silver_sage', 'dion_hills', 20, 3300, 272, 1],
+    ['gather_moonlight_lotus', 'moonlight_lotus', 'cruma_marshlands', 30, 3700, 440, 1],
+    ['gather_lotus_essence', 'lotus_essence', 'cruma_marshlands', 40, 4200, 700, 1],
   ] as const) {
     const mining = slug.startsWith('mine_');
     const verb = mining ? '开采' : '采集';
@@ -601,7 +604,7 @@ function buildEconomy(localize: Localize, items: readonly Input<typeof D.ItemSch
       skillId: alchemy ? 'core:skill:alchemy' : 'core:skill:smithing',
       requiredLevel: level,
       baseIntervalMs: 2000 + level * 50,
-      xpReward: 18 + level * 3,
+      xpReward: 72 + level * 12,
       goldCost: fee,
       inputs: [first, ...rest],
       outputItemId,
@@ -731,7 +734,7 @@ function buildEconomy(localize: Localize, items: readonly Input<typeof D.ItemSch
     skillId: 'core:skill:alchemy',
     requiredLevel: 40,
     baseIntervalMs: 4200,
-    xpReward: 180,
+    xpReward: 720,
     inputs: [
       { itemId: essence, qty: 1 },
       { itemId: itemId('mana_leaf'), qty: 4 },
@@ -931,7 +934,7 @@ function buildQuests(localize: Localize, currentJobs: readonly D.Job[], text: Re
       minLevel,
       prerequisiteQuestIds: previous ? [previous] : [],
       objectives,
-      rewards: { gold: 15 + minLevel * 6, xp: 12 + minLevel * 10, sp: minLevel + 2 },
+      rewards: { gold: 15 + minLevel * 6, xp: 48 + minLevel * 40, sp: minLevel + 2 },
     });
     previous = key;
   }
@@ -952,7 +955,7 @@ function buildQuests(localize: Localize, currentJobs: readonly D.Job[], text: Re
       rewards: {
         gold: 10 + 3 * minLevel,
         sp: 1 + Math.ceil(minLevel / 5),
-        xp: Math.max(0.5, Math.round((0.24 + 0.008 * minLevel + 0.00078 * minLevel ** 2) * 8) / 4),
+        xp: huntingXp(minLevel, 2),
       },
     });
   }

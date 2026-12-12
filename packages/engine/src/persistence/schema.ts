@@ -2,14 +2,15 @@ import { EquipmentSlotSchema, NamespacedIdSchema } from '@lineage/game-data';
 import { z } from 'zod';
 import { MAX_SUBCLASS_SLOTS, MONSTER_RESPAWN_MS, TICK_MS } from '../contracts';
 import type { EngineState } from '../contracts';
+import { XP_PER_LEGACY_POINT } from '../core/xp';
 
 /**
  * 引擎动态状态 Zod 校验 Schema：
  * GameEngine.fromState、serializeSave 与 deserializeSave 共用同一份严格校验，
- * 同时保留 V1EngineStateSchema 专供 v1 → v2 旧档迁移校验。
+ * 旧档按版本校验并迁移。
  */
 export const CounterSchema = z.number().int().safe().nonnegative();
-const XpSchema = z.number().finite().nonnegative();
+const legacyXp = z.number().finite().nonnegative();
 const U32Schema = z.number().int().min(0).max(0xffffffff);
 const ids = z.array(NamespacedIdSchema);
 const nullableId = NamespacedIdSchema.nullable();
@@ -43,8 +44,8 @@ const respawnIssue = { message: 'Monster HP and respawn state disagree' };
 /** M1 v1 旧档载荷 Schema（仅用于 migrateV1ToV2 校验旧档合法性）。 */
 export const V1EngineStateSchema = z.object({
   ...shared,
-  skills: z.object({ 'core:skill:woodcutting': XpSchema, 'core:skill:smithing': XpSchema, 'core:skill:combat': XpSchema }).strict(),
-  jobs: z.record(NamespacedIdSchema, XpSchema),
+  skills: z.object({ 'core:skill:woodcutting': legacyXp, 'core:skill:smithing': legacyXp, 'core:skill:combat': legacyXp }).strict(),
+  jobs: z.record(NamespacedIdSchema, legacyXp),
   activeJobId: NamespacedIdSchema,
   equipment: z.record(z.enum(['weapon', 'helmet', 'chest', 'shield']), NamespacedIdSchema),
   combat: z.object({
@@ -57,8 +58,8 @@ export const V1EngineStateSchema = z.object({
   }).strict(),
 }).strict().refine(validTime, timeIssue);
 
-const ClassSlotStateSchema = z.object({
-  jobId: NamespacedIdSchema, jobHistory: ids.nonempty(), xp: XpSchema, sp: CounterSchema,
+const classSlotSchema = (xp: z.ZodType<number>) => z.object({
+  jobId: NamespacedIdSchema, jobHistory: ids.nonempty(), xp, sp: CounterSchema,
   learnedSkills: z.record(NamespacedIdSchema, CounterSchema.min(1).max(99)),
   skillBar: ids, disabledSkills: ids, activeToggles: ids,
   claimedCertifications: z.record(z.enum(['65', '70', '75']), NamespacedIdSchema),
@@ -67,12 +68,12 @@ const statuses = z.array(z.object({
   statusId: NamespacedIdSchema, remainingMs: CounterSchema.min(1), stacks: CounterSchema.min(1).max(20),
   tickAccumulatorMs: CounterSchema, sourceSkillId: NamespacedIdSchema,
 }).strict());
-/** v2 引擎权威动态状态 Schema（含主副职业槽位、12 装备槽、HP/MP/状态与任务进度）。 */
-export const EngineStateSchema = z.object({
+/** v2 与 v3 状态结构相同，仅经验单位与取值范围不同。 */
+const engineStateSchema = (xp: z.ZodType<number>) => z.object({
   ...shared,
   raceId: NamespacedIdSchema,
-  skills: z.object({ 'core:skill:mining': XpSchema, 'core:skill:smithing': XpSchema, 'core:skill:herbalism': XpSchema, 'core:skill:alchemy': XpSchema }).strict(),
-  classSlots: z.array(ClassSlotStateSchema).min(1).max(1 + MAX_SUBCLASS_SLOTS),
+  skills: z.object({ 'core:skill:mining': xp, 'core:skill:smithing': xp, 'core:skill:herbalism': xp, 'core:skill:alchemy': xp }).strict(),
+  classSlots: z.array(classSlotSchema(xp)).min(1).max(1 + MAX_SUBCLASS_SLOTS),
   activeClassSlotIndex: CounterSchema,
   equipment: z.record(EquipmentSlotSchema, NamespacedIdSchema),
   combat: z.object({
@@ -93,6 +94,11 @@ export const EngineStateSchema = z.object({
 }).strict().refine(validTime, timeIssue).refine((state) => state.activeClassSlotIndex < state.classSlots.length, {
   path: ['activeClassSlotIndex'], message: 'Active class slot does not exist',
 });
+
+export const EngineStateSchema = engineStateSchema(CounterSchema);
+export const V2ToV3EngineStateSchema = engineStateSchema(
+  legacyXp.transform((xp) => Math.floor(xp * XP_PER_LEGACY_POINT)).pipe(CounterSchema),
+);
 
 /** 解析并校验未知输入为合法 EngineState，失败时抛出 ZodError。 */
 export function parseEngineState(input: unknown): EngineState {

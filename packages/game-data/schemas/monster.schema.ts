@@ -21,7 +21,7 @@ export const MonsterSchema = z.object({
     weight: z.number().finite().positive(),
   }).strict()).nonempty(),
   dropTableId: NamespacedIdSchema,
-  xpReward: z.number().finite().positive(),
+  xpReward: counter.min(1),
   spReward: counter,
   goldRange: z.tuple([counter, counter])
     .refine(([min, max]) => min <= max, { message: 'Inverted goldRange.' })

@@ -540,7 +540,7 @@ it('survives Lv1–3 first encounters naked on every starter, including all myst
         const report = engine.fastForward(slug === home[race] ? 60_000 : 25_000);
         expect(report.playerDefeated).toBe(false);
         expect(report.monstersDefeated[coreId('monster', slug)] ?? 0).toBeGreaterThanOrEqual(slug === home[race] ? 4 : 1);
-        expect(report.classXpGained).toBeGreaterThan(0);
+        expect(report.classXpGained).toBe(report.monstersDefeated[coreId('monster', slug)]!);
         if (slug === home[race] && seed === 202603) {
           const levelUp = engine.fastForward(70 * 60_000);
           expect(levelUp.playerDefeated).toBe(false);

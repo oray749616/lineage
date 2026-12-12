@@ -12,7 +12,7 @@ const ActionFields = z.object({
   id: NamespacedIdSchema,
   requiredLevel: level,
   baseIntervalMs: counter.min(400),
-  xpReward: positive,
+  xpReward: counter.min(1),
   outputItemId: NamespacedIdSchema,
   outputQty: counter.min(1),
 });

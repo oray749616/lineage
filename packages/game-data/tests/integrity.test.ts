@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import {
-  ArmorSetSchema, CombatSkillSchema, DropTableSchema, ItemSchema, JobSchema, MonsterSchema, QuestSchema,
+  ArmorSetSchema, CombatSkillSchema, CraftingRecipeSchema, DropTableSchema, GatheringActionSchema, ItemSchema, JobSchema, MonsterSchema, QuestSchema,
   ShopSchema, StatusEffectSchema, SubclassCertificationSchema,
   EquipmentSlotSchema, GRADE_MIN_LEVEL, WeaponTypeSchema, isSlotCompatible,
   createGameDataRegistry, loadCoreGameData, validateGameDataIntegrity,
@@ -195,6 +195,17 @@ describe('core pack and integrity validation', () => {
       }
     }
     expect(validateGameDataIntegrity(registry, locales)).toEqual({ valid: true, errors: [] });
+  });
+
+  it('rejects fractional XP rewards while allowing quests without XP', () => {
+    const pack = samplePack();
+    for (const xpReward of [0, 0.25, 1.5, Number.MAX_SAFE_INTEGER + 1]) {
+      expect(MonsterSchema.safeParse({ ...pack.monsters[0], xpReward }).success).toBe(false);
+      expect(GatheringActionSchema.safeParse({ ...pack.gatheringActions[0], xpReward }).success).toBe(false);
+      expect(CraftingRecipeSchema.safeParse({ ...pack.craftingRecipes[0], xpReward }).success).toBe(false);
+      expect(QuestSchema.safeParse({ ...rawQuest, rewards: { xp: xpReward } }).success).toBe(xpReward === 0);
+    }
+    expect(QuestSchema.parse(rawQuest).rewards.xp).toBe(0);
   });
 
   it('populates the four starter areas and a continuous Lv 1–40 hunting route', () => {

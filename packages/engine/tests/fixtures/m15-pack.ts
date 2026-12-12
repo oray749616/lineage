@@ -31,7 +31,7 @@ const effect = (id: string, category: string, fields = {}) => ({ id, stackGroup:
 const starter = (id: string, raceId: string, fields = {}) => ({ id, raceId, tier: 0, parentJobId: null, archetype: 'fighter', basePrimaryStats: primary, baseStatGrowthPerLevel: growth, unlockConditions: [], passiveModifiers: [], learnableSkills: [], ...fields });
 const foe = (id: string, skillId: string, maxHp: number, pAtk: number) => ({ id, zoneId: zone, combatLevel: 1, primaryStats: primary,
   stats: { maxHp, maxMp: 20, pAtk, mAtk: 5, pDef: 0, mDef: 0, atkSpd: 300, castSpd: 333, pCritRate: 0 },
-  skills: [{ skillId, weight: 1 }], dropTableId: drop, xpReward: 1, spReward: 1, goldRange: [1, 1] });
+  skills: [{ skillId, weight: 1 }], dropTableId: drop, xpReward: 4, spReward: 1, goldRange: [1, 1] });
 
 export function m15Pack() {
   const items = [
@@ -101,16 +101,16 @@ export function m15Pack() {
     { id: cert.third, allowedSubclassLevels: [75], maxLevel: 2, modifiersPerLevel: [flat('maxHp', 15)] },
   ];
   const monsters = [foe(monster.tank, skill.enemy, 10_000, 4), foe(monster.mob, skill.enemy, 20, 3), foe(monster.fatal, skill.fatal, 10_000, 27), foe(monster.pierce, skill.pierce, 10_000, 4)];
-  const gatheringActions = [{ id: activity.gather, skillId: 'core:skill:mining', requiredLevel: 1, baseIntervalMs: 400, xpReward: 5, outputItemId: item.ore, outputQty: 2 }];
-  const craftingRecipes = [{ id: activity.craft, skillId: 'core:skill:smithing', requiredLevel: 1, baseIntervalMs: 400, xpReward: 5, goldCost: 3,
+  const gatheringActions = [{ id: activity.gather, skillId: 'core:skill:mining', requiredLevel: 1, baseIntervalMs: 400, xpReward: 20, outputItemId: item.ore, outputQty: 2 }];
+  const craftingRecipes = [{ id: activity.craft, skillId: 'core:skill:smithing', requiredLevel: 1, baseIntervalMs: 400, xpReward: 20, goldCost: 3,
     inputs: [{ itemId: item.ore, qty: 1 }], outputItemId: item.bar, outputQty: 2 }];
   const collect = (itemId: string, qty: number, consumeOnTurnIn = true) => ({ type: 'COLLECT_ITEM', itemId, qty, consumeOnTurnIn });
   const kill = (qty: number) => ({ type: 'KILL_MONSTER', monsterId: monster.mob, qty });
   const quests = [
-    { id: quest.work, category: 'milestone', objectives: [{ type: 'GATHER_ACTION', actionId: activity.gather, qty: 1 }, { type: 'CRAFT_ITEM', itemId: item.bar, qty: 2 }, collect(item.bar, 2), collect(item.sword, 1, false)], rewards: { xp: 83, gold: 4, sp: 9, items: [{ itemId: item.ore, qty: 2 }] } },
+    { id: quest.work, category: 'milestone', objectives: [{ type: 'GATHER_ACTION', actionId: activity.gather, qty: 1 }, { type: 'CRAFT_ITEM', itemId: item.bar, qty: 2 }, collect(item.bar, 2), collect(item.sword, 1, false)], rewards: { xp: 332, gold: 4, sp: 9, items: [{ itemId: item.ore, qty: 2 }] } },
     { id: quest.bounty, category: 'bounty', repeatable: true, objectives: [kill(1), collect(item.ore, 1, false)], rewards: { gold: 1 } },
     { id: quest.locked, category: 'milestone', minLevel: 2, prerequisiteQuestIds: [quest.work], objectives: [kill(1)], rewards: {} },
-    { id: quest.capacity, category: 'milestone', objectives: [collect(item.bar, 1)], rewards: { gold: 1, sp: 1, items: [{ itemId: item.ore, qty: 2 }] } },
+    { id: quest.capacity, category: 'milestone', objectives: [collect(item.bar, 1)], rewards: { xp: 1, gold: 1, sp: 1, items: [{ itemId: item.ore, qty: 2 }] } },
     { id: quest.race, category: 'milestone', allowedRaceIds: [race.alt], objectives: [kill(1)], rewards: {} },
     { id: quest.job, category: 'milestone', allowedJobIds: [job.promoted], objectives: [kill(1)], rewards: {} },
   ];

@@ -3,7 +3,7 @@ import type { CombatSkill, CombatSkillLevel, GameDataRegistry, Item, Monster, Pr
 import { BASE_ATTACK_INTERVAL_MS, BASE_ATK_SPD, BASE_CAST_SPD, DEATH_XP_PENALTY_PCT, MONSTER_RESPAWN_MS, REGEN_INTERVAL_MS, TICK_MS } from '../contracts';
 import type { ActiveStatusInstance, CombatSide, DerivedCombatStats, EmitEvent, EncounterState, EngineState } from '../contracts';
 import type { DeterministicRng } from '../core/prng';
-import { autoLearnForSlot, awardClassXp, levelForXp, MAX_LEVEL, xpForLevel } from '../core/xp';
+import { autoLearnForSlot, awardClassXp, levelForXp, MAX_LEVEL, XP_PER_LEGACY_POINT, xpForLevel } from '../core/xp';
 import { ModifierPipeline } from '../modifiers/pipeline';
 import { addItem, canAddItems, getItemQty, removeItem } from './bank';
 import { recordQuestKill, syncCollectQuests } from './quests';
@@ -435,7 +435,7 @@ function rewardKill(
   if (
     !Number.isSafeInteger(state.gold + gold)
     || !Number.isSafeInteger(slot.sp + monster.spReward)
-    || !Number.isFinite(slot.xp + monster.xpReward)
+    || !Number.isSafeInteger(slot.xp + monster.xpReward)
     || !Number.isSafeInteger(nextKills)
     || !canAddItems(state, drops)
   ) {
@@ -471,7 +471,8 @@ export function handlePlayerDefeated(
   const level = levelForXp(slot.xp);
   const floor = xpForLevel(level);
   const span = level < MAX_LEVEL ? xpForLevel(level + 1) - floor : floor - xpForLevel(level - 1);
-  const lost = Math.min(slot.xp - floor, Math.floor(span * DEATH_XP_PENALTY_PCT));
+  const penalty = Math.floor((span / XP_PER_LEGACY_POINT) * DEATH_XP_PENALTY_PCT) * XP_PER_LEGACY_POINT;
+  const lost = Math.min(slot.xp - floor, penalty);
   if (lost > 0) {
     slot.xp -= lost;
     emit({ type: 'CLASS_XP_LOST', slotIndex, jobId: slot.jobId, amount: lost });

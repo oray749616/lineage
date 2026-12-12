@@ -23,6 +23,12 @@ function verifyNumbers(value: unknown): void {
   }
 }
 
+const canonical = (value: unknown): string => Array.isArray(value)
+  ? `[${value.map(canonical).join(',')}]`
+  : value !== null && typeof value === 'object'
+    ? `{${Object.keys(value as Record<string, unknown>).sort().map((k) => `${JSON.stringify(k)}:${canonical((value as Record<string, unknown>)[k])}`).join(',')}}`
+    : JSON.stringify(value);
+
 const legacyPayload = {
   rngState: [1, 2, 3, 4], tick: 3, elapsedMs: 300, tickAccumulatorMs: 12.5, gold: 7,
   skills: { 'core:skill:woodcutting': 25, 'core:skill:smithing': 10, 'core:skill:combat': 120 },
@@ -41,12 +47,12 @@ const legacySave = {
 };
 
 describe('deterministic offline catch-up', () => {
-  it('migrates a checksummed v1 save with in-flight combat to v2 and can resume it', () => {
+  it('migrates a checksummed v1 save with in-flight combat to the current version and can resume it', () => {
     const engine = deserializeSave(legacySave, registry);
     expect(engine.exportState()).toMatchObject({
       rngState: [1, 2, 3, 4], tickAccumulatorMs: 12.5, raceId: 'test:race:human',
-      skills: { 'core:skill:mining': 25, 'core:skill:smithing': 10, 'core:skill:herbalism': 0, 'core:skill:alchemy': 0 },
-      classSlots: [{ jobId: 'test:job:warrior', jobHistory: ['test:job:novice', 'test:job:warrior'], xp: 120, sp: 0,
+      skills: { 'core:skill:mining': 100, 'core:skill:smithing': 40, 'core:skill:herbalism': 0, 'core:skill:alchemy': 0 },
+      classSlots: [{ jobId: 'test:job:warrior', jobHistory: ['test:job:novice', 'test:job:warrior'], xp: 480, sp: 0,
         learnedSkills: { 'test:cskill:basic_attack': 1, 'test:cskill:power_strike': 1, 'test:cskill:endurance': 1 } }],
       combat: { playerHp: 44, playerMp: 0, autoHpPotionId: food, autoHpThresholdPct: 0.7,
         encounter: { monsterHp: 30, monsterMp: 15, playerActionMs: 300, monsterActionMs: 300 } },
@@ -59,16 +65,31 @@ describe('deterministic offline catch-up', () => {
     expect(reloaded.exportState()).toEqual(engine.exportState());
   });
 
+  it('rescales v2 main, subclass and life skill XP exactly once', () => {
+    const character = scenario((s) => { s.classSlots[0]!.xp = xpForLevel(75); });
+    expect(character.dispatch({ type: 'ADD_SUBCLASS', starterJobId: job.alt }).ok).toBe(true);
+    const save = serializeSave(character, metadata);
+    const payload = save.payload;
+    for (const slot of payload.classSlots) slot.xp = slot.xp / 4 + 0.25;
+    payload.skills = { 'core:skill:mining': 82.75, 'core:skill:smithing': 83, 'core:skill:herbalism': 0.25, 'core:skill:alchemy': 0 };
+    const v2 = { ...save, schemaVersion: 2, checksum: computeChecksum(canonical(payload)) };
+    const migrated = deserializeSave(v2, m15);
+    expect(migrated.getCharacterSnapshot().classSlots.map(({ level, xp }) => [level, xp])).toEqual([
+      [75, xpForLevel(75) + 1], [40, xpForLevel(40) + 1],
+    ]);
+    expect(migrated.getUiSnapshot().skills).toEqual({
+      'core:skill:mining': { level: 1, xp: 331 }, 'core:skill:smithing': { level: 2, xp: 332 },
+      'core:skill:herbalism': { level: 1, xp: 1 }, 'core:skill:alchemy': { level: 1, xp: 0 },
+    });
+    expect(deserializeSave(serializeSave(migrated, metadata), m15).exportState()).toEqual(migrated.exportState());
+    expect(() => deserializeSave({ ...v2, schemaVersion: CURRENT_SCHEMA_VERSION }, m15)).toThrow();
+  });
+
   it('fails clearly when a v1 save has no matching active job in the new registry', () => {
     expect(() => deserializeSave(legacySave, { ...registry, jobs: new Map() })).toThrow('Cannot migrate v1 save: unknown activeJobId test:job:warrior');
   });
 
   it('rejects a v1 save whose jobs map omits activeJobId and resolves newly overlapping v1 equipment', () => {
-    const canonical = (value: unknown): string => Array.isArray(value)
-      ? `[${value.map(canonical).join(',')}]`
-      : value !== null && typeof value === 'object'
-        ? `{${Object.keys(value as Record<string, unknown>).sort().map((k) => `${JSON.stringify(k)}:${canonical((value as Record<string, unknown>)[k])}`).join(',')}}`
-        : JSON.stringify(value);
     const missingJobPayload = { ...legacyPayload, jobs: { 'test:job:novice': 100 } };
     expect(() => deserializeSave({ ...legacySave, payload: missingJobPayload, checksum: computeChecksum(canonical(missingJobPayload)) }, registry))
       .toThrow('Cannot migrate v1 save: missing jobs[test:job:warrior]');

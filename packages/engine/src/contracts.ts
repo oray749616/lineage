@@ -12,8 +12,8 @@ export const TICK_MS = 100;
 export const MAX_OFFLINE_MS = 24 * 60 * 60 * 1000;
 /** 怪物被击杀后的默认刷新间隔（ms）。 */
 export const MONSTER_RESPAWN_MS = 1000;
-/** 当前存档 Payload Schema 版本号（v2 支持种族/转职树/副职业/SP/12槽装备/状态/任务）。 */
-export const CURRENT_SCHEMA_VERSION = 2;
+/** 当前存档 Payload Schema 版本号（v3 使用安全整数记录经验）。 */
+export const CURRENT_SCHEMA_VERSION = 3;
 /** 副职业最大槽位数（主职业固定占槽位 0，副职业占 1..3）。 */
 export const MAX_SUBCLASS_SLOTS = 3;
 /** 解锁副职业所需的主职业等级门槛。 */

@@ -1,5 +1,5 @@
 import { expect, it } from 'bun:test';
-import { DEATH_XP_PENALTY_PCT, deserializeSave, GameEngine, serializeSave, xpForLevel } from '@lineage/engine';
+import { deserializeSave, GameEngine, serializeSave, xpForLevel } from '@lineage/engine';
 import type { ModifierEntry, StatusEffect } from '@lineage/game-data';
 import type { ActiveStatusInstance, GameEngine as Engine, GameEvent } from '@lineage/engine';
 import { applyStatus, computeStatusLandChance } from '../src/systems/status';
@@ -332,8 +332,8 @@ it('applies MP cost modifiers and separate crit rates; accuracy and shield influ
 });
 
 it('settles periodic damage on both targets and deducts death XP without de-leveling', () => {
-  const floor = xpForLevel(3);
-  const penalty = Math.floor((xpForLevel(4) - floor) * DEATH_XP_PENALTY_PCT);
+  const floor = xpForLevel(2);
+  const penalty = 12; // Lv2 原本扣 3 点经验。
   for (const progress of [1, penalty + 2]) {
     const dying = scenario((s) => {
       s.classSlots[0]!.xp = floor + progress; s.combat.playerHp = 6;
@@ -345,7 +345,7 @@ it('settles periodic damage on both targets and deducts death XP without de-leve
     expect(events).toContainEqual({ type: 'CLASS_XP_LOST', slotIndex: 0, jobId: job.main, amount: Math.min(progress, penalty) });
     expect(events).toContainEqual({ type: 'ACTION_STOPPED', reason: 'PLAYER_DEFEATED' });
     const snapshot = dying.getUiSnapshot();
-    expect(snapshot).toMatchObject({ characterLevel: 3, classXp: floor + Math.max(0, progress - penalty), activeActivity: null });
+    expect(snapshot).toMatchObject({ characterLevel: 2, classXp: floor + Math.max(0, progress - penalty), activeActivity: null });
     expect(snapshot.combat.playerStatuses.map(({ statusId }) => statusId)).toEqual([status.permanent]);
     expect(snapshot.combat.playerHp).toBe(snapshot.combat.playerMaxHp);
     expect(snapshot.combat.playerMp).toBe(snapshot.combat.playerMaxMp);

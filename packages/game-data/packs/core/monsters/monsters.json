@@ -30,7 +30,7 @@
       }
     ],
     "dropTableId": "core:drop:keltir",
-    "xpReward": 0.25,
+    "xpReward": 1,
     "spReward": 1,
     "goldRange": [
       1,
@@ -68,7 +68,7 @@
       }
     ],
     "dropTableId": "core:drop:gremlin",
-    "xpReward": 0.25,
+    "xpReward": 1,
     "spReward": 1,
     "goldRange": [
       2,
@@ -106,7 +106,7 @@
       }
     ],
     "dropTableId": "core:drop:gray_wolf",
-    "xpReward": 0.25,
+    "xpReward": 1,
     "spReward": 1,
     "goldRange": [
       2,
@@ -144,7 +144,7 @@
       }
     ],
     "dropTableId": "core:drop:young_brown_keltir",
-    "xpReward": 0.25,
+    "xpReward": 1,
     "spReward": 1,
     "goldRange": [
       1,
@@ -187,7 +187,7 @@
       }
     ],
     "dropTableId": "core:drop:kaboo_orc",
-    "xpReward": 0.25,
+    "xpReward": 1,
     "spReward": 1,
     "goldRange": [
       4,
@@ -230,7 +230,7 @@
       }
     ],
     "dropTableId": "core:drop:green_dryad",
-    "xpReward": 0.25,
+    "xpReward": 1,
     "spReward": 1,
     "goldRange": [
       5,
@@ -268,7 +268,7 @@
       }
     ],
     "dropTableId": "core:drop:young_red_keltir",
-    "xpReward": 0.25,
+    "xpReward": 1,
     "spReward": 1,
     "goldRange": [
       1,
@@ -311,7 +311,7 @@
       }
     ],
     "dropTableId": "core:drop:black_wolf",
-    "xpReward": 0.25,
+    "xpReward": 1,
     "spReward": 1,
     "goldRange": [
       3,
@@ -354,7 +354,7 @@
       }
     ],
     "dropTableId": "core:drop:balor_orc_fighter",
-    "xpReward": 0.5,
+    "xpReward": 2,
     "spReward": 1,
     "goldRange": [
       6,
@@ -392,7 +392,7 @@
       }
     ],
     "dropTableId": "core:drop:scavenger_gremlin",
-    "xpReward": 0.25,
+    "xpReward": 1,
     "spReward": 1,
     "goldRange": [
       1,
@@ -435,7 +435,7 @@
       }
     ],
     "dropTableId": "core:drop:goblin_tomb_raider",
-    "xpReward": 0.25,
+    "xpReward": 1,
     "spReward": 1,
     "goldRange": [
       3,
@@ -478,7 +478,7 @@
       }
     ],
     "dropTableId": "core:drop:kasha_gray_wolf",
-    "xpReward": 0.25,
+    "xpReward": 1,
     "spReward": 1,
     "goldRange": [
       5,
@@ -521,7 +521,7 @@
       }
     ],
     "dropTableId": "core:drop:werewolf",
-    "xpReward": 0.5,
+    "xpReward": 2,
     "spReward": 1,
     "goldRange": [
       7,
@@ -569,7 +569,7 @@
       }
     ],
     "dropTableId": "core:drop:orc_fighter",
-    "xpReward": 0.5,
+    "xpReward": 2,
     "spReward": 1,
     "goldRange": [
       8,
@@ -617,7 +617,7 @@
       }
     ],
     "dropTableId": "core:drop:dark_stone_golem",
-    "xpReward": 0.5,
+    "xpReward": 2,
     "spReward": 1,
     "goldRange": [
       9,
@@ -665,7 +665,7 @@
       }
     ],
     "dropTableId": "core:drop:langk_lizardman_warrior",
-    "xpReward": 1.25,
+    "xpReward": 5,
     "spReward": 2,
     "goldRange": [
       27,
@@ -708,7 +708,7 @@
       }
     ],
     "dropTableId": "core:drop:skeleton_bowman",
-    "xpReward": 0.5,
+    "xpReward": 2,
     "spReward": 1,
     "goldRange": [
       10,
@@ -751,7 +751,7 @@
       }
     ],
     "dropTableId": "core:drop:marsh_zombie",
-    "xpReward": 0.5,
+    "xpReward": 2,
     "spReward": 1,
     "goldRange": [
       11,
@@ -799,7 +799,7 @@
       }
     ],
     "dropTableId": "core:drop:giant_poison_spider",
-    "xpReward": 0.75,
+    "xpReward": 3,
     "spReward": 1,
     "goldRange": [
       14,
@@ -847,7 +847,7 @@
       }
     ],
     "dropTableId": "core:drop:skeleton_tracker_leader",
-    "xpReward": 1.5,
+    "xpReward": 6,
     "spReward": 3,
     "goldRange": [
       34,
@@ -890,7 +890,7 @@
       }
     ],
     "dropTableId": "core:drop:dion_grizzly",
-    "xpReward": 0.75,
+    "xpReward": 3,
     "spReward": 1,
     "goldRange": [
       17,
@@ -938,7 +938,7 @@
       }
     ],
     "dropTableId": "core:drop:mandragora_sprout",
-    "xpReward": 0.75,
+    "xpReward": 3,
     "spReward": 1,
     "goldRange": [
       19,
@@ -986,7 +986,7 @@
       }
     ],
     "dropTableId": "core:drop:ol_mahum_patrol",
-    "xpReward": 1,
+    "xpReward": 4,
     "spReward": 2,
     "goldRange": [
       22,
@@ -1039,7 +1039,7 @@
       }
     ],
     "dropTableId": "core:drop:ol_mahum_officer",
-    "xpReward": 2,
+    "xpReward": 8,
     "spReward": 3,
     "goldRange": [
       54,
@@ -1087,7 +1087,7 @@
       }
     ],
     "dropTableId": "core:drop:specter",
-    "xpReward": 1,
+    "xpReward": 4,
     "spReward": 2,
     "goldRange": [
       26,
@@ -1135,7 +1135,7 @@
       }
     ],
     "dropTableId": "core:drop:strain",
-    "xpReward": 1.25,
+    "xpReward": 5,
     "spReward": 2,
     "goldRange": [
       29,
@@ -1183,7 +1183,7 @@
       }
     ],
     "dropTableId": "core:drop:ghoul",
-    "xpReward": 1.25,
+    "xpReward": 5,
     "spReward": 2,
     "goldRange": [
       32,
@@ -1236,7 +1236,7 @@
       }
     ],
     "dropTableId": "core:drop:dead_seeker",
-    "xpReward": 2.75,
+    "xpReward": 11,
     "spReward": 4,
     "goldRange": [
       79,
@@ -1279,7 +1279,7 @@
       }
     ],
     "dropTableId": "core:drop:marsh_stakato_worker",
-    "xpReward": 1.25,
+    "xpReward": 5,
     "spReward": 2,
     "goldRange": [
       34,
@@ -1327,7 +1327,7 @@
       }
     ],
     "dropTableId": "core:drop:marsh_stakato_soldier",
-    "xpReward": 1.5,
+    "xpReward": 6,
     "spReward": 2,
     "goldRange": [
       37,
@@ -1375,7 +1375,7 @@
       }
     ],
     "dropTableId": "core:drop:marsh_spider",
-    "xpReward": 1.5,
+    "xpReward": 6,
     "spReward": 2,
     "goldRange": [
       39,
@@ -1428,7 +1428,7 @@
       }
     ],
     "dropTableId": "core:drop:marsh_stakato_queen",
-    "xpReward": 3.25,
+    "xpReward": 13,
     "spReward": 4,
     "goldRange": [
       90,
@@ -1476,7 +1476,7 @@
       }
     ],
     "dropTableId": "core:drop:iron_golem",
-    "xpReward": 1.75,
+    "xpReward": 7,
     "spReward": 2,
     "goldRange": [
       45,
@@ -1524,7 +1524,7 @@
       }
     ],
     "dropTableId": "core:drop:tashaba_lizardman_shaman",
-    "xpReward": 1.75,
+    "xpReward": 7,
     "spReward": 2,
     "goldRange": [
       47,
@@ -1577,7 +1577,7 @@
       }
     ],
     "dropTableId": "core:drop:porta",
-    "xpReward": 3.75,
+    "xpReward": 15,
     "spReward": 4,
     "goldRange": [
       107,

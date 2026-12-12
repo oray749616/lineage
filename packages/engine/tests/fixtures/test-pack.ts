@@ -37,16 +37,16 @@ export function createTestGameData() {
   ];
   const zones = [{ id: 'test:zone:emerald_forest', recommendedLevel: 1 }];
   const gatheringActions = [
-    { id: 'test:action:chop_normal_tree', skillId: 'core:skill:mining', requiredLevel: 1, baseIntervalMs: 3000, xpReward: 10, outputItemId: 'test:item:normal_log', outputQty: 1 },
-    { id: 'test:action:chop_oak_tree', skillId: 'core:skill:mining', requiredLevel: 5, baseIntervalMs: 4500, xpReward: 25, outputItemId: 'test:item:oak_log', outputQty: 1 },
-    { id: 'test:action:herbs', skillId: 'core:skill:herbalism', requiredLevel: 1, baseIntervalMs: 1000, xpReward: 5, outputItemId: 'test:item:herb', outputQty: 1 },
+    { id: 'test:action:chop_normal_tree', skillId: 'core:skill:mining', requiredLevel: 1, baseIntervalMs: 3000, xpReward: 40, outputItemId: 'test:item:normal_log', outputQty: 1 },
+    { id: 'test:action:chop_oak_tree', skillId: 'core:skill:mining', requiredLevel: 5, baseIntervalMs: 4500, xpReward: 100, outputItemId: 'test:item:oak_log', outputQty: 1 },
+    { id: 'test:action:herbs', skillId: 'core:skill:herbalism', requiredLevel: 1, baseIntervalMs: 1000, xpReward: 20, outputItemId: 'test:item:herb', outputQty: 1 },
   ];
   const craftingRecipes = [
-    { id: 'test:recipe:smelt_bronze_bar', skillId: 'core:skill:smithing', requiredLevel: 1, baseIntervalMs: 2000, xpReward: 15,
+    { id: 'test:recipe:smelt_bronze_bar', skillId: 'core:skill:smithing', requiredLevel: 1, baseIntervalMs: 2000, xpReward: 60,
       inputs: [{ itemId: 'test:item:normal_log', qty: 1 }, { itemId: 'test:item:copper_ore', qty: 1 }], outputItemId: 'test:item:bronze_bar', outputQty: 1 },
-    { id: 'test:recipe:forge_bronze_sword', skillId: 'core:skill:smithing', requiredLevel: 3, baseIntervalMs: 3500, xpReward: 40,
+    { id: 'test:recipe:forge_bronze_sword', skillId: 'core:skill:smithing', requiredLevel: 3, baseIntervalMs: 3500, xpReward: 160,
       inputs: [{ itemId: 'test:item:bronze_bar', qty: 2 }], outputItemId: 'test:item:bronze_sword', outputQty: 1 },
-    { id: 'test:recipe:brew', skillId: 'core:skill:alchemy', requiredLevel: 1, baseIntervalMs: 1200, xpReward: 8,
+    { id: 'test:recipe:brew', skillId: 'core:skill:alchemy', requiredLevel: 1, baseIntervalMs: 1200, xpReward: 32,
       inputs: [{ itemId: 'test:item:herb', qty: 1 }], outputItemId: 'test:item:hp_potion', outputQty: 1 },
   ];
   const combatSkills = [
@@ -59,10 +59,10 @@ export function createTestGameData() {
   const monsterStats = { maxHp: 60, maxMp: 15, atkSpd: 300, castSpd: 333, pAtk: 7, pDef: 1, mAtk: 3, mDef: 1 };
   const monsters = [
     { id: 'test:monster:goblin', zoneId: zones[0]!.id, combatLevel: 2, primaryStats, stats: monsterStats,
-      skills: [{ skillId: 'test:cskill:goblin_scratch', weight: 1 }], dropTableId: 'test:drop:goblin', xpReward: 30, spReward: 3, goldRange: [2, 5] },
+      skills: [{ skillId: 'test:cskill:goblin_scratch', weight: 1 }], dropTableId: 'test:drop:goblin', xpReward: 120, spReward: 3, goldRange: [2, 5] },
     { id: 'test:monster:forest_wolf', zoneId: zones[0]!.id, combatLevel: 6, primaryStats,
       stats: { ...monsterStats, maxHp: 130, atkSpd: 360, pAtk: 14, pDef: 4 }, skills: [{ skillId: 'test:cskill:basic_attack', weight: 1 }],
-      dropTableId: 'test:drop:forest_wolf', xpReward: 60, spReward: 6, goldRange: [5, 10] },
+      dropTableId: 'test:drop:forest_wolf', xpReward: 240, spReward: 6, goldRange: [5, 10] },
   ];
   const dropTables = [
     { id: 'test:drop:goblin', rolls: 1, entries: [

@@ -98,7 +98,7 @@ export function turnInQuest(
   const slot = state.classSlots[slotIndex]!;
   const completed = (state.quests.completed[questId] ?? 0) + 1;
   if (!Number.isSafeInteger(completed) || !Number.isSafeInteger(state.gold + rewards.gold)
-    || !Number.isSafeInteger(slot.sp + rewards.sp) || !Number.isFinite(slot.xp + rewards.xp)
+    || !Number.isSafeInteger(slot.sp + rewards.sp) || !Number.isSafeInteger(slot.xp + rewards.xp)
     || !canAddItems(state, rewards.items, consumptions.length, consumptions)) return 'CAPACITY_LIMIT';
 
   for (const { itemId, qty } of consumptions) removeItem(state, itemId, qty, emit);

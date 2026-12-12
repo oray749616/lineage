@@ -30,7 +30,7 @@ describe('combat and jobs', () => {
     expect(killed).toBe(true);
     expect(events).toContainEqual(expect.objectContaining({ type: 'COMBAT_ATTACK', attacker: 'player' }));
     expect(events).toContainEqual({ type: 'MONSTER_DEFEATED', monsterId: goblin });
-    expect(engine.exportState()).toMatchObject({ classSlots: [{ jobId: novice, xp: 30, sp: 3 }], monstersDefeated: { [goblin]: 1 } });
+    expect(engine.exportState()).toMatchObject({ classSlots: [{ jobId: novice, xp: 120, sp: 3 }], monstersDefeated: { [goblin]: 1 } });
     expect(events).toContainEqual({ type: 'SP_CHANGED', slotIndex: 0, amount: 3 });
     expect(engine.getUiSnapshot().gold).toBeGreaterThanOrEqual(2);
     expect(engine.getUiSnapshot().combat).toMatchObject({ monsterHp: 0, respawnRemainingMs: MONSTER_RESPAWN_MS });
@@ -140,7 +140,7 @@ describe('combat and jobs', () => {
   it('auto-learns newly eligible passive skills on combat level-up and updates modifiers immediately', () => {
     const state = new GameEngine(registry, { seed: 7, raceId: 'test:race:elf', starterJobId: 'test:job:elf_fighter' }).exportState();
     state.bank[sword] = 1;
-    state.classSlots[0]!.xp = xpForLevel(2) - 10;
+    state.classSlots[0]!.xp = xpForLevel(2) - 40;
     const engine = GameEngine.fromState(state, registry);
     expect(engine.dispatch({ type: 'EQUIP_ITEM', slot: 'weapon', itemId: sword }).ok).toBe(true);
     expect(engine.getUiSnapshot().combat.playerMaxHp).toBe(120);
@@ -219,11 +219,11 @@ describe('combat and jobs', () => {
     expect(engine.getUiSnapshot().combat).toMatchObject({ monsterHp: 60, respawnRemainingMs: 0 });
   });
 
-  it.each(['gold', 'sp'] as const)('stops cleanly before any kill rewards when %s overflows', (resource) => {
+  it.each(['gold', 'sp', 'xp'] as const)('stops cleanly before any kill rewards when %s overflows', (resource) => {
     const state = new GameEngine(registry, { seed: 1 }).exportState();
     state.bank = { [sword]: 1 };
     if (resource === 'gold') state.gold = Number.MAX_SAFE_INTEGER;
-    else state.classSlots[0]!.sp = Number.MAX_SAFE_INTEGER;
+    else state.classSlots[0]![resource] = Number.MAX_SAFE_INTEGER;
     const engine = GameEngine.fromState(state, registry);
     expect(engine.dispatch({ type: 'EQUIP_ITEM', slot: 'weapon', itemId: sword }).ok).toBe(true);
     expect(engine.dispatch({ type: 'START_COMBAT', monsterId: goblin }).ok).toBe(true);

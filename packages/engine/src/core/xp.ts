@@ -4,11 +4,14 @@ import type { ClassSlotState, EmitEvent, EngineState } from '../contracts';
 /** 角色与生活技能统一等级上限。 */
 export const MAX_LEVEL = 99;
 
+/** 旧版经验曲线以四分之一点为最小奖励，v3 将其作为整数 1。 */
+export const XP_PER_LEGACY_POINT = 4;
+
 /** 发放生活技能经验并在跨级时派发 SKILL_LEVEL_UP 事件。 */
 export function awardSkillXp(state: EngineState, skillId: SkillId, amount: number, emit: EmitEvent): void {
   const before = state.skills[skillId];
   const after = before + amount;
-  if (!Number.isFinite(after)) throw new RangeError('Skill XP overflow');
+  if (!Number.isSafeInteger(after)) throw new RangeError('Skill XP overflow');
   state.skills[skillId] = after;
   emit({ type: 'SKILL_XP_GAINED', skillId, amount });
   const level = levelForXp(after);
@@ -19,7 +22,7 @@ export function awardSkillXp(state: EngineState, skillId: SkillId, amount: numbe
 export function awardClassXp(slot: ClassSlotState, slotIndex: number, amount: number, emit: EmitEvent): boolean {
   const before = slot.xp;
   const after = before + amount;
-  if (!Number.isFinite(after)) throw new RangeError('Class XP overflow');
+  if (!Number.isSafeInteger(after)) throw new RangeError('Class XP overflow');
   slot.xp = after;
   emit({ type: 'CLASS_XP_GAINED', slotIndex, jobId: slot.jobId, amount });
   const level = levelForXp(after);
@@ -66,7 +69,7 @@ const thresholds = [0];
 let points = 0;
 for (let level = 1; level < MAX_LEVEL; level++) {
   points += Math.floor(level + 300 * 2 ** (level / 7));
-  thresholds.push(Math.floor(points / 4));
+  thresholds.push(Math.floor(points / 4) * XP_PER_LEGACY_POINT);
 }
 
 /** 返回达到指定等级所需的累计总经验值。 */

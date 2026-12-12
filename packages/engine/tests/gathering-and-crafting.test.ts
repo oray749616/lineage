@@ -15,13 +15,13 @@ describe('gathering and crafting', () => {
   it('gains logs and XP at completion, and unlocks oak at level 5', () => {
     const engine = new GameEngine(registry);
     expect(xpForLevel(1)).toBe(0);
-    expect(xpForLevel(2)).toBe(83);
+    expect(xpForLevel(2)).toBe(332);
     expect(engine.dispatch(oak)).toEqual({ ok: false, code: 'LEVEL_REQUIRED', events: [] });
     expect(engine.dispatch(normal).ok).toBe(true);
     expect(engine.step(2999)).toEqual([]);
     expect(engine.step(1)).toContainEqual({ type: 'ITEM_ADDED', itemId: log, quantity: 1 });
-    expect(engine.exportState().skills['core:skill:mining']).toBe(10);
-    const batches = Math.ceil(xpForLevel(5) / 10) - 1;
+    expect(engine.exportState().skills['core:skill:mining']).toBe(40);
+    const batches = Math.ceil(xpForLevel(5) / 40) - 1;
     expect(engine.step(batches * 3000)).toContainEqual({ type: 'SKILL_LEVEL_UP', skillId: 'core:skill:mining', level: 5 });
     expect(engine.dispatch(oak).ok).toBe(true);
     engine.step(4500);
@@ -52,11 +52,11 @@ describe('gathering and crafting', () => {
     expect(engine.dispatch({ type: 'START_GATHERING', actionId: 'test:action:herbs' }).ok).toBe(true);
     expect(engine.getUiSnapshot().actionProgress?.intervalMs).toBe(800);
     engine.step(800);
-    expect(engine.getUiSnapshot().skills['core:skill:herbalism'].xp).toBe(5);
+    expect(engine.getUiSnapshot().skills['core:skill:herbalism'].xp).toBe(20);
     expect(engine.dispatch({ type: 'START_CRAFTING', recipeId: 'test:recipe:brew' }).ok).toBe(true);
     expect(engine.getUiSnapshot().actionProgress?.intervalMs).toBe(900);
     engine.step(900);
-    expect(engine.getUiSnapshot().skills['core:skill:alchemy'].xp).toBe(8);
+    expect(engine.getUiSnapshot().skills['core:skill:alchemy'].xp).toBe(32);
     expect(engine.getInventorySnapshot().bank).toEqual({ 'test:item:hp_potion': 1 });
   });
 
@@ -70,8 +70,20 @@ describe('gathering and crafting', () => {
     const events = engine.step(10_000);
     expect(events.filter((event) => event.type === 'ACTION_STOPPED')).toEqual([{ type: 'ACTION_STOPPED', reason: 'OUT_OF_MATERIALS' }]);
     expect(engine.exportState().bank).toEqual({ [bar]: 2 });
-    expect(engine.exportState().skills['core:skill:smithing']).toBe(30);
+    expect(engine.exportState().skills['core:skill:smithing']).toBe(120);
     expect(engine.getUiSnapshot().activeActivity).toBeNull();
+  });
+
+  it('stops before granting items or consuming ingredients when skill XP would overflow', () => {
+    const state = new GameEngine(registry).exportState();
+    state.skills['core:skill:mining'] = Number.MAX_SAFE_INTEGER;
+    state.skills['core:skill:smithing'] = Number.MAX_SAFE_INTEGER;
+    state.bank = { [log]: 1, [ore]: 1 };
+    const engine = GameEngine.fromState(state, registry);
+    expect(engine.dispatch(normal).ok).toBe(true);
+    expect(engine.step(3000)).toEqual([{ type: 'ACTION_STOPPED', reason: 'CAPACITY_LIMIT' }]);
+    expect(engine.dispatch(smelt)).toEqual({ ok: false, code: 'CAPACITY_LIMIT', events: [] });
+    expect(engine.exportState()).toMatchObject({ bank: state.bank, skills: state.skills });
   });
 
   it('checks output stack capacity before consuming crafting ingredients', () => {

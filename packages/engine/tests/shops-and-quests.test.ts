@@ -87,13 +87,13 @@ it('rechecks prerequisite quests and synchronizes collection on purchase, sale a
   });
 });
 
-it.each(['stack', 'bankVersion', 'gold', 'sp'] as const)('does not debit turn-in items when %s overflows', (field) => {
+it.each(['stack', 'bankVersion', 'gold', 'sp', 'xp'] as const)('does not debit turn-in items when %s overflows', (field) => {
   const engine = scenario((s) => {
     s.bank[item.bar] = 1;
     if (field === 'stack') s.bank[item.ore] = Number.MAX_SAFE_INTEGER - 1;
     if (field === 'bankVersion') s.bankVersion = Number.MAX_SAFE_INTEGER - 1;
     if (field === 'gold') s.gold = Number.MAX_SAFE_INTEGER;
-    if (field === 'sp') s.classSlots[0]!.sp = Number.MAX_SAFE_INTEGER;
+    if (field === 'sp' || field === 'xp') s.classSlots[0]![field] = Number.MAX_SAFE_INTEGER;
   });
   expect(engine.dispatch(accept(quest.capacity)).ok).toBe(true);
   const before = engine.exportState();

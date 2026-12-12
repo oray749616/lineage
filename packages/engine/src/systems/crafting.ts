@@ -24,7 +24,7 @@ export function tickCrafting(
     emit({ type: 'ACTION_STOPPED', reason });
   };
   const canPay = () => state.gold >= recipe.goldCost && hasAllInputs(state, recipe.inputs);
-  const hasCapacity = () => Number.isFinite(state.skills[recipe.skillId] + recipe.xpReward) && canAddItems(
+  const hasCapacity = () => Number.isSafeInteger(state.skills[recipe.skillId] + recipe.xpReward) && canAddItems(
     state,
     [{ itemId: recipe.outputItemId, qty: recipe.outputQty }],
     recipe.inputs.length,

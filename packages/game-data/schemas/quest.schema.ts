@@ -14,7 +14,7 @@ export const QuestObjectiveSchema = z.discriminatedUnion('type', [
 ]);
 /** 任务交付奖励（经验、SP 技能点、金币与物品）。 */
 export const QuestRewardSchema = z.object({
-  xp: z.number().finite().nonnegative().default(0),
+  xp: counter.default(0),
   sp: counter.default(0),
   gold: counter.default(0),
   items: z.array(z.object({ itemId: NamespacedIdSchema, qty }).strict()).default([]),

@@ -138,7 +138,7 @@ sequenceDiagram
 
 ```json
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "gameVersion": "0.1.0",
   "revision": 42,
   "updatedAt": 1765267396000,
@@ -155,6 +155,7 @@ sequenceDiagram
 ```
 
 - **v1 → v2 迁移**：先验证原档校验和，再从注册表恢复当前职业的种族与转职历史。旧伐木 XP 转为采矿 XP；主职 XP 取旧当前职业 XP 与战斗 XP 的较高值，其他独立职业 XP 不作为副职继承。若当前职业等必要 ID 无法解析，拒绝读档，不静默替换。
+- **v2 → v3 经验换算**：旧版的 0.25 经验对应新版的 1 点。击杀、任务、生活技能奖励与累计升级门槛均为原值的 4 倍，阵亡扣除也保留原来的取整顺序。读档时一次性换算所有职业槽位和生活技能的经验。正式数据可精确换算，自定义旧档若有不足一个新经验点的余数则向下取整，超出安全整数范围则拒绝载入。
 - **共享 Schema 与规范化校验和**：`GameEngine.fromState`、`serializeSave`、`deserializeSave` 共用 `EngineStateSchema`；校验和基于递归键排序后的规范化 JSON（FNV-1a 64-bit），不受 Go/Postgres `JSONB` 键序重排影响。
 - **原子容量安全**：制造、采集、击杀奖励、穿脱装备、购买和任务交付均先验证安全整数容量；超限返回或停止于 `CAPACITY_LIMIT`，不扣原料/款项、不发部分奖励，且仍可存档。
 - **云端乐观锁与快照（M3）**：`PUT /api/v1/saves/{slotId}` 携带 `expectedRevision`，冲突返回 `409 Conflict` 与云端 `summary` 弹窗二选一；每次覆盖前在同事务将旧档写入 `save_snapshots`（每槽位滚动保留最近 5 份）。

@@ -4,7 +4,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 1,
     "baseIntervalMs": 2050,
-    "xpReward": 21,
+    "xpReward": 84,
     "goldCost": 0,
     "inputs": [
       {
@@ -20,7 +20,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 4,
     "baseIntervalMs": 2200,
-    "xpReward": 30,
+    "xpReward": 120,
     "goldCost": 0,
     "inputs": [
       {
@@ -36,7 +36,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 10,
     "baseIntervalMs": 2500,
-    "xpReward": 48,
+    "xpReward": 192,
     "goldCost": 0,
     "inputs": [
       {
@@ -52,7 +52,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 15,
     "baseIntervalMs": 2750,
-    "xpReward": 63,
+    "xpReward": 252,
     "goldCost": 0,
     "inputs": [
       {
@@ -68,7 +68,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 20,
     "baseIntervalMs": 3000,
-    "xpReward": 78,
+    "xpReward": 312,
     "goldCost": 0,
     "inputs": [
       {
@@ -84,7 +84,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 30,
     "baseIntervalMs": 3500,
-    "xpReward": 108,
+    "xpReward": 432,
     "goldCost": 0,
     "inputs": [
       {
@@ -100,7 +100,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 1,
     "baseIntervalMs": 2050,
-    "xpReward": 21,
+    "xpReward": 84,
     "goldCost": 0,
     "inputs": [
       {
@@ -116,7 +116,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 1,
     "baseIntervalMs": 2050,
-    "xpReward": 21,
+    "xpReward": 84,
     "goldCost": 0,
     "inputs": [
       {
@@ -136,7 +136,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 20,
     "baseIntervalMs": 3000,
-    "xpReward": 78,
+    "xpReward": 312,
     "goldCost": 0,
     "inputs": [
       {
@@ -152,7 +152,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 20,
     "baseIntervalMs": 3000,
-    "xpReward": 78,
+    "xpReward": 312,
     "goldCost": 0,
     "inputs": [
       {
@@ -172,7 +172,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 40,
     "baseIntervalMs": 4000,
-    "xpReward": 138,
+    "xpReward": 552,
     "goldCost": 0,
     "inputs": [
       {
@@ -188,7 +188,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 40,
     "baseIntervalMs": 4000,
-    "xpReward": 138,
+    "xpReward": 552,
     "goldCost": 0,
     "inputs": [
       {
@@ -208,7 +208,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 1,
     "baseIntervalMs": 2050,
-    "xpReward": 21,
+    "xpReward": 84,
     "goldCost": 0,
     "inputs": [
       {
@@ -224,7 +224,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 3,
     "baseIntervalMs": 2150,
-    "xpReward": 27,
+    "xpReward": 108,
     "goldCost": 0,
     "inputs": [
       {
@@ -240,7 +240,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 5,
     "baseIntervalMs": 2250,
-    "xpReward": 33,
+    "xpReward": 132,
     "goldCost": 0,
     "inputs": [
       {
@@ -256,7 +256,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 6,
     "baseIntervalMs": 2300,
-    "xpReward": 36,
+    "xpReward": 144,
     "goldCost": 0,
     "inputs": [
       {
@@ -272,7 +272,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 8,
     "baseIntervalMs": 2400,
-    "xpReward": 42,
+    "xpReward": 168,
     "goldCost": 0,
     "inputs": [
       {
@@ -288,7 +288,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 4,
     "baseIntervalMs": 2200,
-    "xpReward": 30,
+    "xpReward": 120,
     "goldCost": 0,
     "inputs": [
       {
@@ -304,7 +304,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 20,
     "baseIntervalMs": 3000,
-    "xpReward": 78,
+    "xpReward": 312,
     "goldCost": 0,
     "inputs": [
       {
@@ -320,7 +320,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 20,
     "baseIntervalMs": 3000,
-    "xpReward": 78,
+    "xpReward": 312,
     "goldCost": 0,
     "inputs": [
       {
@@ -336,7 +336,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 20,
     "baseIntervalMs": 3000,
-    "xpReward": 78,
+    "xpReward": 312,
     "goldCost": 0,
     "inputs": [
       {
@@ -352,7 +352,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 22,
     "baseIntervalMs": 3100,
-    "xpReward": 84,
+    "xpReward": 336,
     "goldCost": 0,
     "inputs": [
       {
@@ -368,7 +368,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 22,
     "baseIntervalMs": 3100,
-    "xpReward": 84,
+    "xpReward": 336,
     "goldCost": 0,
     "inputs": [
       {
@@ -384,7 +384,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 24,
     "baseIntervalMs": 3200,
-    "xpReward": 90,
+    "xpReward": 360,
     "goldCost": 0,
     "inputs": [
       {
@@ -400,7 +400,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 40,
     "baseIntervalMs": 4000,
-    "xpReward": 138,
+    "xpReward": 552,
     "goldCost": 0,
     "inputs": [
       {
@@ -416,7 +416,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 40,
     "baseIntervalMs": 4000,
-    "xpReward": 138,
+    "xpReward": 552,
     "goldCost": 0,
     "inputs": [
       {
@@ -432,7 +432,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 40,
     "baseIntervalMs": 4000,
-    "xpReward": 138,
+    "xpReward": 552,
     "goldCost": 0,
     "inputs": [
       {
@@ -448,7 +448,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 40,
     "baseIntervalMs": 4000,
-    "xpReward": 138,
+    "xpReward": 552,
     "goldCost": 0,
     "inputs": [
       {
@@ -464,7 +464,7 @@
     "skillId": "core:skill:smithing",
     "requiredLevel": 40,
     "baseIntervalMs": 4000,
-    "xpReward": 138,
+    "xpReward": 552,
     "goldCost": 0,
     "inputs": [
       {
@@ -480,7 +480,7 @@
     "skillId": "core:skill:alchemy",
     "requiredLevel": 1,
     "baseIntervalMs": 2050,
-    "xpReward": 21,
+    "xpReward": 84,
     "goldCost": 0,
     "inputs": [
       {
@@ -496,7 +496,7 @@
     "skillId": "core:skill:alchemy",
     "requiredLevel": 5,
     "baseIntervalMs": 2250,
-    "xpReward": 33,
+    "xpReward": 132,
     "goldCost": 0,
     "inputs": [
       {
@@ -512,7 +512,7 @@
     "skillId": "core:skill:alchemy",
     "requiredLevel": 20,
     "baseIntervalMs": 3000,
-    "xpReward": 78,
+    "xpReward": 312,
     "goldCost": 0,
     "inputs": [
       {
@@ -532,7 +532,7 @@
     "skillId": "core:skill:alchemy",
     "requiredLevel": 22,
     "baseIntervalMs": 3100,
-    "xpReward": 84,
+    "xpReward": 336,
     "goldCost": 0,
     "inputs": [
       {
@@ -552,7 +552,7 @@
     "skillId": "core:skill:alchemy",
     "requiredLevel": 32,
     "baseIntervalMs": 3600,
-    "xpReward": 114,
+    "xpReward": 456,
     "goldCost": 0,
     "inputs": [
       {
@@ -572,7 +572,7 @@
     "skillId": "core:skill:alchemy",
     "requiredLevel": 35,
     "baseIntervalMs": 3750,
-    "xpReward": 123,
+    "xpReward": 492,
     "goldCost": 0,
     "inputs": [
       {
@@ -592,7 +592,7 @@
     "skillId": "core:skill:alchemy",
     "requiredLevel": 8,
     "baseIntervalMs": 2400,
-    "xpReward": 42,
+    "xpReward": 168,
     "goldCost": 0,
     "inputs": [
       {
@@ -612,7 +612,7 @@
     "skillId": "core:skill:alchemy",
     "requiredLevel": 26,
     "baseIntervalMs": 3300,
-    "xpReward": 96,
+    "xpReward": 384,
     "goldCost": 0,
     "inputs": [
       {
@@ -632,7 +632,7 @@
     "skillId": "core:skill:alchemy",
     "requiredLevel": 14,
     "baseIntervalMs": 2700,
-    "xpReward": 60,
+    "xpReward": 240,
     "goldCost": 0,
     "inputs": [
       {
@@ -652,7 +652,7 @@
     "skillId": "core:skill:alchemy",
     "requiredLevel": 16,
     "baseIntervalMs": 2800,
-    "xpReward": 66,
+    "xpReward": 264,
     "goldCost": 0,
     "inputs": [
       {
@@ -668,7 +668,7 @@
     "skillId": "core:skill:alchemy",
     "requiredLevel": 30,
     "baseIntervalMs": 3500,
-    "xpReward": 108,
+    "xpReward": 432,
     "goldCost": 0,
     "inputs": [
       {
@@ -688,7 +688,7 @@
     "skillId": "core:skill:alchemy",
     "requiredLevel": 40,
     "baseIntervalMs": 4200,
-    "xpReward": 180,
+    "xpReward": 720,
     "inputs": [
       {
         "itemId": "core:item:lotus_essence",

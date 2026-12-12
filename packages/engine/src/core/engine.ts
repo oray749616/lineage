@@ -257,7 +257,7 @@ export class GameEngine {
         if (levelForXp(state.skills[recipe.skillId]) < recipe.requiredLevel) return fail('LEVEL_REQUIRED');
         if (!hasAllInputs(state, recipe.inputs)) return fail('OUT_OF_MATERIALS');
         if (state.gold < recipe.goldCost) return fail('INSUFFICIENT_GOLD');
-        if (!Number.isFinite(state.skills[recipe.skillId] + recipe.xpReward)
+        if (!Number.isSafeInteger(state.skills[recipe.skillId] + recipe.xpReward)
           || !canAddItems(state, [{ itemId: recipe.outputItemId, qty: recipe.outputQty }], recipe.inputs.length, recipe.inputs)) {
           return fail('CAPACITY_LIMIT');
         }

@@ -26,7 +26,7 @@ export function tickGathering(
   while (activity.progressMs >= interval) {
     const chance = modifiers.computeStat('doubleDropChance', 0, { min: 0, max: 1 });
     const quantity = rng.rollChance(chance) ? action.outputQty * 2 : action.outputQty;
-    if (!Number.isSafeInteger(quantity) || !Number.isFinite(state.skills[action.skillId] + action.xpReward)
+    if (!Number.isSafeInteger(quantity) || !Number.isSafeInteger(state.skills[action.skillId] + action.xpReward)
       || !canAddItems(state, [{ itemId: action.outputItemId, qty: quantity }])) {
       state.activeActivity = null;
       emit({ type: 'ACTION_STOPPED', reason: 'CAPACITY_LIMIT' });

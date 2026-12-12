@@ -4,7 +4,7 @@ import { CURRENT_SCHEMA_VERSION } from '../contracts';
 import type { EngineState, SaveEnvelope, SaveMetadata } from '../contracts';
 import { GameEngine } from '../core/engine';
 import { autoLearnForSlot } from '../core/xp';
-import { CounterSchema, V1EngineStateSchema, parseEngineState } from './schema';
+import { CounterSchema, V1EngineStateSchema, V2ToV3EngineStateSchema, parseEngineState } from './schema';
 
 const MetadataSchema = z.object({
   schemaVersion: CounterSchema.min(1),
@@ -21,7 +21,10 @@ const MetadataSchema = z.object({
 
 /** 存档版本迁移函数表：按 schemaVersion 逐级向上迁移至 CURRENT_SCHEMA_VERSION。 */
 type MigrationFn = (payload: unknown, registry: GameDataRegistry) => unknown;
-const migrations: Partial<Record<number, MigrationFn>> = { 1: migrateV1ToV2 };
+const migrations: Partial<Record<number, MigrationFn>> = {
+  1: migrateV1ToV2,
+  2: (payload) => V2ToV3EngineStateSchema.parse(payload),
+};
 
 /**
  * v1 → v2 存档迁移：
@@ -52,7 +55,6 @@ function migrateV1ToV2(payload: unknown, registry: GameDataRegistry): EngineStat
     learnedSkills: {} as Record<string, number>, skillBar: [] as string[], disabledSkills: [] as string[],
     activeToggles: [] as string[], claimedCertifications: {},
   };
-  autoLearnForSlot(mainSlot, 0, registry);
   const potion = combat.autoEatFoodId === null ? undefined : registry.items.get(combat.autoEatFoodId);
   const activity = v1.activeActivity;
   const monster = activity?.kind === 'combat' ? registry.monsters.get(activity.monsterId) : undefined;
@@ -160,5 +162,7 @@ export function deserializeSave(input: unknown, registry: GameDataRegistry): Gam
     payload = migrate(payload, registry);
   }
   const state: EngineState = parseEngineState(payload);
+  // v1 没有已学技能记录，需在换算经验后按原等级补齐。
+  if (envelope.schemaVersion === 1) autoLearnForSlot(state.classSlots[0]!, 0, registry);
   return GameEngine.fromState(state, registry);
 }
