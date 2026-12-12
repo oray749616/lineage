@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+@import "./assets/fonts/fonts.css";
+
+@theme {
+  --font-sans: "Outfit", "Noto Sans SC", system-ui, sans-serif;
+}
+
+body {
+  @apply min-h-dvh bg-background font-sans text-foreground tabular-nums antialiased;
+}

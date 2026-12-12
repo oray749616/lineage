@@ -2,9 +2,11 @@ import { builtinModules } from 'node:module';
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
-const uiDependencies = ['react', 'react-dom', 'pixi.js', 'zustand', 'i18next'];
+const uiDependencies = ['react', 'react-dom', 'pixi.js', 'zustand', 'i18next', 'react-i18next', '@heroui/react', '@heroui/styles', '@phosphor-icons/react'];
 const subpaths = (dependencies) => dependencies.map((name) => `${name}/*`);
 const nodeDependencies = builtinModules.filter((name) => !name.startsWith('node:'));
+
+const privateGameImports = ['@lineage/engine/*', '@lineage/game-data/*', '**/engine/src/**', '**/game-data/src/**', '**/game-data/packs/**', '**/game-data/schemas/**'];
 
 export default [
   { ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**', '.agents/**'] },
@@ -41,7 +43,17 @@ export default [
     files: ['apps/web/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': ['error', {
-        patterns: ['@lineage/engine/*', '@lineage/game-data/*', '**/engine/src/**', '**/game-data/src/**'],
+        patterns: privateGameImports,
+      }],
+    },
+  },
+  {
+    files: ['apps/web/src/{components,pages,store}/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-properties': ['error', { property: 'exportState', message: 'Render read-only projections, not EngineState.' }],
+      'no-restricted-imports': ['error', {
+        patterns: privateGameImports,
+        paths: [{ name: '@lineage/engine', importNames: ['GameEngine', 'serializeSave', 'deserializeSave', 'computeChecksum'] }],
       }],
     },
   },
