@@ -171,3 +171,20 @@ test('attack meters advance through a skill change and restart independently on 
   }
   expect(h.command({ type: 'STOP_ACTION' }).attackBeats).toEqual({ player: null, monster: null });
 });
+
+test('flushes tick events before a command without shifting the next snapshot deadline', () => {
+  const h = setup();
+  h.create();
+  h.command({ type: 'START_GATHERING', actionId: 'core:action:mine_copper_ore' });
+  h.advance(50);
+  h.send({ type: 'REQUEST_SAVE', reason: 'manual', nowMs: 50 });
+  h.send({ type: 'LOAD_SAVE', requestId: 'load', nowMs: 50, envelope: h.of('SAVE_SNAPSHOT').at(-1)!.envelope });
+  h.advance(2500);
+  h.advance(50);
+  const sold = h.command({ type: 'SELL_ITEM', itemId: 'core:item:copper_ore', quantity: 1 });
+  expect(sold.result.events[0]?.type).toBe('ITEM_REMOVED');
+  expect(h.messages.at(-2)).toMatchObject({ type: 'TICK_UPDATE', ui: { tick: 26 } });
+  expect(h.of('TICK_UPDATE').at(-1)!.events[0]?.type).toBe('ITEM_ADDED');
+  h.advance(50);
+  expect(h.messages.at(-1)).toMatchObject({ type: 'TICK_UPDATE', events: [] });
+});

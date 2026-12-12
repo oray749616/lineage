@@ -188,6 +188,7 @@ export class EngineWorkerHost {
         case 'SYNC_CLOCK': this.advance(s, req.nowMs); break;
         case 'DISPATCH': {
           this.advance(s, this.options.now()); // Don't apply a new activity to time elapsed before the command.
+          if (s.pending.length) this.publishTick(s, s.lastPush);
           const result = s.engine.dispatch(req.command);
           s.markEvents(result.events);
           if (result.ok && preferenceCommands.has(req.command.type)) s.characterDirty = true;
