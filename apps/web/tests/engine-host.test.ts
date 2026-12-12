@@ -188,3 +188,14 @@ test('flushes tick events before a command without shifting the next snapshot de
   h.advance(50);
   expect(h.messages.at(-1)).toMatchObject({ type: 'TICK_UPDATE', events: [] });
 });
+
+test('a backup must pass the same validation and saves above the damaged revision even with no elapsed time', () => {
+  const h = setup();
+  h.create();
+  const envelope = h.of('SAVE_SNAPSHOT')[0]!.envelope;
+  const load = { type: 'LOAD_SAVE', requestId: 'backup', nowMs: 0, restoreRevision: 7 } as const;
+  h.send({ ...load, envelope: { ...envelope, checksum: 'fnv1a64:1234567812345678' } });
+  expect(h.messages.at(-1)).toMatchObject({ type: 'SESSION_ERROR', code: 'SAVE_INVALID' });
+  h.send({ ...load, envelope });
+  expect(h.messages.at(-1)).toMatchObject({ type: 'SAVE_SNAPSHOT', envelope: { revision: 8, payload: envelope.payload } });
+});

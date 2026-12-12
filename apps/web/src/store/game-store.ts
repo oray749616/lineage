@@ -4,15 +4,16 @@ import { useShallow } from 'zustand/react/shallow';
 import type { CharacterSnapshot, GameEvent, InventorySnapshot, OfflineSummary, QuestSnapshot, UiSnapshot } from '@lineage/engine';
 import { OFFLINE_SUMMARY_THRESHOLD_MS, type AttackBeats, type WorkerSnapshotBundle, type WorkerMessage } from '../worker/protocol';
 
-export type AppPhase = 'booting' | 'character_creation' | 'playing' | 'fast_forwarding' | 'corrupted_save';
+export type AppPhase = 'booting' | 'character_creation' | 'playing' | 'fast_forwarding' | 'corrupted_save' | 'storage_error' | 'session_error' | 'save_conflict';
 export type NavSectionId = 'overview' | 'combat' | 'character' | 'inventory' | 'gathering' | 'crafting' | 'shop' | 'quests' | 'settings';
 export interface GameStoreState {
   phase: AppPhase; activeNav: NavSectionId; characterName: string; revision: number; lastSavedAt: number | null; isSaving: boolean;
   attackBeats: AttackBeats; ui: UiSnapshot | null; inventory: InventorySnapshot | null; character: CharacterSnapshot | null; quests: QuestSnapshot | null;
   offlineProgress: { fraction: number; requestedMs: number; simulatedMs: number }; offlineSummary: OfflineSummary | null;
+  saveFailed: boolean; backupDates: readonly number[];
   loadError: string | null; recentEvents: readonly GameEvent[];
 }
-const initial = (): GameStoreState => ({ phase: 'booting', activeNav: 'overview', characterName: '', revision: 0, lastSavedAt: null, isSaving: false, attackBeats: { player: null, monster: null }, ui: null, inventory: null, character: null, quests: null, offlineProgress: { fraction: 0, requestedMs: 0, simulatedMs: 0 }, offlineSummary: null, loadError: null, recentEvents: [] });
+const initial = (): GameStoreState => ({ phase: 'booting', activeNav: 'overview', characterName: '', revision: 0, lastSavedAt: null, isSaving: false, attackBeats: { player: null, monster: null }, ui: null, inventory: null, character: null, quests: null, offlineProgress: { fraction: 0, requestedMs: 0, simulatedMs: 0 }, offlineSummary: null, saveFailed: false, backupDates: [], loadError: null, recentEvents: [] });
 const store = createStore<GameStoreState>()(initial);
 export const useGameStore = <T,>(selector: (s: GameStoreState) => T) => useStore(store, selector);
 export const useGameStoreShallow = <T,>(selector: (s: GameStoreState) => T) => useStore(store, useShallow(selector));

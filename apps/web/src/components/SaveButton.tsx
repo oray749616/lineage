@@ -1,7 +1,7 @@
 import { Button } from '@heroui/react';
 import { useGameLocale } from '../i18n';
 import { gameRuntime } from '../runtime/game-runtime';
-import { gameStoreActions, useGameStore } from '../store/game-store';
+import { useGameStore } from '../store/game-store';
 
 export function SaveButton() {
   const saving = useGameStore((s) => s.isSaving);
@@ -10,11 +10,9 @@ export function SaveButton() {
     <Button
       size="sm"
       isDisabled={saving}
-      onPress={() => {
-        void gameRuntime.saveNow().catch((error: unknown) => {
-          gameStoreActions.patch({ loadError: error instanceof Error ? error.message : 'saveFailed' });
-        });
-      }}
+      onPress={() => void gameRuntime.saveNow().catch(() => {
+        // The runtime keeps the retry notice visible until a write commits.
+      })}
     >
       {t(saving ? 'saving' : 'save')}
     </Button>

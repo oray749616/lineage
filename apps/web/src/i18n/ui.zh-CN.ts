@@ -114,7 +114,7 @@ export const ui = {
   'statEffect.men': '提高魔力上限、魔力自然恢复速度和魔法防御，降低受到睡眠、束缚等负面状态的几率。',
 
   // 存档与设置
-  saveSubtitle: '管理当前设备上的单槽位自动存档。',
+  saveSubtitle: '进度保存在此浏览器的 IndexedDB 中，保留最近 5 份备份。',
   slotOne: '本机槽位 01',
   saveMode: '单槽位自动保存（每 30 秒及切后台触发）',
   save: '立即保存',
@@ -124,7 +124,15 @@ export const ui = {
   version: '游戏版本',
   lastSaved: '上次保存',
   neverSaved: '尚未保存',
-  laterStorage: '多槽位 IndexedDB 存储、本地滚动备份与 Base64+Gzip 存档码导出/导入将在 M2 Step 3 接入。',
+  saveRetry: '进度尚未保存。请检查本机可用空间和存储权限后重试。',
+  save_conflict: '存档已在其他页面打开或更新',
+  save_conflictHint: '已停止写入以保护存档。请关闭其他游戏标签页，再重新载入最新进度。',
+  session_error: '游戏运行中断',
+  session_errorHint: '请重新载入最近一次成功保存的进度。',
+  storage_error: '无法访问本地存储',
+  storage_errorHint: '请检查浏览器存储权限和可用空间后重试。',
+  retryLoad: '重新载入',
+  restoreBackup: '恢复 {{time}} 的备份',
   dangerZone: '重置存档',
   resetNote: '删除当前槽位并返回建角界面，此操作无法撤销。',
   reset: '清除存档并重新建角',
@@ -248,5 +256,5 @@ export const ui = {
   LEVEL_REQUIRED: '等级未达到要求',
   INSUFFICIENT_GOLD: '金币不足',
   corrupt: '无法读取本地存档',
-  preserved: '为防止误覆盖，原始存档数据已被完整保留。请确认原因后再决定是否清空重开。',
+  preserved: '已保留原始存档。恢复备份会从所选时间继续游戏，并将当前存档移入备份。',
 };

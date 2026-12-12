@@ -10,7 +10,7 @@ export type AttackBeats = Readonly<Record<CombatSide, AttackBeat | null>>;
 export interface WorkerSnapshotBundle { ui: UiSnapshot; attackBeats: AttackBeats; inventory?: InventorySnapshot; character?: CharacterSnapshot; quests?: QuestSnapshot }
 export type WorkerRequest =
   | { type: 'NEW_GAME'; requestId: string; characterName: string; raceId: string; starterJobId: string; seed?: number; nowMs: number }
-  | { type: 'LOAD_SAVE'; requestId: string; envelope: SaveEnvelope; nowMs: number; maxOfflineMs?: number }
+  | { type: 'LOAD_SAVE'; requestId: string; envelope: SaveEnvelope; nowMs: number; maxOfflineMs?: number; restoreRevision?: number }
   | { type: 'SIMULATE_OFFLINE'; requestId: string; durationMs: number; nowMs: number; maxOfflineMs?: number }
   | { type: 'DISPATCH'; requestId: string; command: GameCommand }
   | { type: 'REQUEST_SAVE'; requestId?: string; nowMs: number; reason: SaveReason }

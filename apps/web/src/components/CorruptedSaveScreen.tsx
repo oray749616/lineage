@@ -71,7 +71,9 @@ export function ResetSlotButton() {
 
 export function CorruptedSaveScreen() {
   const { t } = useGameLocale();
-  const error = useGameStore((s) => s.loadError);
+  const phase = useGameStore((s) => s.phase);
+  const backupDates = useGameStore((s) => s.backupDates);
+  const corrupted = phase === 'corrupted_save';
 
   return (
     <main className="grid min-h-dvh place-items-center p-4">
@@ -79,18 +81,20 @@ export function CorruptedSaveScreen() {
         <span className="grid size-12 place-items-center rounded-2xl bg-danger-soft text-danger">
           <FileXIcon aria-hidden size={26} weight="duotone" />
         </span>
-        <div>
-          <h1 className="text-xl font-bold">{t('corrupt')}</h1>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted">{t('preserved')}</p>
-        </div>
-        <p
-          role="alert"
-          className="max-h-40 overflow-auto rounded-2xl border border-separator bg-surface-secondary p-3 font-mono text-xs text-foreground wrap-anywhere"
-        >
-          {error ? t(error, { defaultValue: error }) : t('SAVE_INVALID')}
+        <h1 className="text-xl font-bold">{t(corrupted ? 'corrupt' : phase)}</h1>
+        <p role="alert" className="text-sm leading-relaxed text-muted">
+          {t(corrupted ? 'preserved' : `${phase}Hint`)}
         </p>
-        <div className="pt-1">
-          <ResetSlotButton />
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" variant="secondary" onPress={() => window.location.reload()}>
+            {t('retryLoad')}
+          </Button>
+          {corrupted && backupDates.map((time, index) => Number.isSafeInteger(time) && (
+            <Button key={index} size="sm" onPress={() => gameRuntime.restoreBackup(index)}>
+              {t('restoreBackup', { time: new Date(time).toLocaleString('zh-CN') })}
+            </Button>
+          ))}
+          {corrupted && <ResetSlotButton />}
         </div>
       </section>
     </main>

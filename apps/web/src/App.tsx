@@ -1,4 +1,5 @@
 import { Alert, CloseButton } from '@heroui/react';
+import { SaveButton } from './components/SaveButton';
 import { AppShell } from './components/AppShell';
 import { CharacterCreation } from './components/CharacterCreation';
 import { CorruptedSaveScreen } from './components/CorruptedSaveScreen';
@@ -10,16 +11,20 @@ import { gameStoreActions, useGameStore } from './store/game-store';
 function SessionNotice() {
   const { t } = useGameLocale();
   const error = useGameStore((s) => s.loadError);
-  if (!error) return null;
+  const saveFailed = useGameStore((s) => s.saveFailed);
+  const message = saveFailed ? t('saveRetry') : error && t(error, { defaultValue: error });
+  if (!message) return null;
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-20 z-40 flex justify-center px-4">
       <Alert role="alert" status="warning" className="pointer-events-auto max-w-lg">
         <Alert.Indicator />
         <Alert.Content>
-          <Alert.Description>{t(error, { defaultValue: error })}</Alert.Description>
+          <Alert.Description>{message}</Alert.Description>
         </Alert.Content>
-        <CloseButton aria-label={t('close')} onPress={() => gameStoreActions.patch({ loadError: null })} />
+        {saveFailed ? <SaveButton /> : (
+          <CloseButton aria-label={t('close')} onPress={() => gameStoreActions.patch({ loadError: null })} />
+        )}
       </Alert>
     </div>
   );
@@ -36,7 +41,7 @@ export function App() {
         <AppShell />
       ) : phase === 'character_creation' ? (
         <CharacterCreation />
-      ) : phase === 'corrupted_save' ? (
+      ) : phase !== 'fast_forwarding' && phase !== 'booting' ? (
         <CorruptedSaveScreen />
       ) : phase === 'fast_forwarding' ? (
         <OfflineProgressOverlay />

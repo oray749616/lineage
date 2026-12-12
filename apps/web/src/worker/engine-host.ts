@@ -150,15 +150,21 @@ export class EngineWorkerHost {
     let offlineSummary: OfflineSummary | null = null;
     let envelope: SaveEnvelope | undefined;
     if (req.type === 'LOAD_SAVE') {
-      const engine = deserializeSave(req.envelope, registry);
+      let engine: GameEngine;
+      try {
+        engine = deserializeSave(req.envelope, registry);
+      } catch (error) {
+        postMessage({ type: 'SESSION_ERROR', requestId: req.requestId, code: 'SAVE_INVALID', message: String(error) });
+        return;
+      }
       const clock = Math.max(time, req.envelope.updatedAt);
-      s = new Session(engine, req.envelope.summary.characterName.trim(), req.envelope.revision, clock);
+      s = new Session(engine, req.envelope.summary.characterName.trim(), req.restoreRevision ?? req.envelope.revision, clock);
       const dt = clock - req.envelope.updatedAt;
       if (dt > 0) {
         const summary = this.forward(s, dt, req.maxOfflineMs);
         if (dt >= OFFLINE_SUMMARY_THRESHOLD_MS) offlineSummary = summary;
-        envelope = s.save();
       }
+      if (dt > 0 || req.restoreRevision !== undefined) envelope = s.save();
     } else {
       const name = req.characterName.trim();
       if (!name || name.length > 24) {
@@ -210,7 +216,7 @@ export class EngineWorkerHost {
       }
     } catch (error) {
       this.session = null;
-      postMessage({ type: 'SESSION_ERROR', requestId, code: req.type === 'LOAD_SAVE' ? 'SAVE_INVALID' : 'SESSION_FAILED', message: error instanceof Error ? error.message : String(error) });
+      postMessage({ type: 'SESSION_ERROR', requestId, code: 'SESSION_FAILED', message: error instanceof Error ? error.message : String(error) });
     }
   }
 }

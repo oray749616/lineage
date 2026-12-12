@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, Switch } from '@heroui/react';
+import { Switch } from '@heroui/react';
 import { ResetSlotButton } from '../components/CorruptedSaveScreen';
 import { SaveButton } from '../components/SaveButton';
 import { ActionRow, PageHeading } from '../components/PageLayout';
@@ -44,12 +44,6 @@ export function SettingsPage() {
           <ResetSlotButton />
         </ActionRow>
       </ul>
-      <Alert>
-        <Alert.Indicator />
-        <Alert.Content>
-          <Alert.Description>{t('laterStorage')}</Alert.Description>
-        </Alert.Content>
-      </Alert>
     </section>
   );
 }

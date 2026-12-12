@@ -44,6 +44,7 @@ export function CharacterCreation() {
         starterJobId: activeJob.id,
       });
     } catch (err) {
+      if (gameStoreActions.read().phase !== 'character_creation') return;
       gameStoreActions.patch({
         loadError: err instanceof Error ? err.message : t('creationFailed'),
       });
