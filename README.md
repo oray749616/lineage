@@ -24,6 +24,7 @@ bun run verify
 ```text
 lineage/
 ├── AGENTS.md                 # 工程边界、AI 协作约定与验收规范
+├── apps/web/                 # React 客户端、Worker 宿主与 IndexedDB 存档
 ├── docs/
 │   ├── architecture.md       # 架构设计、技术选型与数据配置规范
 │   └── roadmap.md            # 分阶段开发路线图
@@ -43,7 +44,8 @@ lineage/
         │   ├── core/         # GameEngine 主循环、确定性 PRNG 与经验等级曲线
         │   ├── modifiers/    # 脏标记缓存的统一修饰符汇总管线
         │   ├── persistence/  # 共享状态 Schema、规范化校验和与存档编解码
-        │   ├── systems/      # 背包、采集、制造与战斗子系统
+        │   ├── projections/  # 只读 UI、背包、角色与任务快照
+        │   ├── systems/      # 战斗、职业、装备、商店、任务与生产规则
         │   └── index.ts      # 引擎公开导出入口
         └── tests/            # 独立测试夹具与回归/24h 离线一致性测试
 ```

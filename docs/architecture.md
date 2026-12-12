@@ -39,8 +39,8 @@ flowchart TD
         DB["PostgreSQL\n(users / save_slots / save_snapshots)"]
     end
 
-    UI -- "GameCommand" --> Engine
-    Engine -- "节流 UiSnapshot + 按需 InventorySnapshot" --> UI
+    UI -- "GameCommand / 只读操作预览" --> Engine
+    Engine -- "节流 UI 增量 + 按需只读投影" --> UI
     Engine -- "结构化 GameEvent[]" --> BattleView
     Engine -- "事件/ID" --> I18n
     I18n --> UI
@@ -65,7 +65,7 @@ flowchart TD
 | **UI 状态桥接（M2）** | `Zustand`（严格原子 selector） | 避免 Context 整树重渲染，与 `UiSnapshot` / `InventorySnapshot` 投影天然契合 |
 | **战斗视口渲染（M2）** | `PixiJS v8`（或原生 `Canvas 2D`） | 原生类封装隔离 React 生命周期，仅做挥砍、闪白、飘字与粒子表现 |
 | **静态配置校验** | `Zod` | 开发与测试期验证全部实体结构、外键引用、食物字段与未实现特性拦截 |
-| **本地持久化（M2）** | `IndexedDB`（`idb` / `Dexie`） | 突破 `localStorage` 5MB 限制，异步写入不阻塞主线程，支持多槽位滚动备份 |
+| **本地持久化（M2）** | 原生 `IndexedDB` + Web Locks | 按槽位原子更新，拒绝旧会话写入并保留最近 5 份备份 |
 | **国际化（M2）** | `i18next` + `react-i18next` | 支撑中文优先、后期零重构扩展英文与参数化修饰符文案 |
 | **未来跨端外壳** | `Tauri v2`（Steam）/ `Capacitor`（iOS/Android） | 直接复用纯静态 Web 产物，仅替换存储与平台适配器 |
 
@@ -90,9 +90,15 @@ flowchart TD
    - 默认离线时长上限 `MAX_OFFLINE_MS = 24h`（864,000 Tick）。快进复用完全相同的 `stepOneTick` 逻辑，在线汇总为 `OfflineSummary` 而不缓存数十万条原始事件对象。24h 回归覆盖采集和含技能、状态、补给、任务的连续战斗。
 3. **可序列化确定性 PRNG**：
    - 内置纯 ES2023 `xoshiro128**`（经 `SplitMix32` 播种），4 个 `uint32` 状态完整写入存档，确保同种子下在线与离线状态逐字段一致且任何线上 Bug 可精准复现。
-4. **CQRS 与按需库存投影**：
+4. **CQRS 与按需投影**
    - 写操作统一经 `engine.dispatch(GameCommand)`，返回即时的 `CommandResult`（含 `events`）。
-   - 读操作分为高频轻量的 `UiSnapshot`（含 `bankVersion`）、按版本号变化拉取的只读冻结 `InventorySnapshot`（`bank` + `equipment`）以及只读冻结 `QuestSnapshot`（`active` + `completed`），避免每帧拷贝整个仓库且无需暴露 `exportState()`。
+   - 采集、制造、穿脱装备、技能研习、晋升、购买、接取及交付任务共享操作预检。界面按当前列表批量请求 `PREVIEW_ACTIONS`，引擎通过 `getActionAvailability` 返回可用性和缺少的条件。预览不改变时间、状态或随机数，执行命令时重新校验。
+   - 引擎的 `getUiSnapshot()` 始终返回完整投影。Worker 在会话初始化时发送全量数据，后续只在变化时附带六维、衍生属性和生活技能。Zustand 合并增量后向页面提供完整视图。
+   - `InventorySnapshot` 按 `bankVersion` 更新，包含装备、库存、当前可用的灵魂弹及生命药水候选。角色与任务配置分别通过只读的 `CharacterSnapshot`、`QuestSnapshot` 同步。
+   - Worker 收到命令后先推进已流逝时间，发送缓冲中的 Tick 事件和命令前快照，再发送命令结果。提前发送事件不改变下一次定时推送的时间。
+5. **模块分工与缓存**
+   - `core/engine.ts` 持有唯一动态状态，负责时间推进与命令分发。职业、技能、装备与商店各自维护校验和结算。战斗循环、属性、选招、技能效果、补给、击杀奖励位于 `systems/combat/`。读档引用校验和只读投影分别位于 `persistence/validation.ts` 和 `projections/snapshots.ts`。
+   - 怪物基础属性按静态定义复用，遭遇中的状态 ID 或层数变化时重算。活跃任务按目标类型及目标实体建立索引，接取、放弃或交付后重建。缓存不写入存档。
 
 ### 4.2 数据驱动配置与统一修饰符管线
 
@@ -101,7 +107,7 @@ flowchart TD
    - 动态存档只保存实体 ID、进度与续跑状态；平衡性数值调整无需迁移老存档。
 2. **三段式命名与声明式目录**：
    - 统一采用 `namespace:type:slug`（如 `core:item:...`、`core:monster:...`、`core:job:...`），按领域拆分为独立 JSON 文件，文案分离至 `locales/zh-CN.json`。
-   - v2 定义种族及转职树、分级技能、生活动作、状态、套装、副职认证、商店与任务。Step 2 已接入模拟；正式 `core` 内容仍留待 Step 3。
+   - 正式 `core` 数据包含种族及转职树、分级技能、生活动作、状态、套装、副职认证、商店与任务。
    - 后期实体数量上百后，可引入 `CSV / 表格 -> JSON` 单向同步脚本调优平坦数值曲线，嵌套结构继续在 JSON 中维护。
 3. **统一 `ModifierPipeline`（脏标记 + 固定槽位顺序）**：
    - 所有跨系统加成汇总为统一公式：
@@ -138,7 +144,8 @@ sequenceDiagram
 
 ```json
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
+  "contentVersion": "0.3.0",
   "gameVersion": "0.1.0",
   "revision": 42,
   "updatedAt": 1765267396000,
@@ -156,6 +163,10 @@ sequenceDiagram
 
 - **v1 → v2 迁移**：先验证原档校验和，再从注册表恢复当前职业的种族与转职历史。旧伐木 XP 转为采矿 XP；主职 XP 取旧当前职业 XP 与战斗 XP 的较高值，其他独立职业 XP 不作为副职继承。若当前职业等必要 ID 无法解析，拒绝读档，不静默替换。
 - **v2 → v3 经验换算**：旧版的 0.25 经验对应新版的 1 点。击杀、任务、生活技能奖励与累计升级门槛均为原值的 4 倍，阵亡扣除也保留原来的取整顺序。读档时一次性换算所有职业槽位和生活技能的经验。正式数据可精确换算，自定义旧档若有不足一个新经验点的余数则向下取整，超出安全整数范围则拒绝载入。
+- **v3 → v4 迁移任务进度**时，每个任务目标都需要在本任务内唯一的 `namespace:objective:slug` ID。已发布目标的 `legacyIndex` 固定为 v2/v3 发布时的下标，重排数据时随目标一起移动。旧档按该下标转换为 ID 与进度的映射，映射不完整则拒绝载入。界面仍按当前目标顺序读取 `QuestSnapshot.progress` 数组。
+- **存档结构迁移**由 `schemaVersion` 驱动，`gameVersion` 记录客户端发行版本，`contentVersion` 取自当前数据包的 `manifest.version`。版本不同的兼容数据包可直接读档，目标数量下调会钳制进度，持有型目标按实际库存重算。改删既有 ID 或变更目标语义仍需显式迁移。
+- 首次读取尚无 IndexedDB 记录的槽位时，**本地存储适配器**导入 `lineage:save:v2:<slotId>`。原始数据保留到用户确认清档。Worker 校验后才能进入游戏。Web Locks 可用时每个槽位只允许一个页面持锁。每次保存或删除都在同一 IndexedDB 事务中检查角色代次与已提交的修订号，冲突时停止写入。重建角色会使用新代次。
+- **写入失败时**保留内存进度并提示重试。存储不可用、会话错误及并发冲突提供重新载入入口。读档校验失败时可选择最近 5 份备份之一，恢复也须校验并生成更高修订号。确认清档将删除当前角色和本地备份。
 - **共享 Schema 与规范化校验和**：`GameEngine.fromState`、`serializeSave`、`deserializeSave` 共用 `EngineStateSchema`；校验和基于递归键排序后的规范化 JSON（FNV-1a 64-bit），不受 Go/Postgres `JSONB` 键序重排影响。
 - **原子容量安全**：制造、采集、击杀奖励、穿脱装备、购买和任务交付均先验证安全整数容量；超限返回或停止于 `CAPACITY_LIMIT`，不扣原料/款项、不发部分奖励，且仍可存档。
 - **云端乐观锁与快照（M3）**：`PUT /api/v1/saves/{slotId}` 携带 `expectedRevision`，冲突返回 `409 Conflict` 与云端 `summary` 弹窗二选一；每次覆盖前在同事务将旧档写入 `save_snapshots`（每槽位滚动保留最近 5 份）。
