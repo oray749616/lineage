@@ -9,7 +9,7 @@
 | **玩法与数值规模** | 单主线挂机动作 + 少量后台并行系统，常规 RPG 数值范围 | 使用 JS `number`（关键计数/时间以安全整数防漂移），无需大数库 |
 | **离线收益结算** | 同源引擎确定性固定步长快进（默认上限 24h） | 引擎完全无头（纯 ES2023）、无 DOM 依赖，可运行于 Web Worker |
 | **内容扩展与 Mod** | 数据驱动 + 统一修饰符管线，预留 DLC 命名空间，暂不做开放 Mod 沙箱 | `namespace:type:slug` 命名体系 + Zod 校验 + 脏标记缓存的属性汇总管线 |
-| **视觉呈现** | DOM 仪表盘为主 + 战斗页内嵌轻量 PixiJS / Canvas 2D 视口 | 战斗视口纯事件驱动、单向消费，绝不持有真实战斗状态 |
+| **场景与交互（规划）** | 常驻俯视场景 + React HUD 与独立窗口 | 主线用 DOM/CSS 验证玩法，美术分支复用相同的交互逻辑与只读数据 |
 | **云存档与冲突处理** | 乐观锁 + 本地/云端摘要对比弹窗 + Schema 迁移 + 完整性校验和 | 统一存档信封 + `revision` 乐观锁 + 云端每槽位滚动保留历史快照 |
 | **多语言（i18n）** | 底层预留，引擎仅输出结构化事件与 ID/Key，先写中文 | 引擎内零硬编码文案，文案集中在独立语言包 |
 | **运行时与研发模式** | Bun 工作区 + 全栈 Vibe Coding + 后端视角审阅代码 | 选零魔法、LLM 准确率高、易审阅的主流栈，靠契约与自动化测试门禁兜底 |
@@ -21,8 +21,9 @@
 ```mermaid
 flowchart TD
     subgraph Client["前端 SPA (Vite + React 19 + TypeScript)"]
-        UI["DOM 仪表盘 UI\n(React 19 + Tailwind + HeroUI v3 + Zustand)"]
-        BattleView["战斗渲染视口\n(packages/battle-renderer: PixiJS v8 / Canvas 2D)\n仅单向消费 CombatEvent"]
+        UI["React + Zustand\n场景交互、HUD 与独立窗口（M2.5 起）"]
+        Scene["场景绘制（规划）\n主线 DOM / CSS 或 V1 像素场景"]
+        BattleView["战斗动效（V1）\npackages/battle-renderer"]
         I18n["i18n 渲染层\n(i18next + 语言包)"]
 
         subgraph Worker["Web Worker（防后台降频 + 离线快进不卡 UI）"]
@@ -41,7 +42,8 @@ flowchart TD
 
     UI -- "GameCommand / 只读操作预览" --> Engine
     Engine -- "节流 UI 增量 + 按需只读投影" --> UI
-    Engine -- "结构化 GameEvent[]" --> BattleView
+    UI -- "只读场景数据" --> Scene
+    Engine -- "GameEvent[] 中的 CombatEvent" --> BattleView
     Engine -- "事件/ID" --> I18n
     I18n --> UI
     Engine <--> ModSys
@@ -63,7 +65,7 @@ flowchart TD
 | **前端构建与 UI（M2）** | `Vite` + `React 19` + `Tailwind CSS` + `HeroUI v3` | 纯静态产物兼容 Web / Tauri / Capacitor；AI 代码生成一次通过率最高 |
 | **复杂列表与交互（M2）** | `@tanstack/react-virtual` + `@dnd-kit` + `@phosphor-icons/react` | 支撑数百格仓库虚拟滚动、拖拽整理与统一图标体系 |
 | **UI 状态桥接（M2）** | `Zustand`（严格原子 selector） | 避免 Context 整树重渲染，与 `UiSnapshot` / `InventorySnapshot` 投影天然契合 |
-| **战斗视口渲染（M2）** | `PixiJS v8`（或原生 `Canvas 2D`） | 原生类封装隔离 React 生命周期，仅做挥砍、闪白、飘字与粒子表现 |
+| **场景与战斗表现（V1）** | `PixiJS v8` 或原生 `Canvas 2D` | 在美术分支验证像素场景和事件驱动的战斗动画，渲染帧率不影响模拟 |
 | **静态配置校验** | `Zod` | 开发与测试期验证全部实体结构、外键引用、食物字段与未实现特性拦截 |
 | **本地持久化（M2）** | 原生 `IndexedDB` + Web Locks | 按槽位原子更新，拒绝旧会话写入并保留最近 5 份备份 |
 | **国际化（M2）** | `i18next` + `react-i18next` | 支撑中文优先、后期零重构扩展英文与参数化修饰符文案 |
@@ -123,13 +125,24 @@ flowchart TD
 6. **Fail-Closed 完整性校验**：
    - 保留跨表引用、重复 ID、文案和职业/任务 DAG 检查。`customHandler` 与 `modifier.scope` 仍无条件拒绝；被动和即时开关不接受施法消耗、读条、冷却或武器门槛，无装备的怪物也不能配置武器限定技能。
 
-### 4.3 战斗视口解耦（M2）
+### 4.3 场景交互与表现分离
+
+当前 Web 客户端通过 Tab 切换玩法页面。按[开发路线图](./roadmap.md)，M2.5～M2.8 将交互逐步迁入常驻场景与独立窗口。V1 可以用同一组场景数据和操作流程独立试验美术表现。
+
+| 职责 | 归属与边界 |
+| --- | --- |
+| 地图与服务定义 | `game-data` 声明场景、道路和出入口、逻辑坐标、NPC 及其可提供的服务，校验实体引用和文案。场景坐标独立于贴图尺寸。 |
+| 位置与规则 | `engine` 管理角色所在地、移动和活动状态。位置变更走 `GameCommand`，新增存档字段时提供迁移和旧档回归。 |
+| 输入与窗口 | `apps/web` 将点击或触摸转换为场景目标，复用命令和只读预览。窗口位置、焦点和层级由前端管理。开关窗口不改变 Worker 的模拟进度。 |
+| 场景绘制 | 主线用文字、图标和基础图形标出角色和交互点。美术分支按相同实体 ID 和逻辑坐标绘制像素场景。贴图、动画帧与窗口布局均不进入引擎存档。 |
+
+以技能升级为例，玩家可随时打开技能窗口查看条件、定位导师。点击导师后，角色自动前往交互点。引擎在预览和执行时都检查当前地点、交互范围、导师可教授的技能和角色条件。即使预览后角色离开，执行时也能拒绝过期操作，保留 SP 和金币。
 
 ```mermaid
 sequenceDiagram
     participant W as Web Worker (Engine)
     participant S as Zustand Store
-    participant R as React CombatPanel
+    participant R as React HUD
     participant P as BattleRenderer (PixiJS / Canvas 2D)
 
     W->>S: UiSnapshot (HP, 攻击进度, 复活倒计时)
@@ -138,7 +151,8 @@ sequenceDiagram
     P->>P: 播放挥砍、闪白与伤害飘字动画 (60fps)
 ```
 
-- `BattleRenderer` 仅消费离散 `CombatEvent`，切离战斗页即暂停/销毁渲染循环；血条与攻击条用 DOM/CSS 叠层确保清晰度与多端适配。
+- `BattleRenderer` 仅消费离散 `CombatEvent`。血条与攻击条用 DOM/CSS 叠层，数值来自快照。场景不可见时暂停绘制，恢复后按最新快照显示。
+- 首版野外战斗沿用现有引擎结算。战斗动画中的接近、挥击和回位只表达已发生的事件，动画时长和画面中的距离不改变攻击间隔或离线收益。
 
 ### 4.4 存档信封、版本迁移与容量安全
 
