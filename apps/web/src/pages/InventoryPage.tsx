@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import type { PreviewCommand } from '@lineage/engine';
+import { ActionButton } from '../components/ActionButton';
 import { Button, Chip, Surface, Tabs } from '@heroui/react';
 import { EquipmentSlotSchema, isSlotCompatible, type EquipmentSlot, type Item } from '@lineage/game-data';
 import {
@@ -24,7 +26,7 @@ import { Paperdoll } from '../components/Paperdoll';
 import { SmoothProgressBar } from '../components/SmoothProgressBar';
 import { equippedOwner, getCoreGameData } from '../data/game-data';
 import { useGameLocale } from '../i18n';
-import { runCommand } from '../runtime/ui-actions';
+import { runCommand, useActionPreviews } from '../runtime/ui-actions';
 import { gameStoreActions, useGameStore, useGameStoreShallow } from '../store/game-store';
 
 const leftSlots = ['helmet', 'chest', 'legs', 'gloves', 'boots'] as const;
@@ -137,6 +139,22 @@ export function InventoryPage() {
   const [category, setCategory] = useState('general');
   const [sorted, setSorted] = useState(false);
   const [page, setPage] = useState(0);
+  const commands = useMemo(() => {
+    const queries: Record<string, PreviewCommand> = {};
+    if (!inventory) return queries;
+    for (const slot of EquipmentSlotSchema.options) {
+      if (inventory.equipment[slot]) queries[slot] = { type: 'UNEQUIP_SLOT', slot };
+    }
+    for (const itemId of Object.keys(inventory.bank)) {
+      const equipSlot = items.get(itemId)?.equipSlot;
+      if (!equipSlot) continue;
+      for (const slot of EquipmentSlotSchema.options) {
+        if (isSlotCompatible(equipSlot, slot)) queries[`${itemId}/${slot}`] = { type: 'EQUIP_ITEM', slot, itemId };
+      }
+    }
+    return queries;
+  }, [inventory, items]);
+  const previews = useActionPreviews(commands);
   if (!inventory) return null;
   const { bank, equipment } = inventory;
   const slots = EquipmentSlotSchema.options;
@@ -157,24 +175,25 @@ export function InventoryPage() {
   const lastPage = Math.max(0, Math.ceil(entries.length / pageSize) - 1);
   const currentPage = Math.min(page, lastPage);
   const visible = entries.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
-  const match =
-    selectedSlot &&
-    !owner &&
-    Object.keys(bank)
-      .map((id) => items.get(id))
-      .find((candidate) => candidate?.equipSlot && isSlotCompatible(candidate.equipSlot, selectedSlot));
+  const candidates = selectedSlot && !owner
+    ? Object.keys(bank).filter(id => commands[`${id}/${selectedSlot}`])
+    : [];
+  const match = candidates.find(id => previews[`${id}/${selectedSlot}`]?.available) ?? candidates[0];
 
-  async function equip(candidate: Item, target?: EquipmentSlot) {
-    const compatible = slots.filter(
-      (slot) => candidate.equipSlot && isSlotCompatible(candidate.equipSlot, slot),
-    );
-    const slot = target ?? compatible.find((slot) => !occupiedBy(slot)) ?? compatible[0];
-    if (slot && (await runCommand({ type: 'EQUIP_ITEM', slot, itemId: candidate.id }))) select({ slot });
+  function equipTarget(id: string) {
+    const compatible = slots.filter(slot => commands[`${id}/${slot}`]);
+    return compatible.find(slot => !occupiedBy(slot)) ?? compatible[0];
+  }
+
+  async function equip(id: string, slot = equipTarget(id)) {
+    if (!slot) return;
+    const key = `${id}/${slot}`;
+    if (previews[key]?.available && await runCommand(commands[key]!)) select({ slot });
   }
 
   async function unequip(slot: EquipmentSlot) {
     const id = equipment[slot];
-    if (id && (await runCommand({ type: 'UNEQUIP_SLOT', slot }))) {
+    if (id && previews[slot]?.available && await runCommand(commands[slot]!)) {
       select({ itemId: id });
       setCategory('general');
       const updated = gameStoreActions.read().inventory;
@@ -303,7 +322,7 @@ export function InventoryPage() {
                     filled
                     select={() => select({ itemId: id })}
                     activate={() => {
-                      if (candidate.equipSlot) void equip(candidate);
+                      if (candidate.equipSlot) void equip(candidate.id);
                     }}
                   >
                     <Icon aria-hidden size={22} weight="duotone" />
@@ -393,21 +412,21 @@ export function InventoryPage() {
           </div>
         </div>
         {owner ? (
-          <Button size="sm" variant="danger-soft" onPress={() => void unequip(owner)}>
+          <ActionButton preview={previews[owner]} variant="danger-soft" onPress={() => void unequip(owner)}>
             {t('unequip')}
-          </Button>
+          </ActionButton>
         ) : item && item.equipSlot ? (
-          <Button size="sm" onPress={() => void equip(item)}>
+          <ActionButton preview={previews[`${item.id}/${equipTarget(item.id)}`]} onPress={() => void equip(item.id)}>
             {t('equip')}
-          </Button>
+          </ActionButton>
         ) : item && item.category === 'consumable' ? (
           <Button size="sm" onPress={() => void runCommand({ type: 'USE_CONSUMABLE', itemId: item.id })}>
             {t('useOne')}
           </Button>
         ) : match ? (
-          <Button size="sm" onPress={() => void equip(match, selectedSlot)}>
-            {t('equip')} · {entityName(match.id)}
-          </Button>
+          <ActionButton preview={previews[`${match}/${selectedSlot}`]} onPress={() => void equip(match, selectedSlot)}>
+            {t('equip')} · {entityName(match)}
+          </ActionButton>
         ) : (
           !item && (
             <Button size="sm" variant="secondary" onPress={() => gameStoreActions.setActiveNav('shop')}>

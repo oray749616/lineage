@@ -36,15 +36,11 @@ function AttackMeter({ enemy = false }: { enemy?: boolean }) {
 function CombatPreferences() {
   const { t, entityName } = useGameLocale();
   const prefs = useGameStore((s) => s.character?.combatPreferences);
-  const bank = useGameStore((s) => s.inventory?.bank);
-  const weapon = useGameStore((s) => s.inventory?.equipment.weapon);
-  const { items } = getCoreGameData().registry;
-  if (!prefs) return null;
-  const grade = (weapon && items.get(weapon)?.grade) || 'NG';
-  const owned = Object.keys(bank ?? {}).map((id) => items.get(id));
-  const shot =
-    prefs.autoSoulshotId ?? owned.find((item) => item?.category === 'soulshot' && item.grade === grade)?.id;
-  const potion = prefs.autoHpPotionId ?? owned.find((item) => item?.consumableEffect?.healHp)?.id;
+  const inventory = useGameStore((s) => s.inventory);
+  if (!prefs || !inventory) return null;
+  const { usableSoulshotIds, hpPotionIds, bank } = inventory;
+  const shot = prefs.autoSoulshotId ?? usableSoulshotIds[0];
+  const potion = prefs.autoHpPotionId ?? hpPotionIds[0];
   return (
     <div className="flex flex-wrap gap-4">
       <Switch
@@ -64,7 +60,9 @@ function CombatPreferences() {
             <Switch.Thumb />
           </Switch.Control>
           {t('autoShots')}
-          {shot && ` · ${entityName(shot)} ×${bank?.[shot] ?? 0}`}
+          {shot && ` · ${entityName(shot)} ×${bank[shot] ?? 0}`}
+          {shot && !usableSoulshotIds.includes(shot) && ` · ${t('shotUnavailable')}`}
+          {!shot && ` · ${t('shotRequired')}`}
         </Switch.Content>
       </Switch>
       <Switch

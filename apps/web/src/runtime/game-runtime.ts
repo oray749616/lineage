@@ -2,7 +2,7 @@ import type { CommandResult, GameCommand, SaveEnvelope } from '@lineage/engine';
 import { gameStoreActions as state } from '../store/game-store';
 import { IndexedDbAdapter } from '../storage/indexed-db-adapter';
 import { CorruptedSaveError, DEFAULT_SLOT_ID, SaveConflictError, type StorageAdapter, type StoredSlot } from '../storage/storage-adapter';
-import type { SaveReason, WorkerMessage, WorkerRequest } from '../worker/protocol';
+import type { ActionPreviews, ActionQueries, SaveReason, WorkerMessage, WorkerRequest } from '../worker/protocol';
 
 type Pending = { resolve: (result?: CommandResult) => void; reject: (reason: Error) => void };
 const failure = (e: unknown) => e instanceof Error ? e : new Error(String(e));
@@ -17,6 +17,7 @@ class GameRuntime {
   private seq = 0;
   private epoch = 0;
   private readonly pending = new Map<string, Pending>();
+  private readonly previews = new Map<string, (results: ActionPreviews) => void>();
   private initTask?: Promise<void>;
 
   init() { return this.initTask ??= this.boot(); }
@@ -104,6 +105,7 @@ class GameRuntime {
     this.worker = undefined;
     for (const p of this.pending.values()) p.reject(new Error('SESSION_CLOSED'));
     this.pending.clear();
+    this.previews.clear();
   }
 
   dispose() {
@@ -146,6 +148,10 @@ class GameRuntime {
   private receive(m: WorkerMessage) {
     switch (m.type) {
       case 'READY': break;
+      case 'ACTION_PREVIEWS':
+        this.previews.get(m.requestId)?.(m.previews);
+        this.previews.delete(m.requestId);
+        break;
       case 'SESSION_LOADED':
         state.loaded({ ...m, revision: this.slot?.revision ?? 0 });
         break;
@@ -201,6 +207,14 @@ class GameRuntime {
     state.patch({ phase: 'booting', loadError: null });
     await this.request({ type: 'NEW_GAME', ...options, requestId: this.id(), nowMs: Date.now() });
   }
+  previewActions(commands: ActionQueries, receive: (results: ActionPreviews) => void) {
+    if (state.read().phase !== 'playing') return;
+    const requestId = this.id();
+    this.post({ type: 'PREVIEW_ACTIONS', requestId, commands });
+    this.previews.set(requestId, receive);
+    return () => { this.previews.delete(requestId); };
+  }
+
   async dispatch(command: GameCommand): Promise<CommandResult> {
     if (state.read().phase !== 'playing') return { ok: false, code: 'NOT_READY', events: [] };
     const result = await this.request({ type: 'DISPATCH', requestId: this.id(), command });

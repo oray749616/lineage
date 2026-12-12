@@ -200,6 +200,12 @@ export class EngineWorkerHost {
       }
       switch (req.type) {
         case 'SYNC_CLOCK': this.advance(s, req.nowMs); break;
+        case 'PREVIEW_ACTIONS': {
+          const previews = Object.fromEntries(Object.entries(req.commands).map(([key, command]) =>
+            [key, s.engine.getActionAvailability(command)]));
+          postMessage({ type: 'ACTION_PREVIEWS', requestId, previews });
+          break;
+        }
         case 'DISPATCH': {
           this.advance(s, this.options.now()); // Don't apply a new activity to time elapsed before the command.
           if (s.pending.length) this.publishTick(s, s.lastPush);

@@ -199,3 +199,31 @@ test('a backup must pass the same validation and saves above the damaged revisio
   h.send({ ...load, envelope });
   expect(h.messages.at(-1)).toMatchObject({ type: 'SAVE_SNAPSHOT', envelope: { revision: 8, payload: envelope.payload } });
 });
+
+test('batch previews are read-only and idle tick bundles omit unchanged attributes and skills', () => {
+  const h = setup();
+  h.create();
+  h.send({ type: 'PREVIEW_ACTIONS', requestId: 'actions', commands: {
+    copper: { type: 'START_GATHERING', actionId: 'core:action:mine_copper_ore' },
+    smelt: { type: 'START_CRAFTING', recipeId: 'core:recipe:bronze_ingot' },
+    knight: { type: 'PROMOTE_JOB', targetJobId: 'core:job:knight' },
+  } });
+  expect(h.of('ACTION_PREVIEWS')[0]).toMatchObject({ requestId: 'actions', previews: {
+    copper: { available: true },
+    smelt: { available: false, reason: 'OUT_OF_MATERIALS' },
+    knight: { available: false, reason: 'JOB_LOCKED', missingConditions: expect.arrayContaining([
+      expect.objectContaining({ type: 'QUEST_COMPLETED' }),
+    ]) },
+  } });
+  h.advance(100);
+  const ui = h.of('TICK_UPDATE')[0]!.ui;
+  expect(ui.activeActivity).toBeNull();
+  expect(ui.primaryStats).toBeUndefined();
+  expect(ui.derivedStats).toBeUndefined();
+  expect(ui.skills).toBeUndefined();
+  h.command({ type: 'START_GATHERING', actionId: 'core:action:mine_copper_ore' });
+  h.advance(2600);
+  expect(h.of('TICK_UPDATE').at(-1)!.ui.skills?.['core:skill:mining'].xp).toBeGreaterThan(0);
+  h.advance(100);
+  expect(h.of('TICK_UPDATE').at(-1)!.ui.skills).toBeUndefined();
+});

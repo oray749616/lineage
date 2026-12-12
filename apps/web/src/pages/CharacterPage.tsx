@@ -1,20 +1,30 @@
-import { Button, Chip, Separator } from '@heroui/react';
+import { useMemo } from 'react';
+import type { PreviewCommand } from '@lineage/engine';
+import { ActionButton } from '../components/ActionButton';
+import { Chip, Separator } from '@heroui/react';
 import { CheckCircleIcon, CircleIcon, RadioButtonIcon } from '@phosphor-icons/react';
 import { ActionRow, PageHeading } from '../components/PageLayout';
 import { getCoreGameData } from '../data/game-data';
 import { useGameLocale } from '../i18n';
-import { runCommand } from '../runtime/ui-actions';
+import { runCommand, useActionPreviews } from '../runtime/ui-actions';
 import { useGameStore } from '../store/game-store';
 
 export function CharacterPage() {
   const { t, entityName, entityDesc } = useGameLocale();
   const slot = useGameStore((s) => s.character?.classSlots[s.character.activeClassSlotIndex]);
   const { jobs } = getCoreGameData().registry;
+  const { history, nextJobs, rows, skills, commands } = useMemo(() => {
+    const history = slot?.jobHistory.map((id) => jobs.get(id)!) ?? [];
+    const nextJobs = [...jobs.values()].filter((job) => job.parentJobId === slot?.jobId);
+    const rows = history.flatMap((job) => job.learnableSkills);
+    const skills = [...new Set(rows.map((row) => row.skillId))];
+    const commands: Record<string, PreviewCommand> = {};
+    for (const job of nextJobs) commands[job.id] = { type: 'PROMOTE_JOB', targetJobId: job.id };
+    for (const skillId of skills) commands[skillId] = { type: 'LEARN_SKILL', skillId };
+    return { history, nextJobs, rows, skills, commands };
+  }, [jobs, slot]);
+  const previews = useActionPreviews(commands);
   if (!slot) return null;
-  const history = slot.jobHistory.map((id) => jobs.get(id)!);
-  const nextJobs = [...jobs.values()].filter((job) => job.parentJobId === slot.jobId);
-  const rows = history.flatMap((job) => job.learnableSkills);
-  const skills = [...new Set(rows.map((row) => row.skillId))];
   return (
     <section className="space-y-9">
       <PageHeading title={t('characterFull')} description={entityName(slot.jobId)}>
@@ -43,14 +53,14 @@ export function CharacterPage() {
               <p className="mt-2 text-xs text-muted">{t('nextJob')}</p>
               <div className="mt-1 flex flex-wrap gap-1">
                 {nextJobs.map((job) => (
-                  <Button
+                  <ActionButton
                     key={job.id}
-                    size="sm"
+                    preview={previews[job.id]}
                     variant="secondary"
-                    onPress={() => void runCommand({ type: 'PROMOTE_JOB', targetJobId: job.id })}
+                    onPress={() => void runCommand(commands[job.id]!)}
                   >
                     {entityName(job.id)}
-                  </Button>
+                  </ActionButton>
                 ))}
               </div>
             </li>
@@ -71,17 +81,14 @@ export function CharacterPage() {
                 description={entityDesc(id)}
               >
                 {next && (
-                  <Button
-                    size="sm"
+                  <ActionButton
+                    preview={previews[id]}
                     variant="secondary"
-                    isDisabled={slot.level < next.requiredLevel || next.autoLearn}
-                    onPress={() => void runCommand({ type: 'LEARN_SKILL', skillId: id })}
+                    onPress={() => void runCommand(commands[id]!)}
                   >
-                    {slot.level < next.requiredLevel
-                      ? t('requiresLevel', { level: next.requiredLevel })
-                      : t('learn', { cost: next.spCost })}
+                    {t('learn', { cost: next.spCost })}
                     {next.goldCost > 0 && ` · ${next.goldCost} ${t('gold')}`}
-                  </Button>
+                  </ActionButton>
                 )}
               </ActionRow>
             );

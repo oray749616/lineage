@@ -1,17 +1,28 @@
+import { useMemo } from 'react';
+import type { PreviewCommand } from '@lineage/engine';
+import { ActionButton } from '../components/ActionButton';
 import { Button, Chip } from '@heroui/react';
 import { ActionRow, PageHeading } from '../components/PageLayout';
 import { activityTarget } from '../components/ActivityProgress';
 import { SmoothProgressBar } from '../components/SmoothProgressBar';
 import { getCoreGameData } from '../data/game-data';
 import { useGameLocale } from '../i18n';
-import { runCommand } from '../runtime/ui-actions';
+import { runCommand, useActionPreviews } from '../runtime/ui-actions';
 import { useGameStore } from '../store/game-store';
 
 export function ProductionPage({ kind }: { kind: 'gathering' | 'crafting' }) {
   const { t, entityName, skillName } = useGameLocale();
   const current = useGameStore(activityTarget);
   const { gatheringActions, craftingRecipes } = getCoreGameData().registry;
-  const rows = kind === 'gathering' ? [...gatheringActions.values()] : [...craftingRecipes.values()];
+  const rows = useMemo(() => kind === 'gathering' ? [...gatheringActions.values()] : [...craftingRecipes.values()],
+    [kind, gatheringActions, craftingRecipes]);
+  const commands = useMemo(() => Object.fromEntries(rows.map(row => {
+    const command: PreviewCommand = kind === 'gathering'
+      ? { type: 'START_GATHERING', actionId: row.id }
+      : { type: 'START_CRAFTING', recipeId: row.id };
+    return [row.id, command];
+  })), [rows, kind]);
+  const previews = useActionPreviews(commands);
   return (
     <section className="space-y-6">
       <PageHeading title={t(`${kind}Full`)} description={t(`about.${kind}`)} />
@@ -31,18 +42,15 @@ export function ProductionPage({ kind }: { kind: 'gathering' | 'crafting' }) {
             .join(' · ');
           return (
             <ActionRow key={row.id} title={entityName(row.id)} description={info}>
-              <Button
-                size="sm"
-                variant={row.id === current ? 'secondary' : 'outline'}
-                onPress={() => {
-                  if (row.id === current) void runCommand({ type: 'STOP_ACTION' });
-                  else if (kind === 'gathering')
-                    void runCommand({ type: 'START_GATHERING', actionId: row.id });
-                  else void runCommand({ type: 'START_CRAFTING', recipeId: row.id });
-                }}
-              >
-                {t(row.id === current ? 'stop' : 'start')}
-              </Button>
+              {row.id === current ? (
+                <Button size="sm" variant="secondary" onPress={() => void runCommand({ type: 'STOP_ACTION' })}>
+                  {t('stop')}
+                </Button>
+              ) : (
+                <ActionButton preview={previews[row.id]} variant="outline" onPress={() => void runCommand(commands[row.id]!)}>
+                  {t('start')}
+                </ActionButton>
+              )}
             </ActionRow>
           );
         })}
@@ -55,6 +63,12 @@ export function ShopPage() {
   const { t, entityName, entityDesc } = useGameLocale();
   const gold = useGameStore((s) => s.ui?.gold ?? 0);
   const { shops } = getCoreGameData().registry;
+  const commands = useMemo(() => Object.fromEntries([...shops.values()].flatMap(shop =>
+    shop.listings.map(({ itemId }) => [
+      `${shop.id}/${itemId}`,
+      { type: 'BUY_ITEM', shopId: shop.id, itemId, quantity: 1 } satisfies PreviewCommand,
+    ]))), [shops]);
+  const previews = useActionPreviews(commands);
   return (
     <section className="space-y-6">
       <PageHeading title={t('shopFull')}>
@@ -72,21 +86,14 @@ export function ShopPage() {
                 title={`${entityName(listing.itemId)} ×${listing.bundleQty}`}
                 description={entityDesc(listing.itemId)}
               >
-                <Button
-                  size="sm"
+                <ActionButton
+                  preview={previews[`${shop.id}/${listing.itemId}`]}
                   variant="secondary"
                   aria-label={t('buyListing', { name: entityName(listing.itemId), price: listing.buyPrice })}
-                  onPress={() =>
-                    void runCommand({
-                      type: 'BUY_ITEM',
-                      shopId: shop.id,
-                      itemId: listing.itemId,
-                      quantity: 1,
-                    })
-                  }
+                  onPress={() => void runCommand(commands[`${shop.id}/${listing.itemId}`]!)}
                 >
                   {listing.buyPrice.toLocaleString()} {t('gold')}
-                </Button>
+                </ActionButton>
               </ActionRow>
             ))}
           </ul>
@@ -100,6 +107,11 @@ export function QuestsPage() {
   const { t, entityName, entityDesc } = useGameLocale();
   const quests = useGameStore((s) => s.quests);
   const { registry } = getCoreGameData();
+  const commands = useMemo(() => Object.fromEntries([...registry.quests.keys()].map(questId => [
+    questId,
+    { type: quests?.active[questId] ? 'TURN_IN_QUEST' : 'ACCEPT_QUEST', questId } satisfies PreviewCommand,
+  ])), [registry, quests]);
+  const previews = useActionPreviews(commands);
   return (
     <section className="space-y-6">
       <PageHeading title={t('questsFull')} description={t('about.quests')} />
@@ -108,7 +120,7 @@ export function QuestsPage() {
           .sort((a, b) => Number(!!quests?.active[b.id]) - Number(!!quests?.active[a.id]))
           .map((quest) => {
             const active = quests?.active[quest.id];
-            const complete = !!quests?.completed[quest.id] && !quest.repeatable;
+            const preview = previews[quest.id];
             return (
               <li key={quest.id} className="space-y-3 py-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -118,23 +130,24 @@ export function QuestsPage() {
                       Lv.{quest.minLevel} · {entityDesc(quest.id)}
                     </p>
                   </div>
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    isDisabled={complete}
-                    onPress={() =>
-                      void runCommand({ type: active ? 'TURN_IN_QUEST' : 'ACCEPT_QUEST', questId: quest.id })
-                    }
-                  >
-                    {t(complete ? 'completed' : active ? 'turnIn' : 'acceptQuest')}
-                  </Button>
+                  {preview && !preview.available && preview.reason === 'QUEST_ALREADY_COMPLETED' ? (
+                    <span className="text-sm text-muted">{t('completed')}</span>
+                  ) : (
+                    <ActionButton
+                      variant="secondary"
+                      preview={preview}
+                      onPress={() => void runCommand(commands[quest.id]!)}
+                    >
+                      {t(active ? 'turnIn' : 'acceptQuest')}
+                    </ActionButton>
+                  )}
                 </div>
                 {active &&
                   quest.objectives.map((goal, index) => {
                     const id =
                       'itemId' in goal ? goal.itemId : 'monsterId' in goal ? goal.monsterId : goal.actionId;
                     return (
-                      <div key={index} className="space-y-1.5">
+                      <div key={goal.id} className="space-y-1.5">
                         <p className="flex justify-between text-xs text-muted">
                           {entityName(id)}{' '}
                           <span>
