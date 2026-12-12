@@ -65,3 +65,16 @@ export class DeterministicRng {
   /** 按概率 chance（0~1）执行一次伯努利判定。 */
   rollChance(chance: number): boolean { return chance >= 1 || (chance > 0 && this.nextFloat() < chance); }
 }
+
+/** 基于确定性 PRNG 按权重随机抽取一条候选条目（用于怪物选招与掉落表抽取）。 */
+export function weightedPick<T extends { weight: number }>(entries: readonly T[], rng: DeterministicRng): T | undefined {
+  const total = entries.reduce((sum, entry) => sum + entry.weight, 0);
+  if (total === 0) return undefined;
+  if (!Number.isFinite(total)) throw new RangeError('Non-finite weight total');
+  let roll = rng.nextFloat() * total;
+  for (const entry of entries) {
+    roll -= entry.weight;
+    if (roll < 0) return entry;
+  }
+  return entries.at(-1);
+}

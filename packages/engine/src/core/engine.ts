@@ -5,7 +5,10 @@ import type { ActiveStatusInstance, CertificationTier, CharacterSnapshot, ClassS
 import { buildModifierContext, ModifierPipeline } from '../modifiers/pipeline';
 import { parseEngineState } from '../persistence/schema';
 import { addItem, canAddItems, getItemQty, getOwnedItemQty, hasAllInputs, removeItem } from '../systems/bank';
-import { combatStats, effectiveMonsterStats, getPlayerActionIntervalMs, handlePlayerDefeated, newEncounter, tickCombat, tickCooldowns, tickRegen, useConsumable } from '../systems/combat';
+import { handlePlayerDefeated, newEncounter, tickCombat, tickCooldowns, tickRegen } from '../systems/combat/combat';
+import { combatStats, effectiveMonsterStats } from '../systems/combat/stats';
+import { getPlayerActionIntervalMs } from '../systems/combat/targeting';
+import { hasConsumableEffect, useConsumable } from '../systems/combat/supplies';
 import { craftingInterval, tickCrafting } from '../systems/crafting';
 import { gatheringInterval, tickGathering } from '../systems/gathering';
 import { abandonQuest, acceptQuest, normalizeQuestProgress, syncCollectQuests, turnInQuest } from '../systems/quests';
@@ -51,10 +54,6 @@ function activeClass(state: EngineState): ClassSlotState {
 /** 返回装备实际占用的全部槽位（普通装备仅占主槽，双手武器/连体甲占 occupiesSlots）。 */
 function occupiedSlots(item: Item, anchor: EquipmentSlot): readonly EquipmentSlot[] {
   return item.occupiesSlots ?? [anchor];
-}
-
-function hasConsumableEffect(item: Item | undefined, effect: 'healHp' | 'restoreMp' | 'cleanseDebuffs'): boolean {
-  return item?.category === 'consumable' && Boolean(item.consumableEffect?.[effect]);
 }
 
 function isCastable(registry: GameDataRegistry, id: string): boolean {
