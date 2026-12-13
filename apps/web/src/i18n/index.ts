@@ -1,3 +1,4 @@
+import type { QuestObjective } from '@lineage/game-data';
 import i18next from 'i18next';
 import { initReactI18next, useTranslation } from 'react-i18next';
 import { getCoreGameData } from '../data/game-data';
@@ -21,5 +22,9 @@ export const getEntityName = (id: string) => lookup('entity', id, 'name');
 export const getSkillName = (id: string) => lookup('skill', id, 'name');
 export function useGameLocale() {
   const { t } = useTranslation('ui');
-  return { t, entityName: getEntityName, skillName: getSkillName, entityDesc: (id: string) => lookup('entity', id, 'desc'), skillDesc: (id: string) => lookup('skill', id, 'desc') };
+  function objectiveText(goal: QuestObjective) {
+    const id = 'itemId' in goal ? goal.itemId : 'monsterId' in goal ? goal.monsterId : goal.actionId;
+    return t(`objective.${goal.type}`, { target: getEntityName(id) });
+  }
+  return { t, objectiveText, entityName: getEntityName, skillName: getSkillName, entityDesc: (id: string) => lookup('entity', id, 'desc'), skillDesc: (id: string) => lookup('skill', id, 'desc') };
 }

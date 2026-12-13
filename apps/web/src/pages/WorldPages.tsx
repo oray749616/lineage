@@ -8,7 +8,7 @@ import { SmoothProgressBar } from '../components/SmoothProgressBar';
 import { getCoreGameData } from '../data/game-data';
 import { useGameLocale } from '../i18n';
 import { runCommand, useActionPreviews } from '../runtime/ui-actions';
-import { useGameStore } from '../store/game-store';
+import { gameStoreActions, useGameStore } from '../store/game-store';
 
 export function ProductionPage({ kind }: { kind: 'gathering' | 'crafting' }) {
   const { t, entityName, skillName } = useGameLocale();
@@ -104,7 +104,8 @@ export function ShopPage() {
 }
 
 export function QuestsPage() {
-  const { t, entityName, entityDesc } = useGameLocale();
+  const { t, entityName, entityDesc, objectiveText } = useGameLocale();
+  const trackedId = useGameStore(s => s.trackedQuestId);
   const quests = useGameStore((s) => s.quests);
   const { registry } = getCoreGameData();
   const commands = useMemo(() => Object.fromEntries([...registry.quests.keys()].map(questId => [
@@ -125,7 +126,16 @@ export function QuestsPage() {
               <li key={quest.id} className="space-y-3 py-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-sm font-medium">{entityName(quest.id)}</h2>
+                    <div className="flex items-center gap-2">
+                      <h2 className="text-sm font-medium">{entityName(quest.id)}</h2>
+                      {active && (trackedId === quest.id ? (
+                        <Chip size="sm" color="accent" variant="soft">{t('trackingQuest')}</Chip>
+                      ) : (
+                        <Button size="sm" variant="tertiary" onPress={() => gameStoreActions.trackQuest(quest.id)}>
+                          {t('trackQuest')}
+                        </Button>
+                      ))}
+                    </div>
                     <p className="mt-1 text-xs text-muted">
                       Lv.{quest.minLevel} · {entityDesc(quest.id)}
                     </p>
@@ -144,18 +154,17 @@ export function QuestsPage() {
                 </div>
                 {active &&
                   quest.objectives.map((goal, index) => {
-                    const id =
-                      'itemId' in goal ? goal.itemId : 'monsterId' in goal ? goal.monsterId : goal.actionId;
+                    const label = objectiveText(goal);
                     return (
                       <div key={goal.id} className="space-y-1.5">
                         <p className="flex justify-between text-xs text-muted">
-                          {entityName(id)}{' '}
+                          {label}
                           <span>
                             {active.progress[index]} / {goal.qty}
                           </span>
                         </p>
                         <SmoothProgressBar
-                          label={entityName(id)}
+                          label={label}
                           value={(active.progress[index] ?? 0) / goal.qty}
                           size="sm"
                         />

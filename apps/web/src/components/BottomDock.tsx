@@ -1,41 +1,56 @@
-import { Tabs } from '@heroui/react';
+import { Button, Tooltip } from '@heroui/react';
+import {
+  BackpackIcon, GearIcon, LightningIcon, MapTrifoldIcon, PlayCircleIcon, ScrollIcon, UserIcon,
+} from '@phosphor-icons/react';
 import { useGameLocale } from '../i18n';
-import { useGameStore } from '../store/game-store';
+import { gameStoreActions, useGameStore } from '../store/game-store';
+import { windowKeys } from '../store/windows';
 
-export const sections = [
-  'overview',
-  'combat',
-  'character',
-  'inventory',
-  'gathering',
-  'crafting',
-  'shop',
-  'quests',
-  'settings',
+const dock = [
+  ['character', UserIcon],
+  ['inventory', BackpackIcon],
+  ['skills', LightningIcon],
+  ['quests', ScrollIcon],
+  ['map', MapTrifoldIcon],
+  ['combat', PlayCircleIcon],
+  ['settings', GearIcon],
 ] as const;
 
 export function BottomDock() {
   const { t } = useGameLocale();
-  const activity = useGameStore((s) => s.ui?.activeActivity?.kind);
+  const windows = useGameStore(s => s.windows);
   return (
     <nav
       aria-label={t('navLabel')}
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-20 flex justify-center bg-linear-to-t from-background from-[62%] to-transparent px-3 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))]"
+      className="absolute right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] flex max-w-[calc(100%-1.5rem)] gap-1 rounded-2xl border border-border bg-overlay p-1.5 shadow-overlay md:right-5 md:bottom-5 lg:gap-1.5 lg:p-2"
     >
-      <Tabs.ListContainer className="pointer-events-auto max-w-full">
-        <Tabs.List aria-label={t('navLabel')}>
-          {sections.map((id) => (
-            <Tabs.Tab key={id} id={id} className="shrink-0 w-auto whitespace-nowrap">
-              {['character', 'gathering', 'settings'].includes(id) && <Tabs.Separator />}
-              {t(id)}
-              {id === activity && (
-                <span aria-label={t('activity')} className="ms-1 size-1.5 rounded-full bg-success" />
-              )}
-              <Tabs.Indicator />
-            </Tabs.Tab>
-          ))}
-        </Tabs.List>
-      </Tabs.ListContainer>
+      {dock.map(([id, Icon]) => {
+        const label = t(id === 'combat' ? 'autoPlay' : id);
+        const open = id !== 'map' && windows.includes(id);
+        return (
+          <Tooltip key={id} delay={200}>
+            <Button
+              isIconOnly
+              id={`launch-${id}`}
+              isDisabled={id === 'map'}
+              aria-label={label}
+              aria-describedby={id === 'map' ? 'map-hint' : undefined}
+              aria-keyshortcuts={id !== 'map' ? windowKeys[id] : undefined}
+              aria-expanded={open}
+              aria-controls={open ? `window-${id}` : undefined}
+              variant={open ? 'primary' : 'tertiary'}
+              className="size-10 min-w-0 shrink rounded-xl data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-focus lg:size-12"
+              onPress={() => { if (id !== 'map') gameStoreActions.openWindow(id); }}
+            >
+              <Icon aria-hidden className="size-5 md:size-6" weight={open ? 'fill' : 'duotone'} />
+            </Button>
+            <Tooltip.Content>
+              {id === 'map' ? t('mapPending') : `${label} · ${windowKeys[id]}`}
+            </Tooltip.Content>
+          </Tooltip>
+        );
+      })}
+      <span id="map-hint" className="sr-only">{t('mapPending')}</span>
     </nav>
   );
 }

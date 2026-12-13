@@ -21,7 +21,6 @@ import {
   SwordIcon,
   TShirtIcon,
 } from '@phosphor-icons/react';
-import { PageHeading } from '../components/PageLayout';
 import { Paperdoll } from '../components/Paperdoll';
 import { SmoothProgressBar } from '../components/SmoothProgressBar';
 import { equippedOwner, getCoreGameData } from '../data/game-data';
@@ -218,7 +217,7 @@ export function InventoryPage() {
           if (mainSlot) void unequip(mainSlot);
         }}
       >
-        <Icon aria-hidden size={24} weight="duotone" />
+        <Icon aria-hidden size={20} weight="duotone" />
       </SlotButton>
     );
   }
@@ -226,57 +225,51 @@ export function InventoryPage() {
   const DetailIcon = item ? itemIcon(item) : selectedSlot ? slotIcons[selectedSlot] : PackageIcon;
   const equippedItems = Object.values(equipment);
   return (
-    <section className="space-y-5">
-      <PageHeading
-        title={t('inventoryFull')}
-        description={t('inventoryHint', { count: slots.filter(occupiedBy).length, total: slots.length })}
-      >
-        <div className="flex flex-wrap items-center gap-2">
-          {[...armorSets.values()].map((set) => {
-            const count = set.requiredItemIds.filter((id) => equippedItems.includes(id)).length;
-            return (
-              count > 0 && (
-                <Chip
-                  key={set.id}
-                  color={count === set.requiredItemIds.length ? 'success' : 'default'}
-                  variant="soft"
-                  size="sm"
-                >
-                  {entityName(set.id)} {count}/{set.requiredItemIds.length}
-                </Chip>
-              )
-            );
-          })}
-          <Button size="sm" variant="secondary" onPress={() => gameStoreActions.setActiveNav('shop')}>
-            {t('bagShop')}
-          </Button>
-        </div>
-      </PageHeading>
-      <div className="grid items-start gap-8 md:grid-cols-[320px_minmax(0,1fr)] md:gap-y-4">
-        <div className="space-y-3 md:row-start-2">
-          <div className="grid grid-cols-[56px_minmax(0,1fr)_56px] gap-3">
-            <div className="space-y-2">{leftSlots.map(renderSlot)}</div>
-            <Surface
-              variant="secondary"
-              className="flex min-w-0 flex-col items-center justify-between overflow-hidden rounded-2xl px-2 py-4 text-center"
-            >
-              <span className="text-xs text-muted">{jobId && entityName(jobId)}</span>
+    <section className="space-y-3">
+      <div className="flex items-center justify-between gap-2 text-xs">
+        <InventoryGold />
+        <Button size="sm" variant="secondary" onPress={() => gameStoreActions.openWindow('shop')}>
+          {t('bagShop')}
+        </Button>
+      </div>
+      <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+        {t('inventoryHint', { count: slots.filter(occupiedBy).length, total: slots.length })}
+        {[...armorSets.values()].map((set) => {
+          const count = set.requiredItemIds.filter((id) => equippedItems.includes(id)).length;
+          return (
+            count > 0 && (
+              <Chip
+                key={set.id}
+                color={count === set.requiredItemIds.length ? 'success' : 'default'}
+                variant="soft"
+                size="sm"
+              >
+                {entityName(set.id)} {count}/{set.requiredItemIds.length}
+              </Chip>
+            )
+          );
+        })}
+      </div>
+      <div className="grid min-w-0 grid-cols-1 gap-4">
+        <div className="space-y-3">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+            <div className="grid grid-cols-3 gap-1">
+              {renderSlot('weapon')}
+              {leftSlots.map(renderSlot)}
+            </div>
+            <div title={`${name} · Lv.${level} · ${jobId && entityName(jobId)}`}>
               <Paperdoll />
-              <span className="max-w-full truncate text-xs font-medium">
-                Lv.{level} · {name}
-              </span>
-            </Surface>
-            <div className="space-y-2">{rightSlots.map(renderSlot)}</div>
+            </div>
+            <div className="grid grid-cols-3 gap-1">
+              {renderSlot('shield')}
+              {rightSlots.map(renderSlot)}
+            </div>
           </div>
-          <div className="grid grid-cols-[56px_minmax(0,1fr)_56px] items-center gap-3">
-            {renderSlot('weapon')}
-            <DollStats />
-            {renderSlot('shield')}
-          </div>
+          <DollStats />
         </div>
         <Tabs
           variant="secondary"
-          className="grid grid-cols-[auto_1fr] items-center md:col-start-2 md:row-span-2 md:row-start-1 md:grid-rows-subgrid md:gap-y-4 md:self-stretch"
+          className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center"
           selectedKey={category}
           onSelectionChange={(key) => {
             setCategory(String(key));
@@ -309,8 +302,8 @@ export function InventoryPage() {
               {t('sortBag')}
             </Button>
           </div>
-          <Tabs.Panel id={category} className="col-span-2 space-y-3 md:mt-0 md:self-start md:pt-0">
-            <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-8">
+          <Tabs.Panel id={category} className="col-span-2 space-y-3">
+            <div className="grid grid-cols-8 gap-1">
               {visible.map(([id, count]) => {
                 const candidate = items.get(id)!;
                 const Icon = itemIcon(candidate);
@@ -341,7 +334,6 @@ export function InventoryPage() {
               ))}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-separator pt-3 text-xs">
-              <InventoryGold />
               <div className="flex items-center gap-2">
                 {lastPage > 0 && (
                   <>
@@ -429,7 +421,7 @@ export function InventoryPage() {
           </ActionButton>
         ) : (
           !item && (
-            <Button size="sm" variant="secondary" onPress={() => gameStoreActions.setActiveNav('shop')}>
+            <Button size="sm" variant="secondary" onPress={() => gameStoreActions.openWindow('shop')}>
               {t('bagShop')}
             </Button>
           )

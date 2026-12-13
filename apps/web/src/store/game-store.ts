@@ -1,3 +1,4 @@
+import type { WindowId } from './windows';
 import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
 import { useShallow } from 'zustand/react/shallow';
@@ -5,21 +6,31 @@ import type { CharacterSnapshot, GameEvent, InventorySnapshot, OfflineSummary, Q
 import { OFFLINE_SUMMARY_THRESHOLD_MS, type AttackBeats, type WorkerSnapshotBundle, type WorkerMessage } from '../worker/protocol';
 
 export type AppPhase = 'booting' | 'character_creation' | 'playing' | 'fast_forwarding' | 'corrupted_save' | 'storage_error' | 'session_error' | 'save_conflict';
-export type NavSectionId = 'overview' | 'combat' | 'character' | 'inventory' | 'gathering' | 'crafting' | 'shop' | 'quests' | 'settings';
 export interface GameStoreState {
-  phase: AppPhase; activeNav: NavSectionId; characterName: string; revision: number; lastSavedAt: number | null; isSaving: boolean;
+  phase: AppPhase; windows: readonly WindowId[]; trackedQuestId: string | null; characterName: string; revision: number; lastSavedAt: number | null; isSaving: boolean;
   attackBeats: AttackBeats; ui: UiSnapshot | null; inventory: InventorySnapshot | null; character: CharacterSnapshot | null; quests: QuestSnapshot | null;
   offlineProgress: { fraction: number; requestedMs: number; simulatedMs: number }; offlineSummary: OfflineSummary | null;
   saveFailed: boolean; backupDates: readonly number[];
   loadError: string | null; recentEvents: readonly GameEvent[];
 }
-const initial = (): GameStoreState => ({ phase: 'booting', activeNav: 'overview', characterName: '', revision: 0, lastSavedAt: null, isSaving: false, attackBeats: { player: null, monster: null }, ui: null, inventory: null, character: null, quests: null, offlineProgress: { fraction: 0, requestedMs: 0, simulatedMs: 0 }, offlineSummary: null, saveFailed: false, backupDates: [], loadError: null, recentEvents: [] });
+const initial = (): GameStoreState => ({ phase: 'booting', windows: [], trackedQuestId: null, characterName: '', revision: 0, lastSavedAt: null, isSaving: false, attackBeats: { player: null, monster: null }, ui: null, inventory: null, character: null, quests: null, offlineProgress: { fraction: 0, requestedMs: 0, simulatedMs: 0 }, offlineSummary: null, saveFailed: false, backupDates: [], loadError: null, recentEvents: [] });
 const store = createStore<GameStoreState>()(initial);
 export const useGameStore = <T,>(selector: (s: GameStoreState) => T) => useStore(store, selector);
 export const useGameStoreShallow = <T,>(selector: (s: GameStoreState) => T) => useStore(store, useShallow(selector));
 export const gameStoreActions = {
   read: store.getState, patch: store.setState,
-  setActiveNav: (activeNav: NavSectionId) => store.setState({ activeNav }),
+  // Back to front. Window state belongs to this session, never to the simulation or save.
+  openWindow(id: WindowId) {
+    store.setState(s => s.windows.at(-1) === id ? s : {
+      windows: [...s.windows.filter(key => key !== id), id],
+    });
+  },
+  closeWindow(id = store.getState().windows.at(-1)) {
+    if (id) store.setState(s => ({ windows: s.windows.filter(key => key !== id) }));
+  },
+  trackQuest(questId: string) {
+    store.setState(s => s.quests?.active[questId] ? { trackedQuestId: questId } : s);
+  },
   dismissOfflineSummary: () => store.setState({ offlineSummary: null }),
   reset: (phase: AppPhase) => store.setState({ ...initial(), phase }, true),
   startOffline: (requestedMs: number) => store.setState({ phase: 'fast_forwarding', offlineProgress: { fraction: 0, requestedMs, simulatedMs: 0 } }),
@@ -40,7 +51,13 @@ export const gameStoreActions = {
         attackBeats,
         ...(character && { character }),
         ...(inventory && { inventory }),
-        ...(quests && { quests }),
+        ...(quests && {
+          quests,
+          // Tracking is a session preference. Only change it when the quest leaves the snapshot.
+          trackedQuestId: s.trackedQuestId && quests.active[s.trackedQuestId]
+            ? s.trackedQuestId
+            : Object.keys(quests.active)[0] ?? null,
+        }),
         ...(events.length > 0 ? { recentEvents: [...s.recentEvents, ...events].slice(-50) } : {}),
       };
     });
