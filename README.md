@@ -2,7 +2,7 @@
 
 Lineage 是一款 Web 优先的单机挂机增量 RPG。工作区使用 **Bun** 管理依赖与测试，核心模拟以纯 TypeScript 无头引擎运行在客户端，后续自建 Go 服务仅提供可选云存档。
 
-[开发路线图](./docs/roadmap.md)规划了俯视角半放置玩法。主线先用简易场景实现独立窗口、城镇 NPC 交互与野外挂机，美术分支并行探索手绘地图和像素场景。
+游戏计划采用俯视角半放置玩法。主线先用简易场景实现独立窗口、城镇 NPC 交互与野外挂机，美术分支并行探索手绘地图和像素场景。
 
 ## 快速开始
 
@@ -27,9 +27,6 @@ bun run verify
 lineage/
 ├── AGENTS.md                 # 工程边界、AI 协作约定与验收规范
 ├── apps/web/                 # React 客户端、Worker 宿主与 IndexedDB 存档
-├── docs/
-│   ├── architecture.md       # 架构设计、技术选型与数据配置规范
-│   └── roadmap.md            # 分阶段开发路线图
 ├── package.json              # Bun 工作区配置与根级脚本
 ├── bun.lock                  # Bun 依赖锁文件
 ├── tsconfig.base.json
@@ -54,6 +51,8 @@ lineage/
 
 ## 文档导航
 
-- **架构与设计**：[docs/architecture.md](./docs/architecture.md)
-- **开发路线图**：[docs/roadmap.md](./docs/roadmap.md)
+项目文档统一在 [Notion 项目主页](https://app.notion.com/p/435bbd3add1a81ae96f4f40106c7801a) 维护，访问需要相应权限。
+
+- [架构设计与技术选型](https://app.notion.com/p/435bbd3add1a818c921cc9babfccc8f3)
+- [开发路线图](https://app.notion.com/p/435bbd3add1a814381afe24202b77dc8)
 - **协作与工程约定**：[AGENTS.md](./AGENTS.md)

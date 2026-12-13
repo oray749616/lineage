@@ -1,6 +1,6 @@
 ## 项目协作与工程约定
 
-工作区使用 **Bun** 作为包管理与测试运行时。游戏模拟在客户端无头运行（接入前端后迁入 Web Worker），Go 服务只提供可选云存档，不参与战斗或收益结算。完整架构与分阶段路线见 [docs/architecture.md](./docs/architecture.md) 与 [docs/roadmap.md](./docs/roadmap.md)。
+工作区使用 **Bun** 作为包管理与测试运行时。游戏模拟在客户端无头运行（接入前端后迁入 Web Worker），Go 服务只提供可选云存档，不参与战斗或收益结算。项目文档统一在 Notion 维护，见[架构设计与技术选型](https://app.notion.com/p/435bbd3add1a818c921cc9babfccc8f3)与[开发路线图](https://app.notion.com/p/435bbd3add1a814381afe24202b77dc8)。
 
 ## 工作区与依赖方向
 
