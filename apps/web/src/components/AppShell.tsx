@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { Activity, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CharacterInfo } from './CharacterStatus';
 import { CharacterPage } from '../pages/CharacterPage';
 import { ActivityWindow } from '../pages/CombatPage';
@@ -26,10 +26,21 @@ const pages = {
   settings: <SettingsPage />,
 };
 
+const narrowLayout = '(width < 48rem)';
+
 function WindowLayer() {
   const stack = useGameStore(s => s.windows);
   const top = stack.at(-1);
   const last = useRef<WindowId>(undefined);
+  const [narrow, setNarrow] = useState(() => window.matchMedia(narrowLayout).matches);
+
+  useEffect(() => {
+    const media = window.matchMedia(narrowLayout);
+    const update = () => setNarrow(media.matches);
+    media.addEventListener('change', update);
+    update();
+    return () => media.removeEventListener('change', update);
+  }, []);
 
   useLayoutEffect(() => {
     if (!top && last.current) {
@@ -44,8 +55,13 @@ function WindowLayer() {
     <div className="pointer-events-none absolute inset-x-3 top-3 bottom-[max(5rem,env(safe-area-inset-bottom))] isolate md:inset-x-5 md:top-5 md:bottom-24">
       {windowIds.map(id => {
         const layer = stack.indexOf(id);
-        return layer < 0 ? null : (
-          <GameWindow key={id} id={id} layer={layer} active={id === top}>{pages[id]}</GameWindow>
+        if (layer < 0) return null;
+        const active = id === top;
+        // Hidden windows keep their local state but unsubscribe from Worker previews.
+        return (
+          <Activity key={id} mode={narrow && !active ? 'hidden' : 'visible'}>
+            <GameWindow id={id} layer={layer} active={active}>{pages[id]}</GameWindow>
+          </Activity>
         );
       })}
     </div>

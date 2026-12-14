@@ -1,7 +1,8 @@
 import type { GameCommand } from '@lineage/engine';
 import { useEffect, useState } from 'react';
+import { shallow } from 'zustand/vanilla/shallow';
 import type { ActionPreviews, ActionQueries } from '../worker/protocol';
-import { gameStoreActions, useGameStoreShallow } from '../store/game-store';
+import { gameStoreActions, useGameStoreShallow, type GameStoreState } from '../store/game-store';
 import { gameRuntime } from './game-runtime';
 
 export async function runCommand(command: GameCommand) {
@@ -15,14 +16,19 @@ export async function runCommand(command: GameCommand) {
   }
 }
 
+function previewInputs(s: GameStoreState) {
+  return [s.inventory, s.quests, s.character, s.ui?.gold, s.ui?.skills] as const;
+}
+
 /** One batch per visible list. A late response for an old selection is discarded on cleanup. */
 export function useActionPreviews(commands: ActionQueries): ActionPreviews {
-  const [inventory, quests, character, gold, skills] = useGameStoreShallow(s =>
-    [s.inventory, s.quests, s.character, s.ui?.gold, s.ui?.skills] as const);
+  const inputs = useGameStoreShallow(previewInputs);
   const [result, setResult] = useState<{ commands: ActionQueries; previews: ActionPreviews }>();
   useEffect(() => {
+    // Activity can reconnect the previous effect before the store subscription catches up.
+    if (!shallow(inputs, previewInputs(gameStoreActions.read()))) return;
     if (Object.keys(commands).length === 0) return;
     return gameRuntime.previewActions(commands, previews => setResult({ commands, previews }));
-  }, [commands, inventory, quests, character, gold, skills]);
+  }, [commands, inputs]);
   return result?.commands === commands ? result.previews : {};
 }
