@@ -164,7 +164,7 @@ class GameRuntime {
         this.finish(m.requestId, undefined, new Error(m.message));
         break;
       }
-      case 'TICK_UPDATE': state.applyBundle(m, m.events); break;
+      case 'TICK_UPDATE': state.applyBundle(m, m.events, 'tick'); break;
       case 'COMMAND_RESULT': state.applyBundle(m, m.result.events); this.finish(m.requestId, m.result); break;
       case 'OFFLINE_PROGRESS': state.reportProgress(m); break;
       case 'OFFLINE_SUMMARY': state.finishOffline(m.summary); break;

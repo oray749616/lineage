@@ -1,23 +1,26 @@
-import { Activity, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Activity, useEffect, useLayoutEffect, useRef } from 'react';
 import { CharacterInfo } from './CharacterStatus';
-import { CharacterPage } from '../pages/CharacterPage';
+import { SkillsPage } from '../pages/SkillsPage';
 import { ActivityWindow } from '../pages/CombatPage';
 import { InventoryPage } from '../pages/InventoryPage';
-import { ProductionPage, QuestsPage, ShopPage } from '../pages/WorldPages';
+import { QuestsPage } from '../pages/QuestsPage';
+import { ProductionPage, ShopPage } from '../pages/WorldPages';
 import { OverviewPage } from '../pages/OverviewPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { gameStoreActions, useGameStore } from '../store/game-store';
 import { shortcutFor, windowIds, type WindowId } from '../store/windows';
+import { CombatLog } from './CombatLog';
 import { BottomDock } from './BottomDock';
 import { GameWindow } from './GameWindow';
 import { MainScene } from './MainScene';
+import { useMediaQuery } from './useMediaQuery';
 import { SceneHeader } from './SceneHeader';
 
 const pages = {
   overview: <OverviewPage />,
   combat: <ActivityWindow />,
   character: <CharacterInfo />,
-  skills: <CharacterPage />,
+  skills: <SkillsPage />,
   inventory: <InventoryPage />,
   gathering: <ProductionPage kind="gathering" />,
   crafting: <ProductionPage kind="crafting" />,
@@ -32,15 +35,7 @@ function WindowLayer() {
   const stack = useGameStore(s => s.windows);
   const top = stack.at(-1);
   const last = useRef<WindowId>(undefined);
-  const [narrow, setNarrow] = useState(() => window.matchMedia(narrowLayout).matches);
-
-  useEffect(() => {
-    const media = window.matchMedia(narrowLayout);
-    const update = () => setNarrow(media.matches);
-    media.addEventListener('change', update);
-    update();
-    return () => media.removeEventListener('change', update);
-  }, []);
+  const narrow = useMediaQuery(narrowLayout);
 
   useLayoutEffect(() => {
     if (!top && last.current) {
@@ -92,6 +87,7 @@ export function AppShell() {
   return (
     <main className="relative isolate h-dvh overflow-hidden [--side-width:clamp(20rem,29vw,25rem)]">
       <MainScene />
+      <CombatLog />
       <SceneHeader />
       <WindowLayer />
       <BottomDock />

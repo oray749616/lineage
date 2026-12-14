@@ -11,9 +11,10 @@ export interface GameStoreState {
   attackBeats: AttackBeats; ui: UiSnapshot | null; inventory: InventorySnapshot | null; character: CharacterSnapshot | null; quests: QuestSnapshot | null;
   offlineProgress: { fraction: number; requestedMs: number; simulatedMs: number }; offlineSummary: OfflineSummary | null;
   saveFailed: boolean; backupDates: readonly number[];
+  combatLog: readonly { id: string; event: GameEvent }[];
   loadError: string | null; recentEvents: readonly GameEvent[];
 }
-const initial = (): GameStoreState => ({ phase: 'booting', windows: [], trackedQuestId: null, characterName: '', revision: 0, lastSavedAt: null, isSaving: false, attackBeats: { player: null, monster: null }, ui: null, inventory: null, character: null, quests: null, offlineProgress: { fraction: 0, requestedMs: 0, simulatedMs: 0 }, offlineSummary: null, saveFailed: false, backupDates: [], loadError: null, recentEvents: [] });
+const initial = (): GameStoreState => ({ phase: 'booting', windows: [], trackedQuestId: null, characterName: '', revision: 0, lastSavedAt: null, isSaving: false, attackBeats: { player: null, monster: null }, ui: null, inventory: null, character: null, quests: null, offlineProgress: { fraction: 0, requestedMs: 0, simulatedMs: 0 }, offlineSummary: null, saveFailed: false, backupDates: [], loadError: null, recentEvents: [], combatLog: [] });
 const store = createStore<GameStoreState>()(initial);
 export const useGameStore = <T,>(selector: (s: GameStoreState) => T) => useStore(store, selector);
 export const useGameStoreShallow = <T,>(selector: (s: GameStoreState) => T) => useStore(store, useShallow(selector));
@@ -39,14 +40,20 @@ export const gameStoreActions = {
     store.setState({ ...(requestedMs >= OFFLINE_SUMMARY_THRESHOLD_MS ? { phase: 'fast_forwarding' as const } : {}), offlineProgress: { fraction, requestedMs, simulatedMs } });
   },
   finishOffline: (offlineSummary: OfflineSummary) => store.setState({ phase: 'playing', offlineSummary }),
-  applyBundle(bundle: WorkerSnapshotBundle, events: readonly GameEvent[] = []) {
+  applyBundle(bundle: WorkerSnapshotBundle, events: readonly GameEvent[] = [], source: 'command' | 'tick' = 'command') {
     const { ui, attackBeats, character, inventory, quests } = bundle;
     store.setState(s => {
+      // Commands (e.g. purchases during combat) are not combat rewards. A fatal tick may end combat.
+      const monster = s.ui?.combat.monsterId ?? ui.combat.monsterId;
+      const combatLog = source === 'tick' && monster && events.length
+        ? [...s.combatLog, ...events.map((event, index) => ({ id: `${ui.tick}:${index}`, event }))].slice(-50)
+        : s.combatLog;
       const primaryStats = ui.primaryStats ?? s.ui?.primaryStats;
       const derivedStats = ui.derivedStats ?? s.ui?.derivedStats;
       const skills = ui.skills ?? s.ui?.skills;
       if (!primaryStats || !derivedStats || !skills) throw new Error('Missing initial snapshot');
       return {
+        combatLog,
         ui: { ...ui, primaryStats, derivedStats, skills },
         attackBeats,
         ...(character && { character }),
@@ -64,6 +71,6 @@ export const gameStoreActions = {
   },
   loaded(m: Extract<WorkerMessage, {type: 'SESSION_LOADED'}>) {
     this.applyBundle(m);
-    store.setState({ phase: 'playing', characterName: m.characterName, revision: m.revision, offlineSummary: m.offlineSummary, loadError: null });
+    store.setState({ phase: 'playing', recentEvents: [], combatLog: [], characterName: m.characterName, revision: m.revision, offlineSummary: m.offlineSummary, loadError: null });
   },
 };
