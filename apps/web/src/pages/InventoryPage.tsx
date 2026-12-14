@@ -81,7 +81,7 @@ function InventoryGold() {
 function SlotButton({
   label,
   selected,
-  shortScreen,
+  tooltip,
   item,
   equipped,
   select,
@@ -90,13 +90,14 @@ function SlotButton({
 }: {
   label: string;
   selected: boolean;
-  shortScreen: boolean;
+  tooltip: { shortScreen: boolean; open: boolean; setOpen: (open: boolean) => void };
   item?: Item;
   equipped?: Item;
   select: () => void;
   activate?: () => void;
   children: React.ReactNode;
 }) {
+  const { shortScreen, open, setOpen } = tooltip;
   const props = {
     'aria-label': label,
     'aria-pressed': selected,
@@ -107,8 +108,15 @@ function SlotButton({
   };
   if (!item) return <button type="button" title={label} {...props}>{children}</button>;
   return (
-    <Tooltip delay={100} closeDelay={0}>
-      <Tooltip.Trigger<'button'> render={button => <button type="button" {...button} />} {...props}>
+    <Tooltip isOpen={open} onOpenChange={setOpen} delay={0} closeDelay={0}>
+      <Tooltip.Trigger<'button'>
+        render={button => <button type="button" {...button} />}
+        {...props}
+        onPointerMove={event => {
+          // After a shortcut, pointerenter can precede the switch out of keyboard modality.
+          if (!open && event.pointerType === 'mouse' && !event.buttons) setOpen(true);
+        }}
+      >
         {children}
       </Tooltip.Trigger>
       <Tooltip.Content placement={shortScreen ? 'left' : 'top start'} offset={8}
@@ -122,6 +130,14 @@ function SlotButton({
 export function InventoryPage() {
   const { t, entityName } = useGameLocale();
   const shortScreen = useMediaQuery('(height < 40rem) and (width >= 36rem)');
+  const [tooltipKey, setTooltipKey] = useState<string>();
+  function tooltipFor(key: string) {
+    return {
+      shortScreen,
+      open: tooltipKey === key,
+      setOpen: (open: boolean) => setTooltipKey(current => open ? key : current === key ? undefined : current),
+    };
+  }
   const inventory = useGameStore((s) => s.inventory);
   const { items, armorSets } = getCoreGameData().registry;
   const [selection, select] = useState<Selection>();
@@ -212,7 +228,7 @@ export function InventoryPage() {
     return (
       <SlotButton
         key={slot}
-        shortScreen={shortScreen}
+        tooltip={tooltipFor(slot)}
         label={label}
         item={id ? items.get(id) : undefined}
         selected={selectedSlot === slot}
@@ -292,7 +308,7 @@ export function InventoryPage() {
               return (
                 <SlotButton
                   key={id}
-                  shortScreen={shortScreen}
+                  tooltip={tooltipFor(id)}
                   label={`${entityName(id)} ×${count}`}
                   selected={!!selection && 'itemId' in selection && selection.itemId === id}
                   item={candidate}
