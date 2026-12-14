@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { PreviewCommand } from '@lineage/engine';
 import { ActionButton } from '../components/ActionButton';
-import { Button, Chip, Surface, Tabs } from '@heroui/react';
+import { Button, Chip, CloseButton, Surface, Tabs, Tooltip } from '@heroui/react';
 import { EquipmentSlotSchema, isSlotCompatible, type EquipmentSlot, type Item } from '@lineage/game-data';
 import {
   BootIcon,
@@ -21,15 +21,14 @@ import {
   SwordIcon,
   TShirtIcon,
 } from '@phosphor-icons/react';
-import { Paperdoll } from '../components/Paperdoll';
-import { SmoothProgressBar } from '../components/SmoothProgressBar';
+import { ItemDetails } from '../components/ItemDetails';
 import { equippedOwner, getCoreGameData } from '../data/game-data';
 import { useGameLocale } from '../i18n';
 import { runCommand, useActionPreviews } from '../runtime/ui-actions';
-import { gameStoreActions, useGameStore, useGameStoreShallow } from '../store/game-store';
+import { gameStoreActions, useGameStore } from '../store/game-store';
 
-const leftSlots = ['helmet', 'chest', 'legs', 'gloves', 'boots'] as const;
-const rightSlots = ['earring1', 'earring2', 'necklace', 'ring1', 'ring2'] as const;
+const leftSlots = [null, 'helmet', null, 'weapon', 'chest', 'shield', 'gloves', 'legs', 'boots'] as const;
+const rightSlots = [null, 'necklace', null, 'earring1', null, 'earring2', 'ring1', null, 'ring2'] as const;
 const slotIcons = {
   helmet: CrownIcon,
   chest: TShirtIcon,
@@ -45,7 +44,7 @@ const slotIcons = {
   ring2: CircleIcon,
 };
 type Selection = { slot: EquipmentSlot } | { itemId: string };
-const pageSize = 40;
+const pageSize = 28;
 
 function itemIcon(item: Item) {
   if (item.equipSlot) {
@@ -67,31 +66,13 @@ function itemIcon(item: Item) {
   }
 }
 
-function DollStats() {
-  const { t } = useGameLocale();
-  const stats = useGameStoreShallow((s) => [
-    s.ui?.derivedStats.pAtk,
-    s.ui?.derivedStats.pDef,
-    s.ui?.derivedStats.mDef,
-  ]);
-  return (
-    <dl className="grid grid-cols-3 divide-x divide-separator rounded-xl bg-surface-secondary py-2 text-center">
-      {['shortPAtk', 'shortPDef', 'shortMDef'].map((key, i) => (
-        <div key={key}>
-          <dt className="text-xs text-muted">{t(key)}</dt>
-          <dd className="text-sm font-semibold">{Math.round(stats[i] ?? 0)}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 function InventoryGold() {
+  const { t } = useGameLocale();
   const gold = useGameStore((s) => s.ui?.gold ?? 0);
   return (
     <span className="flex items-center gap-1.5">
       <CoinsIcon aria-hidden className="text-warning" />
-      {gold.toLocaleString()} Adena
+      {gold.toLocaleString()} {t('gold')}
     </span>
   );
 }
@@ -99,42 +80,52 @@ function InventoryGold() {
 function SlotButton({
   label,
   selected,
-  filled,
+  item,
+  equipped,
   select,
   activate,
   children,
 }: {
   label: string;
   selected: boolean;
-  filled: boolean;
+  item?: Item;
+  equipped?: Item;
   select: () => void;
   activate?: () => void;
   children: React.ReactNode;
 }) {
+  const props = {
+    'aria-label': label,
+    'aria-pressed': selected,
+    onClick: select,
+    onDoubleClick: activate,
+    className: `relative grid aspect-square w-full cursor-pointer place-items-center rounded-lg border hover:border-muted focus-visible:outline-2 focus-visible:outline-focus
+      ${selected ? 'border-accent bg-accent-soft text-accent' : item ? 'border-border bg-surface text-accent' : 'border-transparent bg-surface-secondary text-muted'}`,
+  };
+  if (!item) return <button type="button" title={label} {...props}>{children}</button>;
   return (
-    <button
-      type="button"
-      title={label}
-      aria-label={label}
-      aria-pressed={selected}
-      onClick={select}
-      onDoubleClick={activate}
-      className={`relative grid aspect-square w-full place-items-center rounded-xl border hover:border-muted
-      ${selected ? 'border-accent bg-accent-soft text-accent' : filled ? 'border-border bg-surface' : 'border-transparent bg-surface-secondary text-muted'}`}
-    >
-      {children}
-    </button>
+    <Tooltip delay={100} closeDelay={0}>
+      <Tooltip.Trigger<'button'> render={button => <button type="button" {...button} />} {...props}>
+        {children}
+      </Tooltip.Trigger>
+      <Tooltip.Content placement="top start" offset={8} className="pointer-events-none w-64 max-w-[calc(100vw-2rem)] p-3">
+        <ItemDetails item={item} equipped={equipped} />
+      </Tooltip.Content>
+    </Tooltip>
   );
 }
 
 export function InventoryPage() {
-  const { t, entityName, entityDesc } = useGameLocale();
+  const { t, entityName } = useGameLocale();
   const inventory = useGameStore((s) => s.inventory);
-  const [name, jobId, level] = useGameStoreShallow(
-    (s) => [s.characterName, s.ui?.activeJobId, s.ui?.characterLevel] as const,
-  );
   const { items, armorSets } = getCoreGameData().registry;
-  const [selection, select] = useState<Selection>({ slot: 'weapon' });
+  const [selection, select] = useState<Selection>();
+  const details = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (selection && window.matchMedia('(pointer: coarse)').matches) {
+      details.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [selection]);
   const [category, setCategory] = useState('general');
   const [sorted, setSorted] = useState(false);
   const [page, setPage] = useState(0);
@@ -158,10 +149,10 @@ export function InventoryPage() {
   const { bank, equipment } = inventory;
   const slots = EquipmentSlotSchema.options;
   const occupiedBy = (slot: EquipmentSlot) => equippedOwner(equipment, slot);
-  const selectedSlot = 'slot' in selection ? selection.slot : undefined;
+  const selectedSlot = selection && 'slot' in selection ? selection.slot : undefined;
   const owner = selectedSlot && occupiedBy(selectedSlot);
   const itemId =
-    'itemId' in selection && bank[selection.itemId] ? selection.itemId : owner && equipment[owner];
+    selection && 'itemId' in selection && bank[selection.itemId] ? selection.itemId : owner && equipment[owner];
   const item = itemId && items.get(itemId);
   function bagEntries(contents: Readonly<Record<string, number>>, tab: string) {
     const entries = Object.entries(contents).filter(
@@ -182,6 +173,13 @@ export function InventoryPage() {
   function equipTarget(id: string) {
     const compatible = slots.filter(slot => commands[`${id}/${slot}`]);
     return compatible.find(slot => !occupiedBy(slot)) ?? compatible[0];
+  }
+
+  function comparison(id: string) {
+    const slot = equipTarget(id);
+    const main = slot && occupiedBy(slot);
+    const current = main && equipment[main];
+    return current ? items.get(current) : undefined;
   }
 
   async function equip(id: string, slot = equipTarget(id)) {
@@ -210,7 +208,7 @@ export function InventoryPage() {
       <SlotButton
         key={slot}
         label={label}
-        filled={!!id}
+        item={id ? items.get(id) : undefined}
         selected={selectedSlot === slot}
         select={() => select({ slot })}
         activate={() => {
@@ -222,18 +220,20 @@ export function InventoryPage() {
     );
   }
 
-  const DetailIcon = item ? itemIcon(item) : selectedSlot ? slotIcons[selectedSlot] : PackageIcon;
   const equippedItems = Object.values(equipment);
   return (
-    <section className="space-y-3">
-      <div className="flex items-center justify-between gap-2 text-xs">
-        <InventoryGold />
-        <Button size="sm" variant="secondary" onPress={() => gameStoreActions.openWindow('shop')}>
-          {t('bagShop')}
-        </Button>
+    <section className="mx-auto max-w-96 space-y-3">
+      <div className="grid grid-cols-2 divide-x divide-separator">
+        {[leftSlots, rightSlots].map((group, index) => (
+          <section key={index} className="first:pr-3 last:pl-3">
+            <h3 className="mb-1 text-xs font-medium text-muted">{t(index ? 'jewelry' : 'equippedSlots')}</h3>
+            <div className="grid grid-cols-3 gap-1">
+              {group.map((slot, i) => slot ? renderSlot(slot) : <span aria-hidden key={i} />)}
+            </div>
+          </section>
+        ))}
       </div>
-      <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-        {t('inventoryHint', { count: slots.filter(occupiedBy).length, total: slots.length })}
+      <div className="flex flex-wrap gap-1 empty:hidden">
         {[...armorSets.values()].map((set) => {
           const count = set.requiredItemIds.filter((id) => equippedItems.includes(id)).length;
           return (
@@ -250,183 +250,140 @@ export function InventoryPage() {
           );
         })}
       </div>
-      <div className="grid min-w-0 grid-cols-1 gap-4">
-        <div className="space-y-3">
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-            <div className="grid grid-cols-3 gap-1">
-              {renderSlot('weapon')}
-              {leftSlots.map(renderSlot)}
-            </div>
-            <div title={`${name} · Lv.${level} · ${jobId && entityName(jobId)}`}>
-              <Paperdoll />
-            </div>
-            <div className="grid grid-cols-3 gap-1">
-              {renderSlot('shield')}
-              {rightSlots.map(renderSlot)}
-            </div>
-          </div>
-          <DollStats />
+      <Tabs
+        variant="secondary"
+        className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center"
+        selectedKey={category}
+        onSelectionChange={(key) => {
+          setCategory(String(key));
+          setPage(0);
+          select(undefined);
+        }}
+      >
+        <Tabs.ListContainer>
+          <Tabs.List aria-label={t('inventory')}>
+            {['general', 'quest'].map((id) => (
+              <Tabs.Tab key={id} id={id}>
+                {t(id)}
+                <Tabs.Indicator />
+              </Tabs.Tab>
+            ))}
+          </Tabs.List>
+        </Tabs.ListContainer>
+        <div className="flex items-center justify-self-end gap-2 text-xs text-muted">
+          <span title={t('bagCount', { count: entries.length })}>
+            {t('bagPage', { count: visible.length, size: pageSize })}
+          </span>
         </div>
-        <Tabs
-          variant="secondary"
-          className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center"
-          selectedKey={category}
-          onSelectionChange={(key) => {
-            setCategory(String(key));
-            setPage(0);
-            select({ slot: 'weapon' });
-          }}
-        >
-          <Tabs.ListContainer>
-            <Tabs.List aria-label={t('inventory')}>
-              {['general', 'quest'].map((id) => (
-                <Tabs.Tab key={id} id={id}>
-                  {t(id)}
-                  <Tabs.Indicator />
-                </Tabs.Tab>
-              ))}
-            </Tabs.List>
-          </Tabs.ListContainer>
-          <div className="flex items-center justify-self-end gap-2 text-xs text-muted">
-            <span>
-              {visible.length} / {pageSize}
-            </span>
-            <Button
-              size="sm"
-              variant="tertiary"
-              onPress={() => {
+        <Tabs.Panel id={category} className="col-span-2 space-y-3">
+          <div className="grid grid-cols-7 gap-1">
+            {visible.map(([id, count]) => {
+              const candidate = items.get(id)!;
+              const Icon = itemIcon(candidate);
+              return (
+                <SlotButton
+                  key={id}
+                  label={`${entityName(id)} ×${count}`}
+                  selected={!!selection && 'itemId' in selection && selection.itemId === id}
+                  item={candidate}
+                  equipped={comparison(id)}
+                  select={() => select({ itemId: id })}
+                  activate={() => {
+                    if (candidate.equipSlot) void equip(candidate.id);
+                  }}
+                >
+                  <Icon aria-hidden size={20} weight="duotone" />
+                  <span className="absolute right-0 bottom-0 max-w-full truncate rounded bg-overlay px-0.5 text-[10px] leading-3">
+                    {count.toLocaleString()}
+                  </span>
+                </SlotButton>
+              );
+            })}
+            {Array.from({ length: pageSize - visible.length }, (_, index) => (
+              <span
+                key={index}
+                aria-hidden
+                className="aspect-square rounded-xl bg-surface-secondary opacity-55"
+              />
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-separator pt-3 text-xs">
+            <div className="flex items-center gap-2">
+              {lastPage > 0 && (
+                <>
+                  <Button
+                    size="sm"
+                    variant="tertiary"
+                    isDisabled={!currentPage}
+                    onPress={() => { select(undefined); setPage(currentPage - 1); }}
+                  >
+                    {t('prev')}
+                  </Button>
+                  <span>
+                    {currentPage + 1}/{lastPage + 1}
+                  </span>
+                  <Button
+                    size="sm"
+                    variant="tertiary"
+                    isDisabled={currentPage === lastPage}
+                    onPress={() => { select(undefined); setPage(currentPage + 1); }}
+                  >
+                    {t('nextPage')}
+                  </Button>
+                </>
+              )}
+              <InventoryGold />
+            </div>
+            <div className="flex gap-1">
+              <Button size="sm" variant="tertiary" onPress={() => gameStoreActions.openWindow('shop')}>
+                {t('shop')}
+              </Button>
+              <Button size="sm" variant="secondary" onPress={() => {
                 setSorted(true);
                 setPage(0);
-              }}
-            >
-              {t('sortBag')}
-            </Button>
+              }}>
+                {t('sortBag')}
+              </Button>
+            </div>
           </div>
-          <Tabs.Panel id={category} className="col-span-2 space-y-3">
-            <div className="grid grid-cols-8 gap-1">
-              {visible.map(([id, count]) => {
-                const candidate = items.get(id)!;
-                const Icon = itemIcon(candidate);
-                return (
-                  <SlotButton
-                    key={id}
-                    label={`${entityName(id)} ×${count}`}
-                    selected={'itemId' in selection && selection.itemId === id}
-                    filled
-                    select={() => select({ itemId: id })}
-                    activate={() => {
-                      if (candidate.equipSlot) void equip(candidate.id);
-                    }}
-                  >
-                    <Icon aria-hidden size={22} weight="duotone" />
-                    <span className="absolute right-1 bottom-0.5 max-w-full truncate rounded bg-overlay px-1 text-xs">
-                      {count.toLocaleString()}
-                    </span>
-                  </SlotButton>
-                );
-              })}
-              {Array.from({ length: pageSize - visible.length }, (_, index) => (
-                <span
-                  key={index}
-                  aria-hidden
-                  className="aspect-square rounded-xl bg-surface-secondary opacity-55"
-                />
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-separator pt-3 text-xs">
-              <div className="flex items-center gap-2">
-                {lastPage > 0 && (
-                  <>
-                    <Button
-                      size="sm"
-                      variant="tertiary"
-                      isDisabled={!currentPage}
-                      onPress={() => setPage(currentPage - 1)}
-                    >
-                      {t('prev')}
-                    </Button>
-                    <span>
-                      {currentPage + 1}/{lastPage + 1}
-                    </span>
-                    <Button
-                      size="sm"
-                      variant="tertiary"
-                      isDisabled={currentPage === lastPage}
-                      onPress={() => setPage(currentPage + 1)}
-                    >
-                      {t('nextPage')}
-                    </Button>
-                  </>
-                )}
-                <SmoothProgressBar
-                  className="w-16"
-                  size="sm"
-                  label={t('pageOccupancy')}
-                  value={visible.length / pageSize}
-                />
-                <span title={t('pageOccupancy')}>{((visible.length / pageSize) * 100).toFixed(1)}%</span>
-              </div>
-            </div>
-          </Tabs.Panel>
-        </Tabs>
-      </div>
-      <Surface
-        variant="secondary"
-        className="flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4"
-      >
-        <div className="flex min-w-0 items-center gap-3">
-          <DetailIcon aria-hidden size={28} className="shrink-0 text-accent" />
-          <div>
-            <h2 className="text-sm font-semibold">
-              {item
-                ? entityName(item.id)
-                : selectedSlot
-                  ? `${t(selectedSlot)} · ${t('emptySlot')}`
-                  : t('selectItem')}
-            </h2>
-            <p className="text-xs text-muted">
-              {item
-                ? [item.grade, selectedSlot && t(selectedSlot), entityDesc(item.id)]
-                    .filter(Boolean)
-                    .join(' · ')
-                : t('emptySlotHint')}
-            </p>
-            {item &&
-              item.modifiers?.map((mod, index) => (
-                <span key={index} className="mr-2 text-xs">
-                  {t(mod.stat, { defaultValue: mod.stat })}{' '}
-                  {mod.op === 'mult' ? '×' : mod.value >= 0 ? '+' : ''}
-                  {mod.op === 'addPct' || (mod.op === 'flat' && mod.stat === 'pCritRate')
-                    ? `${(mod.value * 100).toLocaleString()}%`
-                    : mod.value}
-                </span>
-              ))}
+        </Tabs.Panel>
+      </Tabs>
+      {selection && (item || selectedSlot) && (
+        <div ref={details} className="contents pointer-coarse:block pointer-coarse:space-y-2">
+          {item && (
+            <Surface variant="secondary" className="rounded-xl p-3">
+              <ItemDetails item={item} equipped={owner ? undefined : comparison(item.id)} />
+            </Surface>
+          )}
+          <div className="sticky bottom-0 flex pointer-coarse:static flex-wrap items-center justify-end gap-2 border-t border-separator bg-overlay py-2">
+            <strong className="grow text-sm">{item ? entityName(item.id) : selectedSlot && t(selectedSlot)}</strong>
+            {owner ? (
+              <ActionButton preview={previews[owner]} variant="danger-soft" onPress={() => void unequip(owner)}>
+                {t('unequip')}
+              </ActionButton>
+            ) : item && item.equipSlot ? (
+              <ActionButton preview={previews[`${item.id}/${equipTarget(item.id)}`]} onPress={() => void equip(item.id)}>
+                {t('equip')}
+              </ActionButton>
+            ) : item && item.category === 'consumable' ? (
+              <Button size="sm" onPress={() => void runCommand({ type: 'USE_CONSUMABLE', itemId: item.id })}>
+                {t('useOne')}
+              </Button>
+            ) : match ? (
+              <ActionButton preview={previews[`${match}/${selectedSlot}`]} onPress={() => void equip(match, selectedSlot)}>
+                {t('equip')} · {entityName(match)}
+              </ActionButton>
+            ) : (
+              !item && (
+                <Button size="sm" variant="secondary" onPress={() => gameStoreActions.openWindow('shop')}>
+                  {t('bagShop')}
+                </Button>
+              )
+            )}
+            <CloseButton aria-label={t('dismissItem')} onPress={() => select(undefined)} />
           </div>
         </div>
-        {owner ? (
-          <ActionButton preview={previews[owner]} variant="danger-soft" onPress={() => void unequip(owner)}>
-            {t('unequip')}
-          </ActionButton>
-        ) : item && item.equipSlot ? (
-          <ActionButton preview={previews[`${item.id}/${equipTarget(item.id)}`]} onPress={() => void equip(item.id)}>
-            {t('equip')}
-          </ActionButton>
-        ) : item && item.category === 'consumable' ? (
-          <Button size="sm" onPress={() => void runCommand({ type: 'USE_CONSUMABLE', itemId: item.id })}>
-            {t('useOne')}
-          </Button>
-        ) : match ? (
-          <ActionButton preview={previews[`${match}/${selectedSlot}`]} onPress={() => void equip(match, selectedSlot)}>
-            {t('equip')} · {entityName(match)}
-          </ActionButton>
-        ) : (
-          !item && (
-            <Button size="sm" variant="secondary" onPress={() => gameStoreActions.openWindow('shop')}>
-              {t('bagShop')}
-            </Button>
-          )
-        )}
-      </Surface>
+      )}
     </section>
   );
 }

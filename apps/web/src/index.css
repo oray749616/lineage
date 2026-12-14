@@ -62,3 +62,38 @@ body {
     height: auto;
   }
 }
+
+/* Reserve space for the log underneath the initial character window. */
+@media (width >= 48rem) {
+  main:has(.combat-log) #window-character {
+    --panel-height: min(32rem, 100% - var(--hud-space) - 3.5rem);
+  }
+}
+
+/* Keep the live activity and pause control reachable on short landscape screens. */
+@media (height < 33rem) {
+  main:has(.game-window) .scene-header {
+    padding-top: 0;
+    flex-direction: row;
+    justify-content: end;
+  }
+
+  main:has(.game-window) :is(.scene-location, .scene-character, .scene-quest) {
+    display: none;
+  }
+
+  main:has(.game-window) .scene-header > section:last-child {
+    max-width: 22rem;
+    padding-block: 0.5rem;
+  }
+
+  .game-window {
+    --hud-space: 3.75rem;
+  }
+
+  .combat-log {
+    bottom: 0.75rem;
+    max-height: 4rem;
+    width: clamp(9rem, 100% - 22rem, 16rem);
+  }
+}

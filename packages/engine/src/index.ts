@@ -14,3 +14,4 @@ export type {
   DerivedCombatStats, EncounterState, EngineState, GameCommand, GameEvent,
   InventorySnapshot, OfflineSummary, QuestSnapshot, RngState, SaveEnvelope, SaveMetadata, SaveSummary, StopReason, UiSnapshot,
 } from './contracts';
+export { isCastable } from './systems/skills';

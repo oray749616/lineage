@@ -21,7 +21,7 @@ function Location() {
     <div
       role="group"
       aria-label={t('location')}
-      className="absolute top-0 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-overlay/95 px-3 py-1 text-xs font-medium whitespace-nowrap shadow-surface min-[56rem]:top-1 min-[56rem]:px-4 min-[56rem]:py-2 min-[56rem]:text-sm"
+      className="scene-location absolute top-0 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-overlay/95 px-3 py-1 text-xs font-medium whitespace-nowrap shadow-surface min-[56rem]:top-1 min-[56rem]:px-4 min-[56rem]:py-2 min-[56rem]:text-sm"
     >
       <MapPinIcon aria-hidden weight="fill" className="text-success" />
       {entityName(zone || island)}
@@ -85,8 +85,8 @@ function ActivityControls() {
 export function SceneHeader() {
   const { t } = useGameLocale();
   return (
-    <header className="absolute inset-x-3 top-3 flex flex-col justify-between gap-2 pt-8 sm:flex-row md:inset-x-5 md:top-5 min-[56rem]:pt-0">
-      <section className="relative min-w-0 flex-1 rounded-2xl border border-border bg-overlay px-3 py-2 shadow-overlay sm:py-3 md:max-w-(--side-width)">
+    <header className="scene-header absolute inset-x-3 top-3 flex flex-col justify-between gap-2 pt-8 sm:flex-row md:inset-x-5 md:top-5 min-[56rem]:pt-0">
+      <section className="scene-character relative min-w-0 flex-1 rounded-2xl border border-border bg-overlay px-3 py-2 shadow-overlay sm:py-3 md:max-w-(--side-width)">
         <CharacterStatus />
         <button
           type="button"
@@ -103,7 +103,7 @@ export function SceneHeader() {
         aria-label={t('activity')}
         className="flex min-w-0 flex-1 flex-col justify-between gap-1 rounded-2xl border border-border bg-overlay px-3 py-2 shadow-overlay sm:gap-2 sm:py-3 md:max-w-(--side-width)"
       >
-        <QuestTracker />
+        <div className="scene-quest"><QuestTracker /></div>
         <ActivityControls />
       </section>
     </header>

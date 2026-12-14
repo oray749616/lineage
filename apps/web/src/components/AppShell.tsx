@@ -1,13 +1,15 @@
 import { Activity, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CharacterInfo } from './CharacterStatus';
-import { CharacterPage } from '../pages/CharacterPage';
+import { SkillsPage } from '../pages/SkillsPage';
 import { ActivityWindow } from '../pages/CombatPage';
 import { InventoryPage } from '../pages/InventoryPage';
-import { ProductionPage, QuestsPage, ShopPage } from '../pages/WorldPages';
+import { QuestsPage } from '../pages/QuestsPage';
+import { ProductionPage, ShopPage } from '../pages/WorldPages';
 import { OverviewPage } from '../pages/OverviewPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { gameStoreActions, useGameStore } from '../store/game-store';
 import { shortcutFor, windowIds, type WindowId } from '../store/windows';
+import { CombatLog } from './CombatLog';
 import { BottomDock } from './BottomDock';
 import { GameWindow } from './GameWindow';
 import { MainScene } from './MainScene';
@@ -17,7 +19,7 @@ const pages = {
   overview: <OverviewPage />,
   combat: <ActivityWindow />,
   character: <CharacterInfo />,
-  skills: <CharacterPage />,
+  skills: <SkillsPage />,
   inventory: <InventoryPage />,
   gathering: <ProductionPage kind="gathering" />,
   crafting: <ProductionPage kind="crafting" />,
@@ -92,6 +94,7 @@ export function AppShell() {
   return (
     <main className="relative isolate h-dvh overflow-hidden [--side-width:clamp(20rem,29vw,25rem)]">
       <MainScene />
+      <CombatLog />
       <SceneHeader />
       <WindowLayer />
       <BottomDock />
