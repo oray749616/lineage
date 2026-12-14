@@ -1,3 +1,4 @@
+import { inspectSave } from './inspect-save';
 import { deserializeSave, GameEngine, MAX_OFFLINE_MS, serializeSave, TICK_MS } from '@lineage/engine';
 import type { CombatSide, GameCommand, GameEvent, OfflineSummary, SaveEnvelope, UiSnapshot } from '@lineage/engine';
 import type { GameDataRegistry } from '@lineage/game-data';
@@ -190,6 +191,14 @@ export class EngineWorkerHost {
   handle(req: WorkerRequest) {
     const requestId = ('requestId' in req && req.requestId) || req.type;
     const { postMessage } = this.options;
+    if (req.type === 'INSPECT_SAVE') {
+      try {
+        postMessage({ type: 'SAVE_INSPECTED', requestId, result: inspectSave(req.input, this.options.registry) });
+      } catch (error) {
+        postMessage({ type: 'SAVE_INSPECTED', requestId, result: { error: error instanceof Error ? error.message : 'SAVE_INVALID' } });
+      }
+      return;
+    }
     try {
       if (req.type === 'RESET_SESSION') { this.session = null; return; }
       if (req.type === 'NEW_GAME' || req.type === 'LOAD_SAVE') { this.start(req); return; }
