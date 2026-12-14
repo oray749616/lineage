@@ -78,3 +78,16 @@ test('successful and failed inspections leave the running Worker, clock and revi
   host.handle({ type: 'REQUEST_SAVE', reason: 'manual', nowMs: save.updatedAt });
   expect(messages.at(-1)).toMatchObject({ type: 'SAVE_SNAPSHOT', envelope: { ...save, revision: save.revision + 1 } });
 });
+
+test('streams compressed input across many chunks, rejects oversized exports, invalid UTF-8 and a bad trailer', async () => {
+  const big = { ...save, gameVersion: Array.from({ length: 20000 }, (_, i) => i.toString(36)).join('-') };
+  const code = await encodeSaveCode(big);
+  expect(code.length).toBeGreaterThan(8192);
+  expect((await unpack(code)).envelope).toEqual(big);
+  const corrupt = Buffer.from(code, 'base64');
+  corrupt[corrupt.length - 1] = 255;
+  await expect(unpack(corrupt.toString('base64'))).rejects.toThrow('CODE_GZIP');
+  const invalidUtf8 = Buffer.from(Bun.gzipSync(Uint8Array.of(0xff, 0xfe))).toString('base64');
+  await expect(unpack(invalidUtf8)).rejects.toThrow('CODE_JSON');
+  await expect(encodeSaveCode({ ...save, gameVersion: 'x'.repeat(MAX_SAVE_BYTES) })).rejects.toThrow('CODE_TOO_LARGE');
+});

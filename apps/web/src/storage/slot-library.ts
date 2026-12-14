@@ -85,10 +85,13 @@ export class SlotLibrary {
   async previewImport(view: ImportTarget, code: string): Promise<ImportPreview> {
     const { slotId, generation, revision } = view;
     const checked = await this.inspect(await decodeSaveCode(code));
+    // A future clock would freeze the restored session until the local clock catches up.
+    if (checked.envelope.updatedAt > Date.now()) throw new Error('CODE_FUTURE');
     // Capture the exact target shown to the player. No lock, writes or clock advancement in preview.
     const commit = async () => {
       const release = await this.acquire(slotId);
       try {
+        if (checked.envelope.updatedAt > Date.now()) throw new Error('CODE_FUTURE');
         // saveSlot rechecks both counters and rotates backups in the same transaction.
         const envelope = { ...checked.envelope, revision: (revision ?? 0) + 1 };
         await this.storage.saveSlot(slotId, envelope, { generation, revision });

@@ -118,7 +118,7 @@ export function ImportButton({ target }: { target: ImportTarget }) {
         setPreview(await gameRuntime.previewImport(target, code));
       }
     } catch (cause) {
-      if (cause instanceof SaveConflictError) edit();
+      if (cause instanceof SaveConflictError || errorKey(cause) === 'CODE_FUTURE') edit();
       setError(errorKey(cause));
     } finally {
       setPending(false);

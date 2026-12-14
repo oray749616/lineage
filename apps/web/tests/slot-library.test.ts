@@ -165,3 +165,13 @@ test('海岸巡猎 survives export/import at 4/5, reaches 5/5 identically online
   expect((await storage.loadSlot('slot-1')).envelope).toEqual(sourceSave);
   expect((await storage.loadSlot('slot-2')).envelope).toEqual(b);
 });
+
+test('a future imported clock cannot freeze an existing character or replace its backups', async () => {
+  const { seed, library, storage } = setup();
+  seed('slot-1', a);
+  const [target] = await library.list() as ImportTarget[];
+  const original = await storage.loadSlot('slot-1');
+  const code = await encodeSaveCode({ ...b, updatedAt: Date.now() + 86400000 });
+  await expect(library.previewImport(target!, code)).rejects.toThrow('CODE_FUTURE');
+  expect(await storage.loadSlot('slot-1')).toEqual(original);
+});

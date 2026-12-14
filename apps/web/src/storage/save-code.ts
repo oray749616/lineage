@@ -10,8 +10,17 @@ async function transform(bytes: Uint8Array<ArrayBuffer>, inflate: boolean) {
   if (typeof CompressionStream === 'undefined' || typeof DecompressionStream === 'undefined') {
     throw new Error('CODE_UNSUPPORTED');
   }
-  const reader = new Blob([bytes]).stream()
-    .pipeThrough(inflate ? new DecompressionStream('gzip') : new CompressionStream('gzip'))
+  // Some browsers inflate a whole input chunk before the first read. Keep that burst bounded too.
+  let cursor = 0;
+  const input = new ReadableStream<Uint8Array<ArrayBuffer>>({
+    pull(controller) {
+      if (cursor >= bytes.length) { controller.close(); return; }
+      const chunk = bytes.subarray(cursor, cursor + (inflate ? 2048 : 65536));
+      cursor += chunk.length;
+      controller.enqueue(chunk);
+    },
+  });
+  const reader = input.pipeThrough(inflate ? new DecompressionStream('gzip') : new CompressionStream('gzip'))
     .getReader();
   const chunks: Uint8Array[] = [];
   let size = 0;

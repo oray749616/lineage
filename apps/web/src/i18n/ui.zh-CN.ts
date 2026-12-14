@@ -208,6 +208,7 @@ export const ui = {
   CODE_JSON: '存档文本无法解析，请检查存档码的来源。',
   CODE_CHECKSUM: '校验和不匹配，存档内容可能已损坏。',
   CODE_VERSION: '此存档来自更新的版本，请先更新游戏。',
+  CODE_FUTURE: '存档时间晚于本机当前时间。请校准设备时钟后重新预览。',
   CODE_REFERENCE: '存档引用了无法识别的游戏内容。',
   SAVE_CONFLICT: '目标槽位正在使用或已变更。请关闭占用的页面，刷新列表后重新预览。',
   backups: '恢复备份',
