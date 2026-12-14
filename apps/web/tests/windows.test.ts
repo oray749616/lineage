@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import { GameEngine } from '@lineage/engine';
 import { getCoreGameData } from '../src/data/game-data';
 import { gameStoreActions as store } from '../src/store/game-store';
-import { shortcutFor, windowIds, windowKeys } from '../src/store/windows';
+import { shortcutFor, windowIds, windowKeys, windowMoveFor } from '../src/store/windows';
 
 test('raising a window keeps one instance and Escape pops only the front window', () => {
   store.reset('playing');
@@ -52,6 +52,9 @@ test('shortcuts are unique and respect composition, modifiers, held keys and han
     metaKey: false, altKey: false, shiftKey: false, defaultPrevented: false,
   };
   expect(shortcutFor(key)).toBe('close');
+  expect(windowMoveFor(key)).toBeUndefined();
+  expect(windowMoveFor({ ...key, key: 'ArrowLeft' })).toEqual({ x: -16, y: 0 });
+  expect(windowMoveFor({ ...key, key: 'ArrowRight', repeat: true })).toEqual({ x: 16, y: 0 });
   expect(shortcutFor({ ...key, repeat: true })).toBeUndefined();
   expect(shortcutFor({ ...key, key: 'c' })).toBe('character');
   expect(shortcutFor({ ...key, key: 'i' })).toBe('inventory');
@@ -60,5 +63,7 @@ test('shortcuts are unique and respect composition, modifiers, held keys and han
   }
   for (const flag of ['isComposing', 'ctrlKey', 'metaKey', 'altKey', 'shiftKey', 'defaultPrevented']) {
     expect(shortcutFor({ ...key, key: 'c', [flag]: true })).toBeUndefined();
+    expect(windowMoveFor({ ...key, key: 'ArrowLeft', [flag]: true })).toBeUndefined();
+    expect(windowMoveFor({ ...key, key: 'ArrowRight', [flag]: true })).toBeUndefined();
   }
 });

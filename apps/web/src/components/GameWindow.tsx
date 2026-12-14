@@ -3,11 +3,7 @@ import { DotsSixIcon } from '@phosphor-icons/react';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useGameLocale } from '../i18n';
 import { gameStoreActions } from '../store/game-store';
-import type { WindowId } from '../store/windows';
-
-const arrows: Record<string, [number, number]> = {
-  ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16],
-};
+import { windowMoveFor, type WindowId } from '../store/windows';
 
 interface WindowProps {
   id: WindowId;
@@ -42,12 +38,13 @@ export function GameWindow({ id, layer, active, children }: WindowProps) {
       onPointerDownCapture={raise}
       onFocusCapture={raise}
       onKeyDown={(event) => {
-        const delta = arrows[event.key];
-        if (!delta || event.target !== event.currentTarget) return;
+        if (event.target !== event.currentTarget) return;
+        const delta = windowMoveFor(event.nativeEvent);
+        if (!delta) return;
         event.preventDefault();
         setPosition({
-          x: event.currentTarget.offsetLeft + delta[0],
-          y: event.currentTarget.offsetTop + delta[1],
+          x: event.currentTarget.offsetLeft + delta.x,
+          y: event.currentTarget.offsetTop + delta.y,
         });
       }}
       style={{
