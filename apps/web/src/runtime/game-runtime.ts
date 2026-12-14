@@ -16,7 +16,7 @@ export class GameRuntime {
   private storage!: StorageAdapter;
   private library!: SlotLibrary;
   private slot?: StoredSlot;
-  private rescue?: SaveEnvelope;
+  private rescue?: { pendingId?: string; envelope: SaveEnvelope };
   private legacyRaw?: string;
   private releaseLock?: () => void;
   private writes = Promise.resolve();
@@ -164,8 +164,8 @@ export class GameRuntime {
   }
 
   async exportRescue() {
-    if (!this.rescue || !this.slot) throw new Error('NOT_READY');
-    return this.library.exportSave(this.slot.slotId, this.rescue);
+    if (!this.rescue || this.rescue.pendingId || !this.slot) throw new Error('NOT_READY');
+    return this.library.exportSave(this.slot.slotId, this.rescue.envelope);
   }
 
   exportSlot(view: SlotView) { return this.library.exportSlot(view); }
@@ -257,7 +257,15 @@ export class GameRuntime {
       return;
     }
     if (this.rescue) {
-      if (m.type === 'SAVE_SNAPSHOT') this.rescue = m.envelope;
+      const id = this.rescue.pendingId;
+      if (id && (m.type === 'SAVE_SNAPSHOT' || m.type === 'SESSION_ERROR') && m.requestId === id) {
+        if (m.type === 'SAVE_SNAPSHOT') this.rescue.envelope = m.envelope;
+        this.rescue.pendingId = undefined;
+        state.patch({
+          phase: 'save_conflict', hasRescue: true, switching: false,
+          loadError: m.type === 'SAVE_SNAPSHOT' ? 'SAVE_CONFLICT' : 'RESCUE_PARTIAL',
+        });
+      }
       return;
     }
     switch (m.type) {
@@ -309,14 +317,15 @@ export class GameRuntime {
       if (this.epoch !== epoch) return;
       this.finish(m.requestId, undefined, failure(error));
       if (error instanceof SaveConflictError) {
-        // Freeze this session. Never overwrite the winner, but retain unsaved work for export.
-        this.rescue = m.envelope;
+        // The losing write may predate later commands. Freeze input and wait for a matching
+        // final snapshot before offering export. Keep the old one only as an explicit fallback.
+        const requestId = this.id();
+        this.rescue = { pendingId: requestId, envelope: m.envelope };
+        state.patch({ phase: 'booting', isSaving: false, offlineSummary: null });
         for (const p of this.pending.values()) p.reject(error);
         this.pending.clear();
-        this.post({ type: 'REQUEST_SAVE', reason: 'manual', nowMs: Date.now() });
+        this.post({ type: 'REQUEST_SAVE', requestId, reason: 'manual', nowMs: Date.now() });
         this.post({ type: 'RESET_SESSION', requestId: this.id() });
-        this.storageError(error);
-        state.patch({ hasRescue: true });
       } else {
         state.patch({ isSaving: false, saveFailed: true });
       }

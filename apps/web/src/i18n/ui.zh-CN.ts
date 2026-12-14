@@ -182,6 +182,7 @@ export const ui = {
   exportHint: '先保存最新进度，再生成可复制的存档码。',
   exportRescue: '导出未保存进度',
   rescueHint: '此页的更改未写入本机。请先导出存档码，之后可导入其他槽位。离开将丢弃这份未保存进度。',
+  RESCUE_PARTIAL: '未能取得最后一次快照。只能导出冲突发生时保存的副本，可能缺少后续操作。',
   discardRescue: '放弃未保存进度并返回',
   importSave: '导入存档码',
   importSource: '即将导入的角色',

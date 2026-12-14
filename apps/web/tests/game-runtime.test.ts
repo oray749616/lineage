@@ -160,3 +160,50 @@ test('recovery cannot clear a legacy slot repaired in another tab after listing'
   expect((await other.loadSlot('slot-1')).envelope).toEqual(repaired);
   runtime.dispose();
 });
+
+test('conflict export waits for the final snapshot, including commands issued during the losing write', async () => {
+  const { runtime, storage, workers } = setup();
+  await runtime.init();
+  await runtime.openSlot(entry(0));
+  await runtime.createCharacter(character('甲'));
+  const worker = workers[0]!;
+  let failWrite!: () => void;
+  storage.saveSlot = () => new Promise((_, reject) => { failWrite = () => reject(new SaveConflictError('SAVE_CONFLICT')); });
+  const pending = runtime.saveNow();
+  expect((await runtime.dispatch(gather)).ok).toBe(true);
+  const receive = worker.onmessage!;
+  let final: Extract<WorkerMessage, { type: 'SAVE_SNAPSHOT' }> | undefined;
+  worker.onmessage = event => {
+    if (event.data.type === 'SAVE_SNAPSHOT') final = event.data;
+    else receive(event);
+  };
+  failWrite();
+  await expect(pending).rejects.toBeInstanceOf(SaveConflictError);
+  expect(final).toBeDefined();
+  expect(state.read().hasRescue).toBe(false);
+  await expect(runtime.exportRescue()).rejects.toThrow('NOT_READY');
+  receive({ data: { ...final!, requestId: 'unrelated' } });
+  expect(state.read().hasRescue).toBe(false);
+  receive({ data: final! });
+  expect(state.read()).toMatchObject({ hasRescue: true, phase: 'save_conflict' });
+  const rescue = await runtime.exportRescue();
+  expect(inspectSave(await decodeSaveCode(rescue.code), registry).envelope).toEqual(final!.envelope);
+  expect(rescue.summary.activeActionId).toBe(gather.actionId);
+  runtime.dispose();
+});
+
+test('failed final capture explicitly identifies the last available snapshot as partial', async () => {
+  const { runtime, storage, workers } = setup();
+  await runtime.init();
+  await runtime.openSlot(entry(0));
+  await runtime.createCharacter(character('甲'));
+  const worker = workers[0]!;
+  storage.saveSlot = async () => {
+    worker.host.handle({ type: 'RESET_SESSION', requestId: 'interrupt' });
+    throw new SaveConflictError('SAVE_CONFLICT');
+  };
+  await runtime.returnToSlots();
+  expect(state.read()).toMatchObject({ phase: 'save_conflict', hasRescue: true, loadError: 'RESCUE_PARTIAL' });
+  expect((await runtime.exportRescue()).summary.characterName).toBe('甲');
+  runtime.dispose();
+});

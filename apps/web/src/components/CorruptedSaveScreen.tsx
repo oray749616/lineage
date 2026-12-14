@@ -75,6 +75,7 @@ export function CorruptedSaveScreen() {
   const { t } = useGameLocale();
   const phase = useGameStore((s) => s.phase);
   const [id, backups, rescue] = useGameStoreShallow(s => [s.slotId, s.backups, s.hasRescue] as const);
+  const partial = useGameStore(s => s.loadError === 'RESCUE_PARTIAL');
   const [discard, setDiscard] = useState(false);
   const corrupted = phase === 'corrupted_save';
   const recovering = corrupted || phase === 'backups';
@@ -90,6 +91,7 @@ export function CorruptedSaveScreen() {
         <p role="alert" className="text-sm leading-relaxed text-muted">
           {t(rescue ? 'rescueHint' : corrupted ? 'preserved' : `${phase}Hint`)}
         </p>
+        {partial && <p role="alert" className="text-sm text-danger">{t('RESCUE_PARTIAL')}</p>}
         {recovering && (
           <div className="space-y-2">
             {backups.length === 0 && <p className="text-sm text-muted">{t('noBackups')}</p>}
