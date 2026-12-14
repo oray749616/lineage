@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { isCastable, type PreviewCommand } from '@lineage/engine';
+import { isCastable, type ClassSlotSnapshot, type PreviewCommand } from '@lineage/engine';
 import { ActionButton } from '../components/ActionButton';
 import { Button, Chip, Separator } from '@heroui/react';
 import { ArrowDownIcon, ArrowUpIcon, XIcon, CheckCircleIcon, CircleIcon, RadioButtonIcon } from '@phosphor-icons/react';
@@ -69,12 +69,15 @@ export function SkillsPage() {
         </ol>
       </section>
       <Separator />
-      <SkillOrder order={slot.skillBar} />
+      <SkillOrder slot={slot} />
       <section>
         <h2 className="text-sm font-semibold">{t('skillList')}</h2>
         <ul className="divide-y divide-separator">
           {skills.map((id) => {
             const learned = slot.learnedSkills[id] ?? 0;
+            const castable = learned > 0 && isCastable(registry, id);
+            const toggle = learned > 0 && registry.combatSkills.get(id)?.kind === 'toggle';
+            const enabled = toggle ? slot.activeToggles.includes(id) : !slot.disabledSkills.includes(id);
             const next = rows.find((row) => row.skillId === id && row.skillLevel === learned + 1);
             return (
               <ActionRow
@@ -83,16 +86,16 @@ export function SkillsPage() {
                 description={entityDesc(id)}
               >
                 <div className="flex flex-wrap items-center gap-2">
-                  {learned > 0 && isCastable(registry, id) && !slot.skillBar.includes(id) && (
+                  {castable && enabled && !slot.skillBar.includes(id) && (
                     <Button size="sm" variant="secondary" onPress={() => setOrder([...slot.skillBar, id])}>
                       {t('queueSkill')}
                     </Button>
                   )}
-                  {learned > 0 && registry.combatSkills.get(id)?.kind === 'toggle' && (
+                  {(castable || toggle) && (
                     <Button size="sm" variant="secondary" onPress={() => void runCommand({
-                      type: 'TOGGLE_SKILL', skillId: id, enabled: !slot.activeToggles.includes(id),
+                      type: 'TOGGLE_SKILL', skillId: id, enabled: !enabled,
                     })}>
-                      {t(slot.activeToggles.includes(id) ? 'disableSkill' : 'enableSkill')}
+                      {t(enabled ? 'disableSkill' : 'enableSkill')}
                     </Button>
                   )}
                   {next && (
@@ -119,7 +122,8 @@ function setOrder(skillIds: string[]) {
   void runCommand({ type: 'SET_SKILL_BAR', skillIds });
 }
 
-function SkillOrder({ order }: { order: readonly string[] }) {
+function SkillOrder({ slot }: { slot: ClassSlotSnapshot }) {
+  const order = slot.skillBar;
   const { t, entityName } = useGameLocale();
   function move(index: number, step: number) {
     const next = [...order];
@@ -142,7 +146,9 @@ function SkillOrder({ order }: { order: readonly string[] }) {
           return (
             <li key={id} className="flex items-center gap-2 py-1 text-sm">
               <span className="text-muted">{index + 1}</span>
-              <span className="grow">{name}</span>
+              <span className="grow">{name}{slot.disabledSkills.includes(id) && (
+                <span className="ml-2 text-xs text-muted">{t('disabledSkill')}</span>
+              )}</span>
               <Button isIconOnly size="sm" variant="secondary" aria-label={t('moveUp', { name })}
                 isDisabled={index === 0} onPress={() => move(index, -1)}>
                 <ArrowUpIcon aria-hidden />

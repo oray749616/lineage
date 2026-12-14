@@ -62,6 +62,17 @@ test('single-item comparison excludes armor sets, preserves removed stats and fo
   expect(modifierValue({ stat: 'pCritRate', op: 'flat', value: 0.025 })).toBe('+2.5%');
 });
 
+test('disabled skills retain their priority and can be enabled again via the Worker', () => {
+  const { dispatch } = session();
+  const skillId = 'core:cskill:power_strike';
+  dispatch({ type: 'SET_SKILL_BAR', skillIds: [skillId] });
+  dispatch({ type: 'TOGGLE_SKILL', skillId, enabled: false });
+  expect(store.read().character?.classSlots[0]?.disabledSkills).toEqual([skillId]);
+  dispatch({ type: 'TOGGLE_SKILL', skillId, enabled: true });
+  expect(store.read().character?.classSlots[0]?.disabledSkills).toEqual([]);
+  expect(store.read().character?.classSlots[0]?.skillBar).toEqual([skillId]);
+});
+
 test('inventory alone equips and removes gear while both projections stay current', () => {
   const { engine, dispatch } = session();
   store.openWindow('inventory');

@@ -93,7 +93,20 @@ body {
 
   .combat-log {
     bottom: 0.75rem;
-    max-height: 4rem;
     width: clamp(9rem, 100% - 22rem, 16rem);
+  }
+
+  .combat-log > ol {
+    max-height: 2.5rem;
+  }
+}
+
+@media (height < 40rem) {
+  .item-tooltip {
+    padding: 0.5rem;
+  }
+
+  .item-tooltip > div {
+    line-height: 1rem;
   }
 }

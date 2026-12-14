@@ -1,9 +1,9 @@
 import type { GameEvent } from '@lineage/engine';
-import { useLayoutEffect, useRef } from 'react';
+import { memo, useLayoutEffect, useRef } from 'react';
 import { useGameLocale } from '../i18n';
 import { useGameStore } from '../store/game-store';
 
-function CombatLine({ event }: { event: GameEvent }) {
+const CombatLine = memo(function CombatLine({ event }: { event: GameEvent }) {
   const { t, entityName } = useGameLocale();
   switch (event.type) {
     case 'COMBAT_ATTACK': {
@@ -40,12 +40,12 @@ function CombatLine({ event }: { event: GameEvent }) {
     default:
       return null;
   }
-}
+});
 
 export function CombatLog() {
   const { t } = useGameLocale();
   const log = useGameStore(s => s.combatLog);
-  const scroll = useRef<HTMLDivElement>(null);
+  const scroll = useRef<HTMLOListElement>(null);
   const following = useRef(true);
   useLayoutEffect(() => {
     const el = scroll.current;
@@ -54,15 +54,18 @@ export function CombatLog() {
   if (!log.length) return null;
   return (
     <div
-      ref={scroll}
       role="log"
       aria-label={t('combatLog')}
-      onScroll={({ currentTarget: el }) => {
-        following.current = el.scrollHeight - el.scrollTop - el.clientHeight < 4;
-      }}
-      className="combat-log absolute bottom-20 left-3 max-h-[7.5rem] w-[min(100%-1.5rem,20rem)] overflow-y-auto overscroll-contain rounded-2xl border border-border bg-overlay/95 px-3 py-2 text-xs leading-5 shadow-overlay md:bottom-5 md:left-5 md:w-(--side-width)"
+      className="combat-log absolute bottom-20 left-3 w-[min(100%-1.5rem,20rem)] rounded-2xl border border-border bg-overlay/95 px-3 py-2 text-xs leading-5 shadow-overlay md:bottom-5 md:left-5 md:w-(--side-width)"
     >
-      <ol>
+      <ol
+        ref={scroll}
+        tabIndex={0}
+        className="max-h-25 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-focus"
+        onScroll={({ currentTarget: el }) => {
+          following.current = el.scrollHeight - el.scrollTop - el.clientHeight < 4;
+        }}
+      >
         {log.map(({ id, event }) => <CombatLine key={id} event={event} />)}
       </ol>
     </div>

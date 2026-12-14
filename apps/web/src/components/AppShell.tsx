@@ -1,4 +1,4 @@
-import { Activity, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Activity, useEffect, useLayoutEffect, useRef } from 'react';
 import { CharacterInfo } from './CharacterStatus';
 import { SkillsPage } from '../pages/SkillsPage';
 import { ActivityWindow } from '../pages/CombatPage';
@@ -13,6 +13,7 @@ import { CombatLog } from './CombatLog';
 import { BottomDock } from './BottomDock';
 import { GameWindow } from './GameWindow';
 import { MainScene } from './MainScene';
+import { useMediaQuery } from './useMediaQuery';
 import { SceneHeader } from './SceneHeader';
 
 const pages = {
@@ -34,15 +35,7 @@ function WindowLayer() {
   const stack = useGameStore(s => s.windows);
   const top = stack.at(-1);
   const last = useRef<WindowId>(undefined);
-  const [narrow, setNarrow] = useState(() => window.matchMedia(narrowLayout).matches);
-
-  useEffect(() => {
-    const media = window.matchMedia(narrowLayout);
-    const update = () => setNarrow(media.matches);
-    media.addEventListener('change', update);
-    update();
-    return () => media.removeEventListener('change', update);
-  }, []);
+  const narrow = useMediaQuery(narrowLayout);
 
   useLayoutEffect(() => {
     if (!top && last.current) {

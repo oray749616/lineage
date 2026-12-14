@@ -21,6 +21,7 @@ import {
   SwordIcon,
   TShirtIcon,
 } from '@phosphor-icons/react';
+import { useMediaQuery } from '../components/useMediaQuery';
 import { ItemDetails } from '../components/ItemDetails';
 import { equippedOwner, getCoreGameData } from '../data/game-data';
 import { useGameLocale } from '../i18n';
@@ -80,6 +81,7 @@ function InventoryGold() {
 function SlotButton({
   label,
   selected,
+  shortScreen,
   item,
   equipped,
   select,
@@ -88,6 +90,7 @@ function SlotButton({
 }: {
   label: string;
   selected: boolean;
+  shortScreen: boolean;
   item?: Item;
   equipped?: Item;
   select: () => void;
@@ -108,7 +111,8 @@ function SlotButton({
       <Tooltip.Trigger<'button'> render={button => <button type="button" {...button} />} {...props}>
         {children}
       </Tooltip.Trigger>
-      <Tooltip.Content placement="top start" offset={8} className="pointer-events-none w-64 max-w-[calc(100vw-2rem)] p-3">
+      <Tooltip.Content placement={shortScreen ? 'left' : 'top start'} offset={8}
+        className="item-tooltip w-64 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain p-3">
         <ItemDetails item={item} equipped={equipped} />
       </Tooltip.Content>
     </Tooltip>
@@ -117,6 +121,7 @@ function SlotButton({
 
 export function InventoryPage() {
   const { t, entityName } = useGameLocale();
+  const shortScreen = useMediaQuery('(height < 40rem) and (width >= 36rem)');
   const inventory = useGameStore((s) => s.inventory);
   const { items, armorSets } = getCoreGameData().registry;
   const [selection, select] = useState<Selection>();
@@ -207,6 +212,7 @@ export function InventoryPage() {
     return (
       <SlotButton
         key={slot}
+        shortScreen={shortScreen}
         label={label}
         item={id ? items.get(id) : undefined}
         selected={selectedSlot === slot}
@@ -226,7 +232,10 @@ export function InventoryPage() {
       <div className="grid grid-cols-2 divide-x divide-separator">
         {[leftSlots, rightSlots].map((group, index) => (
           <section key={index} className="first:pr-3 last:pl-3">
-            <h3 className="mb-1 text-xs font-medium text-muted">{t(index ? 'jewelry' : 'equippedSlots')}</h3>
+            <h3 className="mb-1 text-xs font-medium text-muted"
+              title={t('inventoryHint', { count: slots.filter(occupiedBy).length, total: slots.length })}>
+              {t(index ? 'jewelry' : 'equippedSlots')}
+            </h3>
             <div className="grid grid-cols-3 gap-1">
               {group.map((slot, i) => slot ? renderSlot(slot) : <span aria-hidden key={i} />)}
             </div>
@@ -283,6 +292,7 @@ export function InventoryPage() {
               return (
                 <SlotButton
                   key={id}
+                  shortScreen={shortScreen}
                   label={`${entityName(id)} ×${count}`}
                   selected={!!selection && 'itemId' in selection && selection.itemId === id}
                   item={candidate}
@@ -339,6 +349,7 @@ export function InventoryPage() {
                 {t('shop')}
               </Button>
               <Button size="sm" variant="secondary" onPress={() => {
+                select(undefined);
                 setSorted(true);
                 setPage(0);
               }}>
