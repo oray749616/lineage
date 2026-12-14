@@ -9,3 +9,56 @@
 body {
   @apply min-h-dvh bg-background font-sans text-foreground tabular-nums antialiased;
 }
+
+/* Keep a dragged window inside the workspace even when the viewport shrinks. */
+.game-window {
+  --hud-height: 6.75rem;
+  /* On short screens, overlap the HUD to keep at least 14rem for the window when possible. */
+  --hud-space: clamp(0px, 100% - 14rem, var(--hud-height));
+  --panel-width: min(48rem, 100%);
+  --panel-height: min(40rem, 100% - var(--hud-space));
+  --start-x: (100% - var(--panel-width)) / 2;
+  width: var(--panel-width);
+  height: var(--panel-height);
+  left: clamp(0px, var(--window-x, var(--start-x)), 100% - var(--panel-width));
+  top: clamp(0px, var(--window-y, var(--hud-space)), 100% - var(--panel-height));
+}
+
+#window-character, #window-inventory {
+  --panel-width: var(--side-width);
+  --panel-height: min(32rem, 100% - var(--hud-space));
+  --start-x: 0px;
+}
+
+#window-inventory {
+  --panel-height: min(36rem, 100% - var(--hud-space));
+  --start-x: 100% - var(--panel-width);
+}
+
+.game-window[data-active=true] {
+  @apply border-accent;
+}
+
+.game-window[data-active=true] > header {
+  @apply bg-accent-soft text-accent-soft-foreground;
+}
+
+@media (width < 56rem) {
+  .game-window {
+    --hud-height: 8.75rem;
+  }
+}
+
+@media (width < 40rem) {
+  .game-window {
+    --hud-height: 12.5rem;
+  }
+}
+
+@media (width < 48rem) {
+  .game-window {
+    inset: var(--hud-space) 0 0;
+    width: 100%;
+    height: auto;
+  }
+}

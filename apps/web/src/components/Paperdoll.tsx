@@ -1,6 +1,6 @@
 export function Paperdoll() {
   return (
-    <svg className="my-1 h-48 w-28" viewBox="0 0 120 210" fill="none" aria-hidden="true">
+    <svg className="h-20 w-12" viewBox="0 0 120 210" fill="none" aria-hidden="true">
       <ellipse
         cx="60"
         cy="186"

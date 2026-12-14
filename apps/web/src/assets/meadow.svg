@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="grass" width="59" height="43" patternUnits="userSpaceOnUse">
+      <path fill="#a4d88d" d="M0 0h59v43H0z"/>
+      <path fill="#93cf83" d="M2 4h6v2H2zm29 25h9v2h-9zm14-19h2v2h-2zm6 23h4v2h-4zM14 36h5v2h-5z"/>
+      <path fill="#bde59b" d="M7 28h3v1H7zm12-16h6v2h-6zm4 4h5v1h-5zm16 21h3v2h-3z"/>
+      <path fill="#72b975" d="M13 19h1v2h1v-3h1v3h1v-1h1v2h-5zm31-6h1v2h1v-3h1v4h-3z"/>
+    </pattern>
+    <pattern id="water" width="71" height="38" patternUnits="userSpaceOnUse">
+      <path fill="#62c6d0" d="M0 0h71v38H0z"/>
+      <path fill="#88d9d9" d="M6 8h12v2H6zm33 16h23v2H39zm21-21h5v1h-5zM13 31h9v2h-9z"/>
+      <path fill="#d7f6e4" d="M17 9h6v1h-6zm22 14h8v1h-8z"/>
+    </pattern>
+    <g id="pine">
+      <path fill="#408e65" opacity=".45" d="M-8-1h17v2h5v3h-5v2H-5V5h-6V1h3z"/>
+      <path fill="#744433" d="M-3-12h6V3h-6z"/>
+      <path fill="#bc7646" d="M-2-7h2v9h-2z"/>
+      <path fill="#235e50" d="M-2-39h4v4h2v4h2v4h2v4h2v4H8v4h3v4h3v4h-4v2H6v2H-6v-2h-5v-2h-3v-4h3v-4h3v-4h-2v-4h2v-4h2v-4h2v-4h2z"/>
+      <path fill="#298461" d="M-11-8v-3h2v-4h3v-5H8v4h2v5h2v2H7v2H-4v-3h-3v2z"/>
+      <path fill="#45a85b" d="M-2-38h3v5h2v5h2v4h2v3h2v2H5v2h-8v-2h-2v2h-4v-3h2v-4h2v-4h2v-5h1zm-6 23h4v3h-3v2h-3v-2h2z"/>
+      <path fill="#84c857" d="M-2-38h2v7h2v4h-4v3h-4v-3h2v-5h2zm-3 16h3v2h-3z"/>
+    </g>
+    <g id="grove">
+      <use href="#pine" transform="translate(-17 -7) scale(.75)"/>
+      <use href="#pine" transform="translate(8) scale(1.25)"/>
+      <use href="#pine" transform="translate(-9 8) scale(.89)"/>
+      <use href="#pine" transform="translate(25 9) scale(.7)"/>
+    </g>
+    <g id="flowers">
+      <path fill="#519661" d="M0 0h2v3H0zm5-4h2v5H5zm7 5h2v3h-2z"/>
+      <path fill="#fff8ce" d="M-1-2h4v3h-4zm5-4h4v3H4zm7 5h4v3h-4z"/>
+      <path fill="#efac45" d="M0-1h2v2H0zm5-4h2v2H5zm7 5h2v2h-2z"/>
+    </g>
+    <g id="stone">
+      <path fill="#699d75" d="M-3 0h19v3H-3z"/>
+      <path fill="#849a92" d="M0 1v-6h3v-3h7v2h3v7z"/>
+      <path fill="#c7cdb0" d="M0-3v-2h3v-3h7v3H7v2z"/>
+    </g>
+  </defs>
+  <path fill="url(#grass)" d="M0 0h480v300H0z"/>
+  <path fill="#c2df8d" d="M0 174Q107 155 148 131T270 113Q348 130 349 162T253 204Q200 208 161 185T0 211Z"/>
+  <path fill="#f0d7a0" d="M-1 180Q83 159 137 155Q161 114 237 115T333 145Q366 157 399 125L407 151Q355 182 325 171Q313 192 256 194T158 173Q91 172-1 201Z"/>
+  <ellipse cx="236" cy="155" rx="91" ry="36" fill="#f6e1b3"/>
+  <path fill="#e9c58a" d="M173 151h6v2h-6zm22 19h4v2h-4zm87 8h7v2h-7zm18-36h5v2h-5zm-96-15h4v2h-4zm36 53h7v2h-7zm-101-16h8v2h-8z"/>
+  <path fill="url(#water)" stroke="#f9e1af" stroke-width="15" d="M356-18Q420 50 393 92T400 171Q421 219 340 314H510V-18Z"/>
+  <path fill="none" stroke="#fff4d9" stroke-width="3" d="M359-18Q426 50 399 92T406 171Q428 219 348 314"/>
+  <use href="#grove" x="11" y="80"/><use href="#grove" x="83" y="114"/>
+  <use href="#pine" x="35" y="120"/><use href="#pine" x="134" y="63"/>
+  <use href="#grove" x="169" y="87"/><use href="#pine" x="230" y="45"/>
+  <use href="#grove" x="285" y="49"/><use href="#pine" x="316" y="97"/>
+  <use href="#grove" x="347" y="82"/><use href="#grove" x="39" y="269"/>
+  <use href="#pine" x="73" y="241"/><use href="#grove" x="126" y="301"/>
+  <use href="#grove" x="158" y="234"/><use href="#pine" x="205" y="274"/>
+  <use href="#grove" x="265" y="296"/><use href="#pine" x="295" y="230"/>
+  <use href="#grove" x="329" y="254"/><use href="#pine" x="365" y="202"/>
+  <use href="#stone" x="131" y="137"/><use href="#stone" x="217" y="224"/>
+  <use href="#stone" x="357" y="117"/><use href="#stone" x="312" y="208"/>
+  <use href="#flowers" x="103" y="133"/><use href="#flowers" x="285" y="113"/>
+  <use href="#flowers" x="157" y="114"/><use href="#flowers" x="184" y="217"/>
+  <use href="#flowers" x="76" y="201"/><use href="#flowers" x="344" y="182"/>
+  <use href="#flowers" x="258" y="212"/><use href="#flowers" x="240" y="73"/>
+</svg>

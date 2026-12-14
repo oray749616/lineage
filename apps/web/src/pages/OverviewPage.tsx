@@ -1,8 +1,9 @@
-import { Button, Chip, Separator, Tooltip } from '@heroui/react';
-import { WarningCircleIcon } from '@phosphor-icons/react';
-import { EquipmentSlotSchema, PrimaryStatSchema } from '@lineage/game-data';
+import { Button, Chip, Separator } from '@heroui/react';
+import { Attributes } from '../components/CharacterStatus';
+import { EquipmentSlotSchema } from '@lineage/game-data';
 import { ActivityProgress, activityTarget } from '../components/ActivityProgress';
-import { SmoothProgressBar } from '../components/SmoothProgressBar';
+import { StatusDetails } from '../components/StatusDetails';
+import { QuestTracker } from '../components/QuestTracker';
 import { equippedOwner, getCoreGameData } from '../data/game-data';
 import { useGameLocale } from '../i18n';
 import { runCommand } from '../runtime/ui-actions';
@@ -32,7 +33,7 @@ function ActivityHeader() {
               {t('stop')}
             </Button>
           )}
-          <Button size="sm" onPress={() => gameStoreActions.setActiveNav(kind ?? 'combat')}>
+          <Button size="sm" onPress={() => gameStoreActions.openWindow(kind ?? 'combat')}>
             {t(kind ? 'details' : 'chooseTarget')}
           </Button>
         </div>
@@ -60,87 +61,21 @@ function Metrics() {
   );
 }
 
-function Attributes() {
-  const { t } = useGameLocale();
-  const stats = useGameStoreShallow((s) => s.ui?.primaryStats);
-  const derived = useGameStoreShallow((s) => s.ui?.derivedStats);
-  return (
-    <div className="min-w-0">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="text-sm font-semibold">{t('primary')}</h2>
-        <Button size="sm" variant="tertiary" onPress={() => gameStoreActions.setActiveNav('character')}>
-          {t('careerPath')} →
-        </Button>
-      </div>
-      <dl className="grid grid-cols-2 gap-x-6">
-        {PrimaryStatSchema.options.map((stat) => (
-          <div key={stat} className="flex justify-between border-b border-separator py-3 text-sm">
-            <dt className="flex items-center gap-1 text-muted">
-              {t(`stat.${stat}`)} {t(stat)}
-              <Tooltip delay={200}>
-                <Tooltip.Trigger
-                  aria-label={t('statInfo', { stat: t(`stat.${stat}`) })}
-                  className="inline-flex cursor-default rounded-sm"
-                >
-                  <WarningCircleIcon aria-hidden size={14} />
-                </Tooltip.Trigger>
-                <Tooltip.Content showArrow className="max-w-64">
-                  <Tooltip.Arrow />
-                  {t(`statEffect.${stat}`)}
-                </Tooltip.Content>
-              </Tooltip>
-            </dt>
-            <dd>{stats?.[stat] ?? '—'}</dd>
-          </div>
-        ))}
-      </dl>
-      <h2 className="mt-6 text-sm font-semibold">{t('derived')}</h2>
-      <dl className="grid grid-cols-2 gap-x-6">
-        {(['pAtk', 'mAtk', 'pDef', 'mDef', 'atkSpd', 'castSpd'] as const).map((stat) => (
-          <div key={stat} className="flex justify-between border-b border-separator py-3 text-sm">
-            <dt className="text-muted">{t(stat)}</dt>
-            <dd>{derived?.[stat].toLocaleString(undefined, { maximumFractionDigits: 1 })}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
-}
-
 function AdventureSnapshot() {
   const { t, entityName } = useGameLocale();
   const inventory = useGameStore((s) => s.inventory);
-  const active = useGameStore((s) => s.quests?.active);
   const loot = useGameStore((s) => s.recentEvents.findLast((e) => e.type === 'ITEM_ADDED'));
-  const firstQuest = Object.values(active ?? {})[0];
-  const goal = firstQuest && getCoreGameData().registry.quests.get(firstQuest.questId)?.objectives[0];
   return (
     <div>
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-semibold">{t('adventureSnapshot')}</h2>
-        <Button size="sm" variant="tertiary" onPress={() => gameStoreActions.setActiveNav('quests')}>
+        <Button size="sm" variant="tertiary" onPress={() => gameStoreActions.openWindow('quests')}>
           {t('allQuests')}
         </Button>
       </div>
       <div className="divide-y divide-separator text-sm">
-        <div className="space-y-2 py-3">
-          {firstQuest && goal ? (
-            <>
-              <div className="flex justify-between">
-                {entityName(firstQuest.questId)}{' '}
-                <span>
-                  {firstQuest.progress[0]} / {goal.qty}
-                </span>
-              </div>
-              <SmoothProgressBar
-                label={entityName(firstQuest.questId)}
-                size="sm"
-                value={(firstQuest.progress[0] ?? 0) / goal.qty}
-              />
-            </>
-          ) : (
-            <p className="text-muted">{t('noQuests')}</p>
-          )}
+        <div className="py-3">
+          <QuestTracker />
         </div>
         {[
           [
@@ -153,7 +88,7 @@ function AdventureSnapshot() {
             key={key}
             type="button"
             className="flex w-full justify-between py-3"
-            onClick={() => gameStoreActions.setActiveNav('inventory')}
+            onClick={() => gameStoreActions.openWindow('inventory')}
           >
             <span className="text-muted">{t(String(key))}</span>
             {value}
@@ -172,6 +107,7 @@ export function OverviewPage() {
   return (
     <section className="space-y-9">
       <ActivityHeader />
+      <StatusDetails />
       <Separator />
       <Metrics />
       <Separator />

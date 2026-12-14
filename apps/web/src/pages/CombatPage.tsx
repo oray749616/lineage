@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { Button, Surface, Switch, Tabs } from '@heroui/react';
-import { ShieldChevronIcon, SkullIcon, SwordIcon } from '@phosphor-icons/react';
+import { HammerIcon, ShieldChevronIcon, SkullIcon, StorefrontIcon, SwordIcon, TreeIcon } from '@phosphor-icons/react';
 import { PageHeading } from '../components/PageLayout';
 import { SmoothProgressBar } from '../components/SmoothProgressBar';
-import { ResourceMeter } from '../components/TopDynamicIsland';
+import { ResourceMeter } from '../components/StatusDetails';
 import { getCoreGameData } from '../data/game-data';
 import { useGameLocale } from '../i18n';
 import { runCommand } from '../runtime/ui-actions';
-import { useGameStore, useGameStoreShallow } from '../store/game-store';
+import { windowKeys } from '../store/windows';
+import { gameStoreActions, useGameStore, useGameStoreShallow } from '../store/game-store';
 
 function AttackMeter({ enemy = false }: { enemy?: boolean }) {
   const { t } = useGameLocale();
@@ -55,7 +56,7 @@ function CombatPreferences() {
           })
         }
       >
-        <Switch.Content>
+        <Switch.Content className="whitespace-normal">
           <Switch.Control>
             <Switch.Thumb />
           </Switch.Control>
@@ -77,7 +78,7 @@ function CombatPreferences() {
           })
         }
       >
-        <Switch.Content>
+        <Switch.Content className="whitespace-normal">
           <Switch.Control>
             <Switch.Thumb />
           </Switch.Control>
@@ -88,7 +89,36 @@ function CombatPreferences() {
   );
 }
 
-export function CombatPage() {
+// Preserve existing entrances until town services are available in the scene.
+const services = [['gathering', TreeIcon], ['crafting', HammerIcon], ['shop', StorefrontIcon]] as const;
+
+export function ActivityWindow() {
+  const { t } = useGameLocale();
+  const windows = useGameStore(s => s.windows);
+  return (
+    <div className="space-y-5">
+      <nav aria-label={t('world')} className="grid grid-cols-3 gap-2">
+        {services.map(([id, Icon]) => (
+          <Button
+            id={`launch-${id}`}
+            key={id}
+            size="sm"
+            className="w-full min-w-0"
+            aria-keyshortcuts={windowKeys[id]}
+            variant={windows.includes(id) ? 'primary' : 'secondary'}
+            onPress={() => gameStoreActions.openWindow(id)}
+          >
+            <Icon aria-hidden />
+            {t(id)}
+          </Button>
+        ))}
+      </nav>
+      <CombatPage />
+    </div>
+  );
+}
+
+function CombatPage() {
   const { t, entityName } = useGameLocale();
   const { monsters, dropTables } = getCoreGameData().registry;
   const currentId = useGameStore((s) => s.ui?.combat.monsterId);
@@ -104,7 +134,7 @@ export function CombatPage() {
       variant="secondary"
       selectedKey={zone}
       onSelectionChange={(id) => setZone(String(id))}
-      className="grid min-w-0 items-center gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-y-8"
+      className="grid min-w-0 grid-cols-1 items-center gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-y-8"
     >
       <PageHeading title={t('combatFull')} description={entityName(zone)} />
       <Tabs.ListContainer>
