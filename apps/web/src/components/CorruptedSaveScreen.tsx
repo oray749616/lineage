@@ -1,13 +1,17 @@
 import { AlertDialog, Button } from '@heroui/react';
-import { FileXIcon, TrashIcon } from '@phosphor-icons/react';
+import { ClockCounterClockwiseIcon, FileXIcon, TrashIcon } from '@phosphor-icons/react';
 import { useId, useState } from 'react';
 import { useGameLocale } from '../i18n';
 import { gameRuntime } from '../runtime/game-runtime';
-import { useGameStore } from '../store/game-store';
+import { slotNumber } from '../storage/slot-library';
+import { useGameStore, useGameStoreShallow } from '../store/game-store';
+import { ExportButton } from './SaveTransfer';
 
 /** 坏档恢复与设置页共用的二次确认清空按钮。 */
 export function ResetSlotButton() {
   const { t } = useGameLocale();
+  const [id, name] = useGameStoreShallow(s => [s.slotId, s.characterName] as const);
+  const slot = t('slotLabel', { number: slotNumber(id) });
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
   const descriptionId = useId();
@@ -17,8 +21,6 @@ export function ResetSlotButton() {
     setPending(true);
     try {
       await gameRuntime.resetCurrentSlot();
-    } catch {
-      // 运行时已保留恢复页并写入错误信息。
     } finally {
       setOpen(false);
       setPending(false);
@@ -45,7 +47,7 @@ export function ResetSlotButton() {
             </AlertDialog.Header>
             <AlertDialog.Body>
               <p id={descriptionId} className="text-sm text-muted">
-                {t('confirmReset')}
+                {t('confirmReset', { slot, name: name || t('slotError') })}
               </p>
             </AlertDialog.Body>
             <AlertDialog.Footer>
@@ -72,28 +74,48 @@ export function ResetSlotButton() {
 export function CorruptedSaveScreen() {
   const { t } = useGameLocale();
   const phase = useGameStore((s) => s.phase);
-  const backupDates = useGameStore((s) => s.backupDates);
+  const [id, backups, rescue] = useGameStoreShallow(s => [s.slotId, s.backups, s.hasRescue] as const);
+  const partial = useGameStore(s => s.loadError === 'RESCUE_PARTIAL');
+  const [discard, setDiscard] = useState(false);
   const corrupted = phase === 'corrupted_save';
+  const recovering = corrupted || phase === 'backups';
 
   return (
     <main className="grid min-h-dvh place-items-center p-4">
-      <section className="w-full max-w-md space-y-4 rounded-3xl p-6">
-        <span className="grid size-12 place-items-center rounded-2xl bg-danger-soft text-danger">
-          <FileXIcon aria-hidden size={26} weight="duotone" />
+      <section className="w-full max-w-md space-y-4 rounded-3xl bg-surface p-6">
+        <span className={`grid size-12 place-items-center rounded-2xl ${phase === 'backups' ? 'bg-accent-soft text-accent' : 'bg-danger-soft text-danger'}`}>
+          {phase === 'backups' ? <ClockCounterClockwiseIcon aria-hidden size={26} /> : <FileXIcon aria-hidden size={26} weight="duotone" />}
         </span>
+        {id && <p className="text-sm text-muted">{t('slotLabel', { number: slotNumber(id) })}</p>}
         <h1 className="text-xl font-bold">{t(corrupted ? 'corrupt' : phase)}</h1>
         <p role="alert" className="text-sm leading-relaxed text-muted">
-          {t(corrupted ? 'preserved' : `${phase}Hint`)}
+          {t(rescue ? 'rescueHint' : corrupted ? 'preserved' : `${phase}Hint`)}
         </p>
+        {partial && <p role="alert" className="text-sm text-danger">{t('RESCUE_PARTIAL')}</p>}
+        {recovering && (
+          <div className="space-y-2">
+            {backups.length === 0 && <p className="text-sm text-muted">{t('noBackups')}</p>}
+            {backups.map(({ name, updatedAt, index }) => (
+              <Button key={index} className="h-auto w-full whitespace-normal py-3 [overflow-wrap:anywhere]" variant="secondary"
+                onPress={() => gameRuntime.restoreBackup(index)}>
+                {t('restoreBackup', { name, time: new Date(updatedAt).toLocaleString('zh-CN') })}
+              </Button>
+            ))}
+          </div>
+        )}
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="secondary" onPress={() => window.location.reload()}>
-            {t('retryLoad')}
-          </Button>
-          {corrupted && backupDates.map((time, index) => Number.isSafeInteger(time) && (
-            <Button key={index} size="sm" onPress={() => gameRuntime.restoreBackup(index)}>
-              {t('restoreBackup', { time: new Date(time).toLocaleString('zh-CN') })}
+          {rescue && <ExportButton label={t('exportRescue')} load={() => gameRuntime.exportRescue()} />}
+          {rescue && discard ? <>
+            <Button variant="secondary" onPress={() => setDiscard(false)}>{t('cancel')}</Button>
+            <Button variant="danger" onPress={() => void gameRuntime.returnToSlots()}>{t('discardRescue')}</Button>
+          </> : (
+            <Button variant="secondary" onPress={() => rescue ? setDiscard(true) : void gameRuntime.returnToSlots()}>
+              {t('slotBack')}
             </Button>
-          ))}
+          )}
+          {(phase === 'session_error' || phase === 'storage_error') && (
+            <Button variant="secondary" onPress={() => window.location.reload()}>{t('retryLoad')}</Button>
+          )}
           {corrupted && <ResetSlotButton />}
         </div>
       </section>

@@ -69,7 +69,7 @@ export class IndexedDbAdapter implements StorageAdapter {
           || !Number.isSafeInteger(envelope.revision) || envelope.revision < 0) throw new Error('Invalid envelope');
         return { ...emptySlot(id), revision: envelope.revision, envelope };
       } catch (cause) {
-        throw new CorruptedSaveError('SAVE_INVALID', { cause });
+        throw new CorruptedSaveError(raw, cause);
       }
     });
   }
@@ -85,8 +85,11 @@ export class IndexedDbAdapter implements StorageAdapter {
     });
   }
 
-  async deleteSlot(id: string, expected: SlotVersion) {
+  async deleteSlot(id: string, expected: SlotVersion, legacyRaw?: string) {
     const cleared = await this.update(id, (current) => {
+      if (legacyRaw !== undefined && (current || (this.legacy ?? globalThis.localStorage).getItem(legacyPrefix + id) !== legacyRaw)) {
+        throw new SaveConflictError('SAVE_CONFLICT');
+      }
       const slot = current ?? emptySlot(id);
       if (slot.generation !== expected.generation || slot.revision !== expected.revision) {
         throw new SaveConflictError('SAVE_CONFLICT');
@@ -94,7 +97,11 @@ export class IndexedDbAdapter implements StorageAdapter {
       // Even if the next character also starts at revision 1, the previous writer is obsolete.
       return emptySlot(id, slot.generation + 1);
     });
-    (this.legacy ?? globalThis.localStorage).removeItem(legacyPrefix + id);
+    // The tombstone is authoritative even if browser permissions change after the commit.
+    try {
+      const storage = this.legacy ?? globalThis.localStorage;
+      if (legacyRaw === undefined || storage.getItem(legacyPrefix + id) === legacyRaw) storage.removeItem(legacyPrefix + id);
+    } catch { /* A subsequent load reads the tombstone first. */ }
     return cleared;
   }
 

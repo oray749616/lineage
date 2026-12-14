@@ -6,12 +6,14 @@ import { gameStoreActions, useGameStoreShallow, type GameStoreState } from '../s
 import { gameRuntime } from './game-runtime';
 
 export async function runCommand(command: GameCommand) {
+  const { slotId } = gameStoreActions.read();
+  const current = () => gameStoreActions.read().slotId === slotId && gameStoreActions.read().phase === 'playing';
   try {
     const result = await gameRuntime.dispatch(command);
-    gameStoreActions.patch({ loadError: result.ok ? null : result.code });
+    if (current()) gameStoreActions.patch({ loadError: result.ok ? null : result.code });
     return result.ok;
   } catch (error) {
-    gameStoreActions.patch({ loadError: error instanceof Error ? error.message : 'NOT_READY' });
+    if (current()) gameStoreActions.patch({ loadError: error instanceof Error ? error.message : 'NOT_READY' });
     return false;
   }
 }

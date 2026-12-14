@@ -16,9 +16,11 @@ import { Crest } from './Crest';
 import { getPlayableRaces, getStarterJobsForRace } from '../data/game-data';
 import { useGameLocale } from '../i18n';
 import { gameRuntime } from '../runtime/game-runtime';
-import { gameStoreActions } from '../store/game-store';
+import { slotNumber } from '../storage/slot-library';
+import { gameStoreActions, useGameStore } from '../store/game-store';
 export function CharacterCreation() {
   const { t } = useGameLocale();
+  const slotId = useGameStore(s => s.slotId);
   const races = getPlayableRaces();
   const [raceId, setRaceId] = useState(() => races[0]?.id ?? '');
   const starterJobs = getStarterJobsForRace(raceId);
@@ -60,6 +62,7 @@ export function CharacterCreation() {
           <div className="grid size-14 place-items-center rounded-2xl bg-accent-soft text-accent">
             <Crest />
           </div>
+          <p className="text-sm text-muted">{t('slotLabel', { number: slotNumber(slotId) })}</p>
           <h1 className="text-2xl font-semibold tracking-tight">{t('creation')}</h1>
         </header>
         <Separator />
@@ -107,7 +110,9 @@ export function CharacterCreation() {
           </dl>
         </div>
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-separator pt-4">
-          <span className="text-xs text-muted">{t('offlineLimit')}</span>
+          <Button type="button" variant="secondary" isDisabled={pending} onPress={() => void gameRuntime.returnToSlots()}>
+            {t('slotBack')}
+          </Button>
           <Button type="submit" isDisabled={!activeJob || pending}>
             {t(pending ? 'registering' : 'begin')} <ArrowRightIcon aria-hidden />
           </Button>

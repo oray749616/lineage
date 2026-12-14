@@ -1,4 +1,5 @@
 import { Alert, CloseButton } from '@heroui/react';
+import { SlotSelector } from './components/SlotSelector';
 import { SaveButton } from './components/SaveButton';
 import { AppShell } from './components/AppShell';
 import { CharacterCreation } from './components/CharacterCreation';
@@ -31,13 +32,15 @@ function SessionNotice() {
 }
 
 export function App() {
-  const phase = useGameStore((s) => s.phase);
+  const phase = useGameStore((s) => s.switching ? 'booting' : s.phase);
   const { t } = useGameLocale();
 
   return (
     <>
       {(phase === 'playing' || phase === 'character_creation') && <SessionNotice />}
-      {phase === 'playing' ? (
+      {phase === 'slot_select' ? (
+        <SlotSelector />
+      ) : phase === 'playing' ? (
         <AppShell />
       ) : phase === 'character_creation' ? (
         <CharacterCreation />
@@ -50,7 +53,7 @@ export function App() {
           {t('boot')}
         </main>
       )}
-      <OfflineSummaryModal />
+      {phase === 'playing' && <OfflineSummaryModal />}
     </>
   );
 }
