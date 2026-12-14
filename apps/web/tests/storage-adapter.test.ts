@@ -1,19 +1,10 @@
+import { MemoryStorage } from './memory-storage';
 import { expect, test } from 'bun:test';
 import { IDBFactory } from 'fake-indexeddb';
 import { GameEngine, serializeSave } from '@lineage/engine';
 import { getCoreGameData } from '../src/data/game-data';
 import { IndexedDbAdapter } from '../src/storage/indexed-db-adapter';
 import { CorruptedSaveError, DEFAULT_SLOT_ID as id, SaveConflictError } from '../src/storage/storage-adapter';
-
-class MemoryStorage implements Storage {
-  private data = new Map<string, string>();
-  get length() { return this.data.size; }
-  key(i: number) { return [...this.data.keys()][i] ?? null; }
-  clear() { this.data.clear(); }
-  setItem(k: string, v: string) { this.data.set(k, v); }
-  getItem(k: string) { return this.data.get(k) ?? null; }
-  removeItem(k: string) { this.data.delete(k); }
-}
 
 const key = `lineage:save:v2:${id}`;
 const engine = new GameEngine(getCoreGameData().registry, { seed: 123 });
