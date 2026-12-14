@@ -12,7 +12,9 @@ body {
 
 /* Keep a dragged window inside the workspace even when the viewport shrinks. */
 .game-window {
-  --hud-space: 6.75rem;
+  --hud-height: 6.75rem;
+  /* On short screens, overlap the HUD to keep at least 14rem for the window when possible. */
+  --hud-space: clamp(0px, 100% - 14rem, var(--hud-height));
   --panel-width: min(48rem, 100%);
   --panel-height: min(40rem, 100% - var(--hud-space));
   --start-x: (100% - var(--panel-width)) / 2;
@@ -43,13 +45,13 @@ body {
 
 @media (width < 56rem) {
   .game-window {
-    --hud-space: 8.75rem;
+    --hud-height: 8.75rem;
   }
 }
 
 @media (width < 40rem) {
   .game-window {
-    --hud-space: 12.5rem;
+    --hud-height: 12.5rem;
   }
 }
 
